@@ -1,0 +1,98 @@
+{
+  "date_utc": "2026-08-30T14:29:55.069094+00:00",
+  "args": {
+    "protocol_file": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "schedule_name": "curriculum_hard_to_easy",
+    "output_dir": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42",
+    "seed": 42,
+    "prompt_name": "count_answer",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "eval_batch_size": 8,
+    "presentations_per_checkpoint": 1080,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "lora_rank": 16,
+    "lora_alpha": 32.0,
+    "lora_dropout": 0.05,
+    "overwrite": false
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {
+    "protocol": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+      "sha256": "8c50c6fc9fad2b42d7612edda85502c894e2dc32f176a0296d7fb0259461caa3"
+    },
+    "parent_protocol": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+      "sha256": "cab2387a3ee65c1b9acddbf445e05fbec015849f1f0fc2214f3d22ded510ce00"
+    },
+    "split": {
+      "path": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+      "sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c"
+    },
+    "trainer": {
+      "path": "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+      "sha256": "bd067f7cd8f7b37e1687bd06e8b19bd4eaaf70f186281075e53cff2c96f2d0a6"
+    },
+    "extension_module": {
+      "path": "/workspace/Ahmed/generation_loss/src/genloss/lora_extension.py",
+      "sha256": "5a238b183fb9706f793c3fa7fce5d4ff15fbba12ae6be23a40f7791601731bcf"
+    },
+    "lora_module": {
+      "path": "/workspace/Ahmed/generation_loss/src/genloss/lora.py",
+      "sha256": "33aef90d8f3850e215fdaa9cff63f8794a4ae4aa361408527ac07984d5945ece"
+    },
+    "d0_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/metadata.jsonl",
+      "sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    "d1_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_1distractor_1800/metadata.jsonl",
+      "sha256": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e"
+    },
+    "d2_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800/metadata.jsonl",
+      "sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    }
+  },
+  "outputs": {
+    "summary": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/summary.json",
+      "sha256": "f7c05c5362f5194a4867af02bf7e61b77d6312a4d24ecf195efaf0482ccf5665"
+    },
+    "metrics": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/metrics.jsonl",
+      "sha256": "6e6cf171c6d06ada0fa0c22a42c7a72dfca14bd449a3a37920feed29c85d5221"
+    },
+    "predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/predictions.csv",
+      "sha256": "4a1d8956be4c046ff822335b632e311c8f5ee05046edd637391f90decb02aeba"
+    },
+    "checkpoint_log": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/checkpoint_log.csv",
+      "sha256": "e016d5d876a08c1e8f2f893be7e2b1a865ed5355454eb9cbd7e78a98c33ded7d"
+    },
+    "training_schedule": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/training_schedule.csv",
+      "sha256": "4dc7620322609678e5e5784590986b27490f963333cf2c70f3ed2dd356737acf"
+    },
+    "selected_checkpoint": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/selected_checkpoint",
+      "sha256": "b6958322acdc4c242a4c2463379514d613adb8689109d57855a74ffc318e8272"
+    }
+  },
+  "notes": "Post-hoc fixed-budget Full-LoRA schedule extension. The selected-example multiset and optimizer budget are identical across new arms; d2 validation alone selects the checkpoint.",
+  "schema_version": "canonical-lora-schedule-extension-v1",
+  "selection_sha256": "bf82aac2e31bcab2492317b2f2908f60da57dc87cd65d77bd901fda73f186090",
+  "schedule_sha256": "f97822eb64c625649a77d9a2e15f8facb6cb873a5d0c5c0de00fbfedb2663889",
+  "single_training_seed": true
+}

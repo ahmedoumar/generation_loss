@@ -1,0 +1,10 @@
+model_id,model_tag,variant,disabled_family,train_distractor_groups,test_distractor_groups,dataset,method,active_lora_module_count,n,n_correct,accuracy,n_parsed,n_unparsed,mae,mean_signed_error,off_by_one_fraction
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_reproduced,none,1,0,color_count_0distractor_1800,full_lora_reproduced,196,360,112,0.3111111111111111,360,0,0.8166666666666667,-0.8111111111111111,0.575
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_reproduced,none,1,1,color_count_1distractor_1800,full_lora_reproduced,196,360,237,0.6583333333333333,360,0,0.37777777777777777,-0.07777777777777778,0.3111111111111111
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_reproduced,none,1,2,three_color_reference_1800,full_lora_reproduced,196,360,145,0.4027777777777778,360,0,0.8,0.5444444444444444,0.4388888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_attention,attention,1,0,color_count_0distractor_1800,full_lora_no_attention,84,360,108,0.3,360,0,1.4583333333333333,-1.4583333333333333,0.25555555555555554
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_attention,attention,1,1,color_count_1distractor_1800,full_lora_no_attention,84,360,115,0.3194444444444444,360,0,1.2305555555555556,-1.0805555555555555,0.35
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_attention,attention,1,2,three_color_reference_1800,full_lora_no_attention,84,360,125,0.3472222222222222,360,0,1.163888888888889,-0.5361111111111111,0.3416666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_mlp,mlp,1,0,color_count_0distractor_1800,full_lora_no_mlp,112,360,120,0.3333333333333333,360,0,1.2194444444444446,-1.2138888888888888,0.275
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_mlp,mlp,1,1,color_count_1distractor_1800,full_lora_no_mlp,112,360,133,0.36944444444444446,360,0,1.1416666666666666,-0.8305555555555556,0.31666666666666665
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,full_lora_no_mlp,mlp,1,2,three_color_reference_1800,full_lora_no_mlp,112,360,120,0.3333333333333333,360,0,1.1888888888888889,-0.3277777777777778,0.35833333333333334

@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "models": [
+    "2B",
+    "8B"
+  ],
+  "cache_count": 132,
+  "total_cache_bytes": 10316406144,
+  "comparison_rows": 4488,
+  "adapted_comparison_rows": 4284,
+  "undefined_rows": 132,
+  "primary_variance_target_met_fraction": 0.0,
+  "raw_retained_variance_range": [
+    0.9115881619667087,
+    0.9877167524365325
+  ],
+  "adapted_retained_variance_range": [
+    0.9064279816312952,
+    0.9916661373360133
+  ],
+  "max_forced_unit_correlations": 0,
+  "elapsed_seconds": 196.0552094615996,
+  "study_sha256": "caf2cce1494dcd833a2e4bf9dd5ed7d3d0194bcf6e43e4e60cdec59cc877b176",
+  "cache_index_digest": "7ec8ec3fc4f9a3b19d3e38c7900dc8e02afa2341abc6759601601e466f6063c8",
+  "analysis_code": {
+    "scripts/paper_analysis/analyze_representation_similarity.py": "eac756b6bc8f5dfb35cc75f95fbc0f5cfd1c068020f12cb10b6e80a395eb440a",
+    "src/genloss/representation_similarity.py": "75a25cc8924f13a40cb1a26c7a5283eb72ae97b338ac2fa28b00e365504cf247"
+  },
+  "versions": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "torch": "2.11.0+cu128",
+    "matplotlib": "3.11.0"
+  },
+  "figures": [
+    {
+      "path": "analysis/figures/2B_linear_cka_canonical.pdf",
+      "sha256": "bf694de3aaea3bcd3cf8f8208311d611a1ec9e2752c970456f48b5f8331b5ab5"
+    },
+    {
+      "path": "analysis/figures/2B_linear_cka_extension.pdf",
+      "sha256": "2e64191f26b5df4bacb45705128d5ea633ec451d8c7a02579a7aec0455077b1c"
+    },
+    {
+      "path": "analysis/figures/2B_svcca_mean_canonical.pdf",
+      "sha256": "a376035e9abc031985f93aa7fbfab320ee3608a4d2ba7bc088e12039894a95c0"
+    },
+    {
+      "path": "analysis/figures/2B_svcca_mean_extension.pdf",
+      "sha256": "fae60be8d382e284ce27582d4d4cff5c54cf24963fc6b17e813ccdd3ae692a78"
+    },
+    {
+      "path": "analysis/figures/8B_linear_cka_canonical.pdf",
+      "sha256": "f2f8cfd999622fc1ab6e62ab0895417c6e29ef85ecf98b1da2982e228ae1d4ff"
+    },
+    {
+      "path": "analysis/figures/8B_linear_cka_extension.pdf",
+      "sha256": "3543f658e782e3ff1425f68b3204245f99bfc10f31979ed155a51b66a47e54cf"
+    },
+    {
+      "path": "analysis/figures/8B_svcca_mean_canonical.pdf",
+      "sha256": "4d4df631067c271eea9ba895895552cdf6a35f5c7ec5c7de380d482772e59ee2"
+    },
+    {
+      "path": "analysis/figures/8B_svcca_mean_extension.pdf",
+      "sha256": "8449c6b9c437ecc0c043650c46ca7533584de887b1d8299b95174f9ad544be12"
+    }
+  ],
+  "tables": {
+    "analysis/2B/layerwise.csv": "7cefe8319e9e2f18297512ec58354723b319451d1240a12e086c67313c47a8bb",
+    "analysis/2B/svcca_rank_sensitivity.csv": "0fa0b7e06d00eb1724c07e57b4b174452aa9627d7f4639b141dda434366466a0",
+    "analysis/8B/layerwise.csv": "e2fa5c4237e9496aa855ab6982e57b98515659464acc66d3586ad15c06a5bf9f",
+    "analysis/8B/svcca_rank_sensitivity.csv": "3923c334ab4425c64468713e80fe480600fef4838e9b4da2acf105a9690277ef",
+    "analysis/final_norm_summary.csv": "1e7afdf9a736b875db6937f296d844d8cad59cf292478e391ad82aeb5b39e3e5",
+    "analysis/layerwise.csv": "1a5979ca54a1e58340f922e8f98fd11972105b2adc7d168e8c641e763d6b7084"
+  },
+  "limitations": [
+    "Similarity is descriptive, not evidence of causal use or task-information preservation.",
+    "Independent fine-tuning checkpoints do not measure continual-learning forgetting.",
+    "All adapters use one optimization seed; shuffle references do not estimate training-run uncertainty.",
+    "Capped SVCCA may retain less than 99 percent variance; actual ranks and retained variance must be reported.",
+    "Zero-variance representations have undefined similarity, including raw-to-raw comparisons."
+  ],
+  "shuffle_reference": "20 deterministic example-pairing permutations; reference interval is not a training uncertainty confidence interval"
+}

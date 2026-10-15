@@ -1,0 +1,52 @@
+{
+  "canonical_scope": [
+    "canonical_full_lora_transfer.pdf"
+  ],
+  "inference_guardrails": {
+    "component": "Black outlines show Holm-adjusted paired exact McNemar p < .05 over 36 contrasts.",
+    "d0_error": "Binned traces and coefficients are descriptive; the adjusted slope is not causal.",
+    "dose": "Intermediate family scales are descriptive post-hoc interventions.",
+    "layer": "Black outlines show Holm-adjusted paired exact McNemar p < .05 over 72 contrasts; restoration is conditional.",
+    "schedule": "Means are descriptive; paired tests are conditional on selected single-seed checkpoints."
+  },
+  "inputs": {
+    "configs/finetuning/canonical_lora_extension_v1.json": "8c50c6fc9fad2b42d7612edda85502c894e2dc32f176a0296d7fb0259461caa3",
+    "data/color_count_1distractor_1800/metadata.jsonl": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e",
+    "data/three_color_reference_1800/metadata.jsonl": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c",
+    "results/canonical_lora_extension_v1/analysis/component_contrasts.csv": "d732674679114d0ddeb387b712b917d8ed92e2946520323a9ff9e9bc6fd6714c",
+    "results/canonical_lora_extension_v1/analysis/d0_transfer_diagnostics.csv": "408ca7518f38541199ddeb0c16254b3ef86743e546dff15336f37258d99f1d05",
+    "results/canonical_lora_extension_v1/analysis/intervention_block_contrasts.csv": "0c012291ea8cfe904251ad439c7d8fa455a27b825c9fe34a7f9fae3246afeacf",
+    "results/canonical_lora_extension_v1/analysis/intervention_dose_summary.csv": "dc264214fa9dfbfaf339bf62cb2050244601b6c6ef89823f232abd8a7635893e",
+    "results/canonical_lora_extension_v1/analysis/schedule_summary.csv": "0e51bcda3a7558e2dffd08b8b9ad7c4ab14dd943927feae4d1589085361da114",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/predictions.csv": "4dd2ad1e09b141ca9170a5382c49ce6d451c8efa189931f47e61714fa4c3aa17",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/predictions.csv": "d8c802f1e85092b1d1e7198568ccc8341153c1a4a5ab44c080913098aa4066f5",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/predictions.csv": "72af39049dcb8f20794a745d5814ff710d4f656e56697abd7c681c56bbf422b3",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/predictions.csv": "315601a9c441a71be58367de276b61b1e87f62d338e6366a081c225c06ef6f3e",
+    "results/canonical_lora_v1/analysis/canonical_results.csv": "662305a1dc884e974611bd48827cf535edd822627d4d3f4fc3fcbc6afcc9bf90",
+    "scripts/paper_analysis/plot_canonical_lora_paper_figures.py": "24440aebbc615370c83fe41fc4cd05e17e54377201c0b55346bfdaf8e98f166e"
+  },
+  "outputs": {
+    "paper/figures/canonical_lora/canonical_full_lora_transfer.pdf": "b65ea1d05e41e2b8830d0c282154d97c052d26c69dccca9b9f85e11646bedff5",
+    "paper/figures/canonical_lora/extension_component_contrasts.pdf": "86cf73592ed3e6c02656cea717bc2c8e36a09010737dbd70b2c0986f45752448",
+    "paper/figures/canonical_lora/extension_d0_error_signature.pdf": "72ca89433e1a59c97cd700ee17e55dcb5f1afc91d381b1feb65c974efe29d24f",
+    "paper/figures/canonical_lora/extension_family_dose_response.pdf": "12a0e6b5776740d2e38a58ac1b95fa424304647e7b21e1cde8addae7a81ccbda",
+    "paper/figures/canonical_lora/extension_layer_block_interventions.pdf": "2be81027b76d21b9b5083026a8df51540410fd2e2a5250f69810404f58d5a76c",
+    "paper/figures/canonical_lora/extension_schedule_transfer.pdf": "d445a0fda3dd05f33f73b7b745f5809d73185331e85dc5370907c99fd8c6c502",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/canonical_full_lora_transfer.png": "1826d73dc0fbeffa2fc2be7048562c6375e3a19f04aee7ab3e7e5c65999d99b3",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/extension_component_contrasts.png": "84e84fd27eb4036bf43dc8a28a8e99f971c62735e581569ebf2965ddabd58d59",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/extension_d0_error_signature.png": "1b5a243f9fdf78ebca7936dddec848e3e8f20ba89b3ab8b7566efeff9ee8a3f2",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/extension_family_dose_response.png": "1d01f5a44305e5c9c160d9a40906f599b636badd21065ef605e8f0eac05c27f7",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/extension_layer_block_interventions.png": "b426fb181fb47964550cbc7eb79c2e4dc245c5c3ebd4cb4201e1e80c1ceac8c2",
+    "results/canonical_lora_extension_v1/analysis/paper_figure_previews/extension_schedule_transfer.png": "6ef7b84542305f405a19a05108555b4986ea41071a4b7ca5f383e354e662a7ca"
+  },
+  "post_hoc_exploratory_scope": [
+    "extension_component_contrasts.pdf",
+    "extension_d0_error_signature.pdf",
+    "extension_family_dose_response.pdf",
+    "extension_layer_block_interventions.pdf",
+    "extension_schedule_transfer.pdf"
+  ],
+  "schema_version": "canonical-lora-paper-figures-v1",
+  "single_optimization_seed": true,
+  "status": "generated_from_hash_bound_canonical_and_locked_extension_artifacts"
+}

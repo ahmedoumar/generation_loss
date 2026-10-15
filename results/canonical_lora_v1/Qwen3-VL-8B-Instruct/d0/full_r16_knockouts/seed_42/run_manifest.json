@@ -1,0 +1,88 @@
+{
+  "date_utc": "2026-08-26T06:34:10.435036+00:00",
+  "args": {
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "lora_adapter": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+    "train_distractor_groups": 0,
+    "output_dir": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16_knockouts/seed_42",
+    "zero_distractor_dir": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800",
+    "one_distractor_dir": "/workspace/Ahmed/generation_loss/data/color_count_1distractor_1800",
+    "two_distractor_dir": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800",
+    "split_file": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+    "protocol_file": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+    "prompt_name": "count_answer",
+    "label_key": "count",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "eval_batch_size": 8,
+    "seed": 42,
+    "overwrite": false
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {
+    "split_file": {
+      "path": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+      "sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c"
+    },
+    "zero_distractor_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/metadata.jsonl",
+      "sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    "one_distractor_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_1distractor_1800/metadata.jsonl",
+      "sha256": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e"
+    },
+    "two_distractor_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800/metadata.jsonl",
+      "sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    },
+    "lora_adapter": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+      "sha256": "b3f9a8f2152e1a174771144cbea8a5d375ee1c84eb2d0b7c300813e9ea13c866"
+    },
+    "protocol": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+      "sha256": "cab2387a3ee65c1b9acddbf445e05fbec015849f1f0fc2214f3d22ded510ce00"
+    },
+    "evaluator": {
+      "path": "/workspace/Ahmed/generation_loss/scripts/finetuning/evaluate_full_lora_family_interventions.py",
+      "sha256": "3a9e02d7733513ff6e98b899007f13d872194599464ed3c5d6f90731d18b7213"
+    }
+  },
+  "outputs": {
+    "predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16_knockouts/seed_42/predictions.csv",
+      "sha256": "06c999398cf9a4db53002df4e5835d9a3a22646fb4b921e50b8e2b56ebb00f05"
+    },
+    "summary_csv": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16_knockouts/seed_42/summary.csv",
+      "sha256": "b674cefb9377a887ca85bc30b6c94fed8411ae8e707f29b75d46dfd0d320f355"
+    },
+    "summary_json": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16_knockouts/seed_42/summary.json",
+      "sha256": "afb5f7302d30da6fa40c15011836dc762a08eb8f4f23d3bb746e5ebb830b3ee1"
+    }
+  },
+  "notes": "Family-level LoRA residual knockouts in the existing full 0D adapter; no retraining or parameter mutation.",
+  "schema_version": "counting-lora-knockout-v1",
+  "method_version": "source-domain-full-lora-family-intervention-v2",
+  "scope_audit": {
+    "module_count": 252,
+    "module_count_by_projection": {
+      "down_proj": 36,
+      "gate_proj": 36,
+      "k_proj": 36,
+      "o_proj": 36,
+      "q_proj": 36,
+      "up_proj": 36,
+      "v_proj": 36
+    },
+    "all_modules_under_language_model": true,
+    "vision_lora_module_count": 0,
+    "lm_head_lora_module_count": 0
+  }
+}

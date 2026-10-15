@@ -1,0 +1,27 @@
+{
+  "hooks_match_hf_hidden_states": true,
+  "disabled_adapter_matches_raw": true,
+  "disabled_check_max_abs_error": 0.0,
+  "scope_audit": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "adapted_module_count": 252,
+    "modules_per_projection": {
+      "q_proj": 36,
+      "k_proj": 36,
+      "v_proj": 36,
+      "o_proj": 36,
+      "gate_proj": 36,
+      "up_proj": 36,
+      "down_proj": 36
+    },
+    "decoder_layer_count": 36
+  }
+}

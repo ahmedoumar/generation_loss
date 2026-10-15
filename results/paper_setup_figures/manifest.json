@@ -1,0 +1,20 @@
+{
+  "schema_version": "matched-dataset-example-figure-v1",
+  "producer": "scripts/paper_analysis/plot_matched_dataset_example.py",
+  "producer_sha256": "f2a016e35369a6fd48a2e430e93d2e995b97919ada1bb7c08cb5bf0069d79431",
+  "example_id": "001019.png",
+  "target_color": "blue",
+  "target_count": 14,
+  "inputs": {
+    "data/color_count_0distractor_1800/metadata.jsonl": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8",
+    "data/color_count_0distractor_1800/images/001019.png": "58e74e762e14b4d44fdc92869016f70575eb18ddbe4ff5aba72c1f04d160cbe8",
+    "data/color_count_1distractor_1800/metadata.jsonl": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e",
+    "data/color_count_1distractor_1800/images/001019.png": "badc80c9bac7a15c5e45993c086e042c2f448be2e2e113a9a55878839326d27d",
+    "data/three_color_reference_1800/metadata.jsonl": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c",
+    "data/three_color_reference_1800/images/001019.png": "e7f5e3bd3e14f8997e71a68b635b8f0f9f599e268ed16db8e1e0fa13a9b7c11d"
+  },
+  "outputs": {
+    "results/paper_setup_figures/matched_dataset_example.pdf": "ff8fa3c974f2c9edfededa4e6b96304be9c3459078f3e695a00a469241f633ec",
+    "results/paper_setup_figures/matched_dataset_example.png": "bcbb705cdf24beb267eab767ed05fca02dcd59c6daddde866384cc6bdd101e49"
+  }
+}

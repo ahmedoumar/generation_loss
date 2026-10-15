@@ -1,0 +1,98 @@
+{
+  "date_utc": "2026-08-25T19:03:34.229680+00:00",
+  "args": {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "data_dir": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800",
+    "split_file": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+    "output_dir": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42",
+    "source_domain": "d0",
+    "eval_domain": [
+      "d0=/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800",
+      "d1=/workspace/Ahmed/generation_loss/data/color_count_1distractor_1800",
+      "d2=/workspace/Ahmed/generation_loss/data/three_color_reference_1800"
+    ],
+    "protocol_file": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+    "canonical_method": "output_head",
+    "prompt_name": "count_answer",
+    "label_key": "count",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "seed": 42,
+    "epochs": 50,
+    "batch_size": 32,
+    "fixed_learning_rate": 0.001,
+    "learning_rates": null,
+    "weight_decay": 0.0,
+    "precompute_batch_size": 8,
+    "eval_batch_size": 8,
+    "save_head": true,
+    "overwrite": false
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {
+    "metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/metadata.jsonl",
+      "sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    "split_file": {
+      "path": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+      "sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c"
+    },
+    "finetuning_module": {
+      "path": "/workspace/Ahmed/generation_loss/src/genloss/finetuning.py",
+      "sha256": "e07d19234b267902b9e6907040fb2b3c88b53b806d40941737eee4d5d2917360"
+    },
+    "protocol_file": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+      "sha256": "cab2387a3ee65c1b9acddbf445e05fbec015849f1f0fc2214f3d22ded510ce00"
+    }
+  },
+  "outputs": {
+    "summary": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/summary.json",
+      "sha256": "ec08d5ac64e3a9805e2563650b6fef4fcf7b166d033086f8645a08263b01453a"
+    },
+    "metrics": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/metrics.jsonl",
+      "sha256": "d04cb888673a319ebf8738df93bf9a40c05ed5fcbfc685648506b068339c25b4"
+    },
+    "predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/predictions.csv",
+      "sha256": "b7b52b161b56d2514d96c52f3c40d3224ccd1e5de79b3b58df5427d06cfad3f3"
+    },
+    "training_log_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/training_log.csv",
+      "sha256": "4dc76413c0fabc5f60896ee251c8d766f12663418b8634300fb9d1695f6d33ff"
+    },
+    "learning_rate_search_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/learning_rate_search.csv",
+      "sha256": "0a809a394a3d24eeaa23d6f3ca49a97d1f12f78781d7bfde2c207a385af7b248"
+    },
+    "test_predictions_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/test_predictions.csv",
+      "sha256": "3fb99b7dea490d4dd487dfa70243753563360a10e833fcb0482172b2df83f96f"
+    },
+    "val_predictions_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/val_predictions.csv",
+      "sha256": "af01350c38162e20c079c35d9696888e706144f09d35ad3807b58b002e81f2e0"
+    },
+    "pretrained_head_val_predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/pretrained_head_val_predictions.csv",
+      "sha256": "a18224fa5898eb82b65a3ca2ba94b0a0bc807a0d6325fdd54683bc61e3d849eb"
+    },
+    "selected_checkpoint": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/selected_checkpoint",
+      "sha256": "59efe00a6d102c3146575e42c8f9ae9d1642cb7b4de6f30748d3bb3f40ce4eb7"
+    }
+  },
+  "notes": "Output-layer-only fine-tuning with source-only fitting and frozen cross-domain test evaluation.",
+  "schema_version": "counting-adaptation-run-v1",
+  "method_version": "output-layer-finetune-v1",
+  "supervision_version": "counting-answer-teacher-forcing-v1",
+  "source_selection_only": true,
+  "learning_rate_mode": "fixed_predeclared"
+}

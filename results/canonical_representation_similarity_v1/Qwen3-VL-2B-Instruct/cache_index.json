@@ -1,0 +1,598 @@
+{
+  "caches": [
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "raw",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/raw/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "75c8a62decba58118822942c332a0682f09651717263bb1fbb5e151de784a71f",
+      "elapsed_seconds": 11.601095262914896
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "raw",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/raw/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "4d6b4edbcc2dc436be7e03f3224b16fb3c4eb2cf2f5c0c5796745adf3ea4f60b",
+      "elapsed_seconds": 6.420653209090233
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "raw",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/raw/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "42f7a9638329bfe9badc797d3e2e54da7fc089558bc955b9eeae7a0550fe4803",
+      "elapsed_seconds": 6.5583008043468
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "85afd6c7acf987eeea6ae28e33e4ae56dae7b8e277cce87098c9aad89ed23b71",
+      "elapsed_seconds": 8.275466721504927
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "bd41cc8f74f45a6384aec237abbf5a9fe5e79e867f8b7f6708c533cb74955dd7",
+      "elapsed_seconds": 8.378054890781641
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "cd5f7575ca919c62da040837d61605ac4ec91026bef85c1a1e57104803b5a63b",
+      "elapsed_seconds": 8.461804613471031
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_attention_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "63234929eec9aa3e812efc145da86d6bf256be03d1755c0e6b47039061d75c35",
+      "elapsed_seconds": 9.295546051114798
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_attention_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "e185f181b67e30fe4044e6752d246184e73cf95784dcd55c9f710bdb039564e1",
+      "elapsed_seconds": 8.24996992945671
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_attention_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "181abe59298391e03fd3ec6debb07ff64cb5c2606a859f237a55b3ff45885e2c",
+      "elapsed_seconds": 8.564575970172882
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_mlp_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "3830b6f6fe237bc8880ad3877a48c50668514f3ff3f8a6b109e42a46f9bde369",
+      "elapsed_seconds": 8.385100699961185
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_mlp_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "3813abf5fd5f417536eb8c6f22d8247ed327693e3ed84e9c9a8a5681b596dd42",
+      "elapsed_seconds": 8.325691916048527
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/full_r16_mlp_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "cbb8ba955c9f0c7e4036d01f23727d1443de1131d3e052579e1f3ce0d3b0884a",
+      "elapsed_seconds": 8.24323558434844
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "997e61439d5e6d3db7ff1012cfb50798de4995f2e3b24159587a7cbbdd430739",
+      "elapsed_seconds": 6.954757664352655
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "e3722bdb6174791b438528d2a47d0d19e649c824eba29812b12eeaf1c87077a7",
+      "elapsed_seconds": 6.974124979227781
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "d69ee5295f7926a6d47e33d6cd67c4f8812efa32a345cdb280d92e7bc632c2aa",
+      "elapsed_seconds": 6.974857669323683
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/mlp_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "c122eb03f4e5bfd1d27986aa9ec35e767d63c5b431296856010981c26730529c",
+      "elapsed_seconds": 7.395234476774931
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/mlp_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "fe6ce850a2ff03feabc97476e074ec3e68ed3e63e3b5221bc9aab397307366ad",
+      "elapsed_seconds": 7.432623274624348
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/mlp_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "ae6fac2cd0107458d1cad22e8cc730a47f6b83ee5615394189a354723136eec8",
+      "elapsed_seconds": 7.62077272683382
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_parameter_matched/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "8b3f77b83789bc7ec24d3ecf8bfa8e9f08c64bf03d4dcc6e6dbb31ceddfe4a89",
+      "elapsed_seconds": 7.324185222387314
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_parameter_matched/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "99685d8db274b531b22fa420fb4e3ee767affb0b5b2d2d1fb74994ccf246264c",
+      "elapsed_seconds": 7.067474577575922
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d0/attention_parameter_matched/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "91c229afdb70b81b7c21c248d5acfc89be3486e350a79b34a537a70ddfca7726",
+      "elapsed_seconds": 7.108615227043629
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "ab01d84599e7a178f669754dc5d3eab10c8fde6915497c84473ab78a329171bb",
+      "elapsed_seconds": 8.255542181432247
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "acd32c0a37d8c3c36036febcff11044ba979c667f62c2252dcc034c6d32c72cc",
+      "elapsed_seconds": 8.497319482266903
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "28f696ca171b7eaf387111d04a947a5a2cc1851c850e5cfe17bad56c850f5947",
+      "elapsed_seconds": 8.258316110819578
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_attention_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "320039e035b8ccbbefd765d606d05d967822c946dbf9c21f8e36798c52f5cb4b",
+      "elapsed_seconds": 8.483683187514544
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_attention_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "5ab332949d4690f314f72a6cf40250d5a3a66ef5b7060b213be80608eb616558",
+      "elapsed_seconds": 8.289349362254143
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_attention_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "f67b1d1597a82e7f71b8f732461e211fd10e3962b6619f0f81b6dd261d551a11",
+      "elapsed_seconds": 8.278206080198288
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_mlp_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "22767b0b2a191082e4f0bcbac8ed4636e11c7cb06f8022426afe09b489a7d7fe",
+      "elapsed_seconds": 8.11359903216362
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_mlp_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "4292404e272b38ace826f807b2eaa0af2a137e2483585639ce04105dadd43fb3",
+      "elapsed_seconds": 8.073344498872757
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/full_r16_mlp_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "dc267c4e36f0412a073fb5ef640be857768a730cc0b3cafdfdbad6112bdf762d",
+      "elapsed_seconds": 8.072597417980433
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "d783fe091477f256d67bcd35fa400598d0dc30a5c97106eabd592f6aaed5ce03",
+      "elapsed_seconds": 6.975068621337414
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "bd8e6676090152de05d7f9d97de23e69c22c4e94f0cd81856382a0305aea1d99",
+      "elapsed_seconds": 7.325936794281006
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "4b30e2c2fe885ffe9c858ddedea40fa8e8afe6b513f78690849589644fab3f86",
+      "elapsed_seconds": 8.212691515684128
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/mlp_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "86c52dd4d419384fed0836b9502b5873dea7bc577b32737c6f78bd48e6f962d9",
+      "elapsed_seconds": 7.642216507345438
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/mlp_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "02f0ca331149368f3a140e98f6ab05db032b4a66233a841ab176796e653b7f41",
+      "elapsed_seconds": 7.655439242720604
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/mlp_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "32c61f34b13b9b10aea124a77f2e8160906167665f5440c4c873f9229f57d27f",
+      "elapsed_seconds": 7.880531527101994
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_parameter_matched/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "01d12cd0f858dfc774f3639ab9d71612469261088ea43e7bba77cad0f8585afa",
+      "elapsed_seconds": 7.0321526154875755
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_parameter_matched/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "a1b929c1babe1a3577774fca732d7c682022d5e1fa35a0d6c6b5f5502fc8e199",
+      "elapsed_seconds": 7.102264858782291
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d1/attention_parameter_matched/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "5fdf29a8169fe748a886a524ed7cbb0951857d868e8b9b33568d2767bcaeb2c3",
+      "elapsed_seconds": 7.088502533733845
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "1d83bafe003cbc4bf6531c3640cf3455ff685c93feb10de6f0678e6206cb2b53",
+      "elapsed_seconds": 8.534086178988218
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "c04b6fcb6b928df01e39f7c9c01584f497a82510d907f6e6278e9ddf663effe0",
+      "elapsed_seconds": 8.269339002668858
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "dc8954fb81dc0a0290a885e0dfb4afa335efec4230b3f9b3eb95a1e595da360c",
+      "elapsed_seconds": 8.292533099651337
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_attention_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "9140ee3e9d7706ed30416d818bc302d0f61adf4cf2d2facf1b995fd655ec85fe",
+      "elapsed_seconds": 8.168746907263994
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_attention_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "3de7e9030b2710b9c74e6ffa0524a87a4c2c4642431cd3340a45d614d8f2ed44",
+      "elapsed_seconds": 8.407724522054195
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_attention_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "d9deff0213da464088e57734f70b09553c83ea22590a724a49c16379e577d9de",
+      "elapsed_seconds": 8.350544851273298
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_mlp_off/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "a3727fd745f0aec9a34f8971251672502bdf49efe70d77f2fdd4e13292f9c1c3",
+      "elapsed_seconds": 8.18102079257369
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_mlp_off/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "5023ac3f5629db1fa528bd0b85b36ba1e4f7bdca57597e40db18a15b91fa46e3",
+      "elapsed_seconds": 8.238011311739683
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/full_r16_mlp_off/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "fd3459fb138abc6bf9549f6909f13c377ebf7218b9c18cdd25466958d0de09fa",
+      "elapsed_seconds": 8.23570904508233
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "0da664edcce93b04455c97fd9d046fd495b8280bd83bb8ac38fcbac278436780",
+      "elapsed_seconds": 6.810742914676666
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "0c2c6b08e1b6ecac575957e5cc9acc50407259f1855df4e4e8b72a73be2eb40d",
+      "elapsed_seconds": 6.862262953072786
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "fc1f36b78d96ae973710b27b6b28e912fe2ead6bc3bddd59fc56e35b7ad161d4",
+      "elapsed_seconds": 7.203178871423006
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/mlp_r16/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "48e14cb906539384eef7179daffae286a1b577f0b2d05194723ec8ad141d10c0",
+      "elapsed_seconds": 7.802110068500042
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/mlp_r16/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "776f1e8bb4a02682f807bcde77b27a81f2c475877082883b803e2cd0e39b446b",
+      "elapsed_seconds": 7.6554039269685745
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/mlp_r16/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "f35acbb4acecbba52748e1153e0df6dc6e4d8ccbae22d5946d90f5f8349feae7",
+      "elapsed_seconds": 7.846635855734348
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_parameter_matched/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "f4dd51630f46d0012cbf1b856c3588da350bdf7b64baae6af8b13cd4dc98c08c",
+      "elapsed_seconds": 7.159313339740038
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_parameter_matched/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "20b03840caa021c3013b9d6d236e35ebf66ab385f50cee8c038a3066c9e97d34",
+      "elapsed_seconds": 7.268597885966301
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/canonical/d2/attention_parameter_matched/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "917509249b63316cf2099ea1ef099ff5611d27e86f613e0e43c57d199bfec932",
+      "elapsed_seconds": 7.081384409219027
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/extension/balanced_mixed/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "c89b3f97141e9a3cb77f241f87c00d308f992e84f07ec8b717be6009a21077e1",
+      "elapsed_seconds": 8.451139587908983
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/extension/balanced_mixed/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "6cf61de8ddad605cb671bff6f761665d79c2da9e6b7a86c6e9a1c4786a6e59b1",
+      "elapsed_seconds": 8.403418015688658
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/extension/balanced_mixed/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "0f2cf9080c4dda0105eea0c90b0a2640e10d36229226c4030227ddbcca6756b0",
+      "elapsed_seconds": 8.597672309726477
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_easy_to_hard/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "240a4b554ac421059b84667460b5dc28aa115d63e52c5d1a2cfb90b9c862396b",
+      "elapsed_seconds": 8.343893513083458
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_easy_to_hard/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "dea54f62ab55ff5f963ac77b30571070af6bd65e053a8190902a96f2560ed29a",
+      "elapsed_seconds": 8.254002679139376
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_easy_to_hard/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "0864db26581b0b1a191c12b3e09b5948c55a5807d579aebd2c6114734fc61bfb",
+      "elapsed_seconds": 8.24707180261612
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d0",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_hard_to_easy/d0.safetensors",
+      "bytes": 44239376,
+      "sha256": "5988064a0f4bbd3e9d5f589ea00ddd9f45be98a991dc920ccdc211227c33027e",
+      "elapsed_seconds": 8.209882002323866
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d1",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_hard_to_easy/d1.safetensors",
+      "bytes": 44239376,
+      "sha256": "d71fadef1fd5f697c2bb8f45dae13ab6cbe19b79523ef3d65e7483b0d1647560",
+      "elapsed_seconds": 8.2551692686975
+    },
+    {
+      "model": "Qwen3-VL-2B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d2",
+      "path": "Qwen3-VL-2B-Instruct/extension/curriculum_hard_to_easy/d2.safetensors",
+      "bytes": 44239376,
+      "sha256": "4259533050ee34fab41d474a64f1b636bac075d23e82494637fec6f0d067ed21",
+      "elapsed_seconds": 8.446518674492836
+    }
+  ]
+}

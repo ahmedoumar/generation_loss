@@ -1,0 +1,97 @@
+model_id,model_tag,source_domain,target_domain,method,comparison,rank,trainable_parameters,n,n_correct,accuracy,n_parsed,n_unparsed,mae
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,shared,d0,raw,shared untrained baseline,,0,360,106,0.29444444444444445,360,0,2.316666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,shared,d1,raw,shared untrained baseline,,0,360,79,0.21944444444444444,360,0,2.613888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,shared,d2,raw,shared untrained baseline,,0,360,66,0.18333333333333332,360,0,3.0861111111111112
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,shared,d0,raw,shared untrained baseline,,0,360,145,0.4027777777777778,360,0,1.1888888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,shared,d1,raw,shared untrained baseline,,0,360,104,0.28888888888888886,360,0,1.6861111111111111
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,shared,d2,raw,shared untrained baseline,,0,360,93,0.25833333333333336,360,0,1.6333333333333333
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d0,output_head,readout comparator; not parameter/compute matched,,311164928,360,172,0.4777777777777778,360,0,0.7666666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d1,output_head,readout comparator; not parameter/compute matched,,311164928,360,83,0.23055555555555557,360,0,2.091666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d2,output_head,readout comparator; not parameter/compute matched,,311164928,360,74,0.20555555555555555,360,0,2.4805555555555556
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d0,full_r16,full decoder LoRA reference,16,17432576,360,329,0.9138888888888889,360,0,0.08611111111111111
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d1,full_r16,full decoder LoRA reference,16,17432576,360,28,0.07777777777777778,360,0,5.280555555555556
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d2,full_r16,full decoder LoRA reference,16,17432576,360,8,0.022222222222222223,360,0,7.05
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d0,attention_r16,same rank,16,6422528,360,327,0.9083333333333333,360,0,0.09166666666666666
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d1,attention_r16,same rank,16,6422528,360,25,0.06944444444444445,360,0,6.041666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d2,attention_r16,same rank,16,6422528,360,2,0.005555555555555556,360,0,8.741666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d0,mlp_r16,same rank,16,11010048,360,319,0.8861111111111111,360,0,0.11388888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d1,mlp_r16,same rank,16,11010048,360,53,0.14722222222222223,360,0,3.0444444444444443
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d2,mlp_r16,same rank,16,11010048,360,36,0.1,360,0,3.286111111111111
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,325,0.9027777777777778,360,0,0.09722222222222222
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,20,0.05555555555555555,360,0,7.194444444444445
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d0,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,2,0.005555555555555556,360,0,10.738888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d0,output_head,readout comparator; not parameter/compute matched,,311164928,360,112,0.3111111111111111,360,0,1.2444444444444445
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d1,output_head,readout comparator; not parameter/compute matched,,311164928,360,89,0.24722222222222223,360,0,1.7916666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d2,output_head,readout comparator; not parameter/compute matched,,311164928,360,64,0.17777777777777778,360,0,2.286111111111111
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d0,full_r16,full decoder LoRA reference,16,17432576,360,112,0.3111111111111111,360,0,0.8166666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d1,full_r16,full decoder LoRA reference,16,17432576,360,237,0.6583333333333333,360,0,0.37777777777777777
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d2,full_r16,full decoder LoRA reference,16,17432576,360,145,0.4027777777777778,360,0,0.8
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d0,attention_r16,same rank,16,6422528,360,201,0.5583333333333333,360,0,0.5222222222222223
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d1,attention_r16,same rank,16,6422528,360,193,0.5361111111111111,360,0,0.5583333333333333
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d2,attention_r16,same rank,16,6422528,360,158,0.4388888888888889,360,0,0.8083333333333333
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d0,mlp_r16,same rank,16,11010048,360,119,0.33055555555555555,360,0,0.8666666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d1,mlp_r16,same rank,16,11010048,360,226,0.6277777777777778,360,0,0.425
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d2,mlp_r16,same rank,16,11010048,360,141,0.39166666666666666,360,0,0.8416666666666667
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,156,0.43333333333333335,360,0,0.6555555555555556
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,221,0.6138888888888889,360,0,0.4305555555555556
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d1,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,156,0.43333333333333335,360,0,0.8027777777777778
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d0,output_head,readout comparator; not parameter/compute matched,,311164928,360,108,0.3,360,0,1.775
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d1,output_head,readout comparator; not parameter/compute matched,,311164928,360,71,0.19722222222222222,360,0,2.1305555555555555
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d2,output_head,readout comparator; not parameter/compute matched,,311164928,360,81,0.225,360,0,2.1305555555555555
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d0,full_r16,full decoder LoRA reference,16,17432576,360,193,0.5361111111111111,360,0,0.5416666666666666
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d1,full_r16,full decoder LoRA reference,16,17432576,360,208,0.5777777777777777,360,0,0.4777777777777778
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d2,full_r16,full decoder LoRA reference,16,17432576,360,227,0.6305555555555555,360,0,0.4027777777777778
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d0,attention_r16,same rank,16,6422528,360,203,0.5638888888888889,360,0,0.4777777777777778
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d1,attention_r16,same rank,16,6422528,360,177,0.49166666666666664,360,0,0.6138888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d2,attention_r16,same rank,16,6422528,360,192,0.5333333333333333,360,0,0.5527777777777778
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d0,mlp_r16,same rank,16,11010048,360,195,0.5416666666666666,360,0,0.5388888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d1,mlp_r16,same rank,16,11010048,360,206,0.5722222222222222,360,0,0.49444444444444446
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d2,mlp_r16,same rank,16,11010048,360,222,0.6166666666666667,360,0,0.42777777777777776
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,214,0.5944444444444444,360,0,0.4388888888888889
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,204,0.5666666666666667,360,0,0.49722222222222223
+Qwen/Qwen3-VL-2B-Instruct,Qwen3-VL-2B-Instruct,d2,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,27,10838016,360,202,0.5611111111111111,360,0,0.49166666666666664
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d0,output_head,readout comparator; not parameter/compute matched,,622329856,360,220,0.6111111111111112,360,0,0.46111111111111114
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d1,output_head,readout comparator; not parameter/compute matched,,622329856,360,90,0.25,360,0,2.338888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d2,output_head,readout comparator; not parameter/compute matched,,622329856,360,73,0.20277777777777778,360,0,2.95
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d0,full_r16,full decoder LoRA reference,16,43646976,360,345,0.9583333333333334,360,0,0.041666666666666664
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d1,full_r16,full decoder LoRA reference,16,43646976,360,95,0.2638888888888889,360,0,2.7
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d2,full_r16,full decoder LoRA reference,16,43646976,360,32,0.08888888888888889,360,0,4.372222222222222
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d0,attention_r16,same rank,16,15335424,360,338,0.9388888888888889,360,0,0.06111111111111111
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d1,attention_r16,same rank,16,15335424,360,94,0.2611111111111111,360,0,2.65
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d2,attention_r16,same rank,16,15335424,360,35,0.09722222222222222,360,0,4.152777777777778
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d0,mlp_r16,same rank,16,28311552,360,344,0.9555555555555556,360,0,0.044444444444444446
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d1,mlp_r16,same rank,16,28311552,360,90,0.25,360,0,2.6972222222222224
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d2,mlp_r16,same rank,16,28311552,360,31,0.08611111111111111,360,0,4.163888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,339,0.9416666666666667,360,0,0.058333333333333334
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,97,0.26944444444444443,360,0,2.6222222222222222
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d0,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,33,0.09166666666666666,360,0,4.1722222222222225
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d0,output_head,readout comparator; not parameter/compute matched,,622329856,360,148,0.4111111111111111,360,0,2.136111111111111
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d1,output_head,readout comparator; not parameter/compute matched,,622329856,360,110,0.3055555555555556,360,0,1.3666666666666667
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d2,output_head,readout comparator; not parameter/compute matched,,622329856,360,105,0.2916666666666667,360,0,1.5777777777777777
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d0,full_r16,full decoder LoRA reference,16,43646976,360,273,0.7583333333333333,360,0,0.24166666666666667
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d1,full_r16,full decoder LoRA reference,16,43646976,360,323,0.8972222222222223,360,0,0.10277777777777777
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d2,full_r16,full decoder LoRA reference,16,43646976,360,209,0.5805555555555556,360,0,0.45
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d0,attention_r16,same rank,16,15335424,360,241,0.6694444444444444,360,0,0.3611111111111111
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d1,attention_r16,same rank,16,15335424,360,304,0.8444444444444444,360,0,0.1638888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d2,attention_r16,same rank,16,15335424,360,211,0.5861111111111111,360,0,0.45555555555555555
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d0,mlp_r16,same rank,16,28311552,360,229,0.6361111111111111,360,0,0.3888888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d1,mlp_r16,same rank,16,28311552,360,312,0.8666666666666667,360,0,0.13333333333333333
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d2,mlp_r16,same rank,16,28311552,360,216,0.6,360,0,0.45555555555555555
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,243,0.675,360,0,0.35
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,312,0.8666666666666667,360,0,0.1388888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d1,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,224,0.6222222222222222,360,0,0.41388888888888886
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d0,output_head,readout comparator; not parameter/compute matched,,622329856,360,131,0.3638888888888889,360,0,2.7805555555555554
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d1,output_head,readout comparator; not parameter/compute matched,,622329856,360,100,0.2777777777777778,360,0,1.625
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d2,output_head,readout comparator; not parameter/compute matched,,622329856,360,118,0.3277777777777778,360,0,1.4416666666666667
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d0,full_r16,full decoder LoRA reference,16,43646976,360,264,0.7333333333333333,360,0,0.26944444444444443
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d1,full_r16,full decoder LoRA reference,16,43646976,360,268,0.7444444444444445,360,0,0.2638888888888889
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d2,full_r16,full decoder LoRA reference,16,43646976,360,305,0.8472222222222222,360,0,0.1527777777777778
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d0,attention_r16,same rank,16,15335424,360,278,0.7722222222222223,360,0,0.22777777777777777
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d1,attention_r16,same rank,16,15335424,360,262,0.7277777777777777,360,0,0.28055555555555556
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d2,attention_r16,same rank,16,15335424,360,299,0.8305555555555556,360,0,0.16944444444444445
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d0,mlp_r16,same rank,16,28311552,360,251,0.6972222222222222,360,0,0.30277777777777776
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d1,mlp_r16,same rank,16,28311552,360,280,0.7777777777777778,360,0,0.225
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d2,mlp_r16,same rank,16,28311552,360,307,0.8527777777777777,360,0,0.15
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d0,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,271,0.7527777777777778,360,0,0.24722222222222223
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d1,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,270,0.75,360,0,0.25277777777777777
+Qwen/Qwen3-VL-8B-Instruct,Qwen3-VL-8B-Instruct,d2,d2,attention_parameter_matched,closest trainable-parameter match to mlp_r16,30,28753920,360,294,0.8166666666666667,360,0,0.18333333333333332

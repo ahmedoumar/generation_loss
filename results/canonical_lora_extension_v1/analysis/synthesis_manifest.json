@@ -1,0 +1,43 @@
+{
+  "analysis_status": "post_hoc_exploratory",
+  "dose_inference": "descriptive",
+  "inputs": {
+    "results/canonical_lora_extension_v1/interventions/Qwen3-VL-2B-Instruct/d2_full_r16/seed_42/predictions.csv": "7dac757d486cdbfa51da290b7a72c68d24e7ca72647eda6270d91483dc6ffb18",
+    "results/canonical_lora_extension_v1/interventions/Qwen3-VL-2B-Instruct/d2_full_r16/seed_42/summary.json": "bd7308a84d7d714cb73bf61d952db5d2c29ecf3ec86436e9a7d1828c4addc596",
+    "results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42/predictions.csv": "f9b2d4c4a58ad38bfd6d8547ca8636dcad02c3bd995055893f1fc9cbce1fa475",
+    "results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42/summary.json": "1548bb861be2c58917947e4bdea09b68ca68f9b9cea77aeea77c47fa8a228d66",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/balanced_mixed/seed_42/predictions.csv": "f9eff01d07855c7724ae3b8ba054a0f171f1c4e9c23bea543dc8a3dc9bfe7384",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/balanced_mixed/seed_42/summary.json": "8476db85d1bc62dfdcbd48daad3147974b3432e55c36ff77d301347d7027a727",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_easy_to_hard/seed_42/predictions.csv": "3bd1c748e15c4a9c623c224e525817c490f827453547b334996950672b137266",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_easy_to_hard/seed_42/summary.json": "c1bb4b812e26c8a3c857b1695ef607e47ccd1a9d2588ab7507692b68f276b07a",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_hard_to_easy/seed_42/predictions.csv": "37e6d964875b95d12513fb43f6a57e9f4eea66b18b5aae604ee1882d0abb6cdd",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_hard_to_easy/seed_42/summary.json": "256365668d5b6e9442764da20787498cc7293b4b3b0b3d9272a0db263e15ab3e",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/balanced_mixed/seed_42/predictions.csv": "8af20c64dd5a08fe27365caa9499dd52e88eba879eac661d7cf152a2b83c5b5e",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/balanced_mixed/seed_42/summary.json": "d7a57c287de06c22d4fc2d6a215a4aa1199d990511cf2918bf85221f2b71bb5b",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_easy_to_hard/seed_42/predictions.csv": "1200e0043d34bf62cd369917633d0f8a96260d913769f35592fbc07925db1d9f",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_easy_to_hard/seed_42/summary.json": "a0b320087557515ff80d1cc69faac91d408aaa2feb241c3f7ae4fb8d5dc28144",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/predictions.csv": "4a1d8956be4c046ff822335b632e311c8f5ee05046edd637391f90decb02aeba",
+    "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42/summary.json": "f7c05c5362f5194a4867af02bf7e61b77d6312a4d24ecf195efaf0482ccf5665",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/predictions.csv": "9a3bf40d933ae27e2bded93ca11dd65a35cd3d3a8adc6226c0dcd2b6c092f1e1",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/summary.json": "a10ab2c5f03c334584fb3c06f7be6d4399a6751e48601b1e7cc54f5bd5e9e317",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16_knockouts/seed_42/predictions.csv": "e9d45f67d0617337e0cf6daa5437333272446a0cc0a0f58f25a12b68cbf98dda",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16_knockouts/seed_42/summary.json": "e159327eeded07fb85a272720f6e2f3077d9f9a11db19f724da9616658d8b84f",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/predictions.csv": "c897fcf5078bf19feeab9c37661c16ac03409c6e900a999b993733be71ac88f1",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/summary.json": "f0c2ad5edbab1545cc0f7d3dcfee2fff04f3fec2eef3de87bce57b2efa7f3184",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16_knockouts/seed_42/predictions.csv": "b602fbbd8c4dddd0ecce177c99ca77958d53d670ca61f2d9b76eeffaf640dfd5",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16_knockouts/seed_42/summary.json": "c631449c71eb3083da40a361633017d80cc15e83c51c5df35d8e40579d3257e3"
+  },
+  "layer_multiplicity": "Holm over 72 paired exact McNemar contrasts",
+  "outputs": {
+    "results/canonical_lora_extension_v1/analysis/intervention_block_contrasts.csv": "0c012291ea8cfe904251ad439c7d8fa455a27b825c9fe34a7f9fae3246afeacf",
+    "results/canonical_lora_extension_v1/analysis/intervention_block_summary.csv": "e09283517332421bb4268f929c8028d58a5efcb88fdac1b29c9dbf8a03912324",
+    "results/canonical_lora_extension_v1/analysis/intervention_dose_response.pdf": "1e49665e2dde8f42d0b877455e1cbdf83d2f18a643de29e81b5c02f749888444",
+    "results/canonical_lora_extension_v1/analysis/intervention_dose_summary.csv": "dc264214fa9dfbfaf339bf62cb2050244601b6c6ef89823f232abd8a7635893e",
+    "results/canonical_lora_extension_v1/analysis/schedule_accuracy.pdf": "8494a90eff80b805fa2dd04434d453d34378b964928ea32e8bc976103cc7f701",
+    "results/canonical_lora_extension_v1/analysis/schedule_contrasts.csv": "9aa099971faa7f0aa20ff0054227858733980bf81105d7e925d16ca108ee757d",
+    "results/canonical_lora_extension_v1/analysis/schedule_summary.csv": "0e51bcda3a7558e2dffd08b8b9ad7c4ab14dd943927feae4d1589085361da114"
+  },
+  "schedule_multiplicity": "Holm over 36 paired exact McNemar contrasts",
+  "schema_version": "canonical-lora-extension-synthesis-v1",
+  "single_training_seed": true
+}

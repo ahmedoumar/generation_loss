@@ -1,0 +1,32 @@
+{
+  "schema": "canonical-representation-similarity-v1",
+  "scope": "post-hoc descriptive comparison of selected adapters to their raw base models",
+  "parent_protocol": "configs/finetuning/canonical_lora_counting_v1.json",
+  "extension_protocol": "configs/finetuning/canonical_lora_extension_v1.json",
+  "models": ["2B", "8B"],
+  "domains": ["d0", "d1", "d2"],
+  "test_examples_per_domain": 360,
+  "batch_size": 8,
+  "prompt_name": "count_answer",
+  "position": "final attended prompt token, including assistant generation prefix",
+  "capture_points": ["decoder input", "every decoder block output before final normalization", "final RMSNorm output"],
+  "model_precision": "bfloat16",
+  "attention_implementation": "sdpa",
+  "storage": "native BF16 Safetensors, one tensor per capture point, one cache per model/condition/domain",
+  "metric_precision": "float64",
+  "cka": "centered linear CKA; no per-feature normalization",
+  "cka_sensitivity": "normalized unbiased HSIC; negative estimates preserved",
+  "svcca_variance_target": 0.99,
+  "svcca_primary_cap": 64,
+  "svcca_sensitivity_caps": [32, 64, 128],
+  "shuffle_repetitions": 20,
+  "shuffle_seed": 1729,
+  "figures": "PDF only",
+  "interpretation_limits": [
+    "Similarity is descriptive, not evidence of causal use or task-information preservation.",
+    "Independent fine-tuning checkpoints do not measure continual-learning forgetting.",
+    "All adapters use one optimization seed; shuffle references do not estimate training-run uncertainty.",
+    "Capped SVCCA may retain less than 99 percent variance; actual ranks and retained variance must be reported.",
+    "Zero-variance representations have undefined similarity, including raw-to-raw comparisons."
+  ]
+}

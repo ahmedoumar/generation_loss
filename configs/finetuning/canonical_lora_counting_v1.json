@@ -1,0 +1,158 @@
+{
+  "schema_version": "canonical-lora-counting-v1",
+  "status": "locked_before_canonical_rerun",
+  "locked_utc": "2026-08-25T16:13:12Z",
+  "research_scope": "single-seed fixed-protocol replication",
+  "training_seed": 42,
+  "split": {
+    "path": "data/splits/matched_counting_seed42.json",
+    "sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c",
+    "expected_sizes": {
+      "train": 1080,
+      "val": 360,
+      "test": 360
+    },
+    "independent_of_training_seed": true
+  },
+  "models": [
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "expected_lora_parameters": {
+        "full_r16": 17432576,
+        "attention_r16": 6422528,
+        "mlp_r16": 11010048,
+        "attention_parameter_matched": 10838016
+      },
+      "parameter_matched_attention_rank": 27,
+      "parameter_match": {
+        "reference": "mlp_r16",
+        "reference_parameters": 11010048,
+        "candidate_parameters": 10838016,
+        "signed_difference": -172032,
+        "relative_absolute_mismatch": 0.015625
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "expected_lora_parameters": {
+        "full_r16": 43646976,
+        "attention_r16": 15335424,
+        "mlp_r16": 28311552,
+        "attention_parameter_matched": 28753920
+      },
+      "parameter_matched_attention_rank": 30,
+      "parameter_match": {
+        "reference": "mlp_r16",
+        "reference_parameters": 28311552,
+        "candidate_parameters": 28753920,
+        "signed_difference": 442368,
+        "relative_absolute_mismatch": 0.015625
+      }
+    }
+  ],
+  "domains": [
+    {
+      "name": "d0",
+      "distractor_groups": 0,
+      "data_dir": "data/color_count_0distractor_1800",
+      "metadata_sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    {
+      "name": "d1",
+      "distractor_groups": 1,
+      "data_dir": "data/color_count_1distractor_1800",
+      "metadata_sha256": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e"
+    },
+    {
+      "name": "d2",
+      "distractor_groups": 2,
+      "data_dir": "data/three_color_reference_1800",
+      "metadata_sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    }
+  ],
+  "response_contract": {
+    "prompt_name": "count_answer",
+    "label_key": "count",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "decoding": "greedy",
+    "lora_checkpoint_selection": "maximum source-validation generated accuracy; earliest epoch breaks ties",
+    "output_head_checkpoint_selection": "fixed final epoch at the predeclared learning rate",
+    "target_validation_selection_forbidden": true
+  },
+  "lora_recipe": {
+    "epochs": 8,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "evaluation_batch_size": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.03,
+    "maximum_gradient_norm": 1.0,
+    "dropout": 0.05,
+    "alpha_over_rank": 2.0
+  },
+  "output_head_recipe": {
+    "epochs": 50,
+    "batch_size": 32,
+    "precompute_batch_size": 8,
+    "evaluation_batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "selection_note": "fixed from the prior 0D validation study; no new search"
+  },
+  "methods": [
+    {
+      "name": "output_head",
+      "estimand": "readout-only generation comparator",
+      "parameter_or_compute_matched_to_lora": false
+    },
+    {
+      "name": "full_r16",
+      "scope": "full",
+      "rank": 16
+    },
+    {
+      "name": "attention_r16",
+      "scope": "attention",
+      "rank": 16,
+      "comparison": "same-rank"
+    },
+    {
+      "name": "mlp_r16",
+      "scope": "mlp",
+      "rank": 16,
+      "comparison": "same-rank and parameter-match reference"
+    },
+    {
+      "name": "attention_parameter_matched",
+      "scope": "attention",
+      "rank": "models[].parameter_matched_attention_rank",
+      "comparison": "closest integer trainable-parameter budget"
+    }
+  ],
+  "raw_baseline": {
+    "trained": false,
+    "evaluated_once_per_model_and_test_domain": true
+  },
+  "full_lora_interventions": [
+    "attention_residual_off",
+    "mlp_residual_off"
+  ],
+  "probes": {
+    "status": "deferred",
+    "code_and_historical_artifacts_preserved": true,
+    "included_in_canonical_rerun": false
+  },
+  "inference_limits": [
+    "One optimization seed does not estimate training-run variance.",
+    "Fixed recipes measure performance under this protocol, not each method's best achievable performance.",
+    "Example-level intervals do not replace uncertainty across training runs.",
+    "Output-head parameter and compute efficiency are not directly comparable to LoRA."
+  ]
+}

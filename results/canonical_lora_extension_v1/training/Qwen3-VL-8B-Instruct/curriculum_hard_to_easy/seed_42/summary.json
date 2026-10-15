@@ -1,0 +1,115 @@
+{
+  "schema_version": "canonical-lora-schedule-extension-v1",
+  "extension_protocol": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "model_tag": "Qwen3-VL-8B-Instruct",
+  "requested_model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "resolved_model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "schedule_name": "curriculum_hard_to_easy",
+  "seed": 42,
+  "single_training_seed": true,
+  "prompt_name": "count_answer",
+  "supervision_version": "counting-answer-teacher-forcing-v1",
+  "lora": {
+    "lora_version": "genloss-lora-v1",
+    "rank": 16,
+    "alpha": 32.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "scope_audit": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "adapted_module_count": 252,
+    "modules_per_projection": {
+      "q_proj": 36,
+      "k_proj": 36,
+      "v_proj": 36,
+      "o_proj": 36,
+      "gate_proj": 36,
+      "up_proj": 36,
+      "down_proj": 36
+    },
+    "decoder_layer_count": 36
+  },
+  "trainable_parameters": 43646976,
+  "total_parameters": 8810770672,
+  "selection_sha256": "bf82aac2e31bcab2492317b2f2908f60da57dc87cd65d77bd901fda73f186090",
+  "schedule_sha256": "f97822eb64c625649a77d9a2e15f8facb6cb873a5d0c5c0de00fbfedb2663889",
+  "selected_unique_examples_per_domain": {
+    "d0": 360,
+    "d1": 360,
+    "d2": 360
+  },
+  "presentations_per_domain": {
+    "d0": 2880,
+    "d1": 2880,
+    "d2": 2880
+  },
+  "total_presentations": 8640,
+  "optimizer_steps": 1080,
+  "selected_macro_checkpoint": 2,
+  "selected_d2_val_accuracy": 0.6388888888888888,
+  "checkpoint_selection": "Maximum d2 validation generated accuracy at macro checkpoints 0..8; earliest checkpoint breaks ties.",
+  "val_d2": {
+    "n": 360,
+    "n_correct": 230,
+    "accuracy": 0.6388888888888888,
+    "n_parsed": 360,
+    "n_unparsed": 0,
+    "mae": 0.375
+  },
+  "test_domains": {
+    "d0": {
+      "n": 360,
+      "n_correct": 202,
+      "accuracy": 0.5611111111111111,
+      "n_parsed": 360,
+      "n_unparsed": 0,
+      "mae": 0.4638888888888889
+    },
+    "d1": {
+      "n": 360,
+      "n_correct": 221,
+      "accuracy": 0.6138888888888889,
+      "n_parsed": 360,
+      "n_unparsed": 0,
+      "mae": 0.41944444444444445
+    },
+    "d2": {
+      "n": 360,
+      "n_correct": 234,
+      "accuracy": 0.65,
+      "n_parsed": 360,
+      "n_unparsed": 0,
+      "mae": 0.3527777777777778
+    }
+  },
+  "dataset_fingerprint_ids": {
+    "d0": "0efa8cfc6e1a970c7454ff8d42f867867e784bfc123e84ca62711c7e903e7543",
+    "d1": "6c6abcf8f0c23045d5042fad11597632263b4d0ce2cd0336e0f0e2272d877204",
+    "d2": "afd420f5bcf50fb8d2bb55505c558646f50cbcd37ea8bd1b590d2b4c71f867fa"
+  },
+  "inference_limits": [
+    "This extension was specified after inspection of canonical-v1 results and is exploratory.",
+    "One optimization seed does not estimate training-run variance.",
+    "The fixed schedule comparison changes presentation order while holding the selected-example multiset and optimizer budget fixed.",
+    "The d2-only reference uses a different unique-example composition but the same presentation and optimizer budgets.",
+    "Interventions are within-checkpoint manipulations and do not establish unique mechanistic localization."
+  ]
+}

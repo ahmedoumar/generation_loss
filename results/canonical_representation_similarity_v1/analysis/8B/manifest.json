@@ -1,0 +1,8 @@
+{
+  "identity": "6819739ba610d4fb00c3bed1870a45b549e41eecf1552100d1c605c8534ce949",
+  "outputs": {
+    "layerwise.csv": "e2fa5c4237e9496aa855ab6982e57b98515659464acc66d3586ad15c06a5bf9f",
+    "svcca_rank_sensitivity.csv": "3923c334ab4425c64468713e80fe480600fef4838e9b4da2acf105a9690277ef",
+    "canonical_correlations.jsonl": "f6f41b83f0032767762d44169fe01dad6c0aa2ab688dd0b4dc49474136f6afb2"
+  }
+}

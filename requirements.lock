@@ -1,0 +1,25 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Pinned direct-dependency reconstruction target for the available producer
+# environment (CPython 3.11.10; PyTorch CUDA 12.8 build). Evidence manifests
+# independently attest their recorded core runtime fields. This is not a
+# complete hash-locked transitive export or an attestation of every
+# evidence-time package version.
+accelerate==1.14.0
+av==17.0.1
+datasets==4.8.5
+huggingface-hub==1.19.0
+matplotlib==3.11.0
+numpy==2.4.4
+pandas==3.0.3
+Pillow==12.2.0
+qwen-vl-utils==0.0.8
+safetensors==0.7.0
+scikit-learn==1.8.0
+scipy==1.17.1
+sentencepiece==0.2.1
+threadpoolctl==3.6.0
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+tqdm==4.67.3
+transformers==5.12.0

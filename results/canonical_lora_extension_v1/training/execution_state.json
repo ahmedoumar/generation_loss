@@ -1,0 +1,204 @@
+{
+  "schema_version": "canonical-lora-schedule-matrix-runner-v1",
+  "protocol": "configs/finetuning/canonical_lora_extension_v1.json",
+  "protocol_sha256": "8c50c6fc9fad2b42d7612edda85502c894e2dc32f176a0296d7fb0259461caa3",
+  "started_utc": "2026-08-30T11:40:07.253509+00:00",
+  "updated_utc": "2026-08-30T14:30:02.987303+00:00",
+  "single_training_seed": true,
+  "runs": [
+    {
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "schedule_name": "balanced_mixed",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/balanced_mixed/seed_42",
+      "started_utc": "2026-08-30T11:40:07.253916+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "--model_revision",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        "--schedule_name",
+        "balanced_mixed",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/balanced_mixed/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "8476db85d1bc62dfdcbd48daad3147974b3432e55c36ff77d301347d7027a727",
+      "predictions_sha256": "f9eff01d07855c7724ae3b8ba054a0f171f1c4e9c23bea543dc8a3dc9bfe7384",
+      "completed_utc": "2026-08-30T12:02:43.468078+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "schedule_name": "curriculum_easy_to_hard",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_easy_to_hard/seed_42",
+      "started_utc": "2026-08-30T12:02:43.481347+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "--model_revision",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        "--schedule_name",
+        "curriculum_easy_to_hard",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_easy_to_hard/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "c1bb4b812e26c8a3c857b1695ef607e47ccd1a9d2588ab7507692b68f276b07a",
+      "predictions_sha256": "3bd1c748e15c4a9c623c224e525817c490f827453547b334996950672b137266",
+      "completed_utc": "2026-08-30T12:26:08.451684+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "schedule_name": "curriculum_hard_to_easy",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_hard_to_easy/seed_42",
+      "started_utc": "2026-08-30T12:26:08.466767+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "--model_revision",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        "--schedule_name",
+        "curriculum_hard_to_easy",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-2B-Instruct/curriculum_hard_to_easy/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "256365668d5b6e9442764da20787498cc7293b4b3b0b3d9272a0db263e15ab3e",
+      "predictions_sha256": "37e6d964875b95d12513fb43f6a57e9f4eea66b18b5aae604ee1882d0abb6cdd",
+      "completed_utc": "2026-08-30T12:48:00.299818+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "schedule_name": "balanced_mixed",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/balanced_mixed/seed_42",
+      "started_utc": "2026-08-30T12:48:00.330780+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "--model_revision",
+        "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "--schedule_name",
+        "balanced_mixed",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/balanced_mixed/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "d7a57c287de06c22d4fc2d6a215a4aa1199d990511cf2918bf85221f2b71bb5b",
+      "predictions_sha256": "8af20c64dd5a08fe27365caa9499dd52e88eba879eac661d7cf152a2b83c5b5e",
+      "completed_utc": "2026-08-30T13:21:27.275375+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "schedule_name": "curriculum_easy_to_hard",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_easy_to_hard/seed_42",
+      "started_utc": "2026-08-30T13:21:27.289439+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "--model_revision",
+        "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "--schedule_name",
+        "curriculum_easy_to_hard",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_easy_to_hard/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "a0b320087557515ff80d1cc69faac91d408aaa2feb241c3f7ae4fb8d5dc28144",
+      "predictions_sha256": "1200e0043d34bf62cd369917633d0f8a96260d913769f35592fbc07925db1d9f",
+      "completed_utc": "2026-08-30T13:55:23.354177+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "schedule_name": "curriculum_hard_to_easy",
+      "output_dir": "results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42",
+      "started_utc": "2026-08-30T13:55:23.364998+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/train_lora_schedule.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "--model_revision",
+        "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "--schedule_name",
+        "curriculum_hard_to_easy",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/training/Qwen3-VL-8B-Instruct/curriculum_hard_to_easy/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 1440,
+        "n_cells": 4
+      },
+      "summary_sha256": "f7c05c5362f5194a4867af02bf7e61b77d6312a4d24ecf195efaf0482ccf5665",
+      "predictions_sha256": "4a1d8956be4c046ff822335b632e311c8f5ee05046edd637391f90decb02aeba",
+      "completed_utc": "2026-08-30T14:30:02.977010+00:00"
+    }
+  ],
+  "status": "completed",
+  "completed_utc": "2026-08-30T14:30:02.987286+00:00"
+}

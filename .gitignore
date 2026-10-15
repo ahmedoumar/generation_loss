@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.hf_cache/
+venv/
+
+# Large/generated experiment artifacts
+outputs/
+traces/
+probe_results/
+answer_scores/
+reprompt_results/
+count_head_results/
+causal_intervention_results/
+*.pt
+*.pth
+*.npz
+*.npy
+*.out
+nohup*.out
+
+# Local machine/editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# Not versioned: regenerable activation caches, superseded archive, local tooling
+*.safetensors
+archive/
+.claude/
+*.orig
+paper/
+docs/

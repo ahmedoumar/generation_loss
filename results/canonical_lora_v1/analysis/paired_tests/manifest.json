@@ -1,0 +1,36 @@
+{
+  "schema_version": "canonical-lora-paired-tests-v1",
+  "producer": "scripts/paper_analysis/analyze_canonical_lora_paired_tests.py",
+  "producer_sha256": "5cc8d88277ccbd851c61a1c969ef2ce8ecab9603d77c447fd6c73eeec9cb3924",
+  "test": "two-sided exact McNemar on paired per-example test correctness",
+  "multiplicity": {
+    "transfer": "Holm over 36",
+    "knockout": "Holm over 108"
+  },
+  "inputs": {
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/predictions.csv": "d8c802f1e85092b1d1e7198568ccc8341153c1a4a5ab44c080913098aa4066f5",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/predictions.csv": "4dd2ad1e09b141ca9170a5382c49ce6d451c8efa189931f47e61714fa4c3aa17",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/predictions.csv": "b7b52b161b56d2514d96c52f3c40d3224ccd1e5de79b3b58df5427d06cfad3f3",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16_knockouts/seed_42/predictions.csv": "b324de25d0742207e75d60e9936bd4613f7e60700a4679451e483616f562295b",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/predictions.csv": "eebb7db7e1682a05198a98bf00abc03c29b4a9c51cde7b26d49d56b5e2bdc9f8",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/predictions.csv": "62444c0f38cd0a14a0449785b04f026e0baa1ec50485f3157dc45d5b64e448d5",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16_knockouts/seed_42/predictions.csv": "c3706e679927cb8ce44ad26dd57d134b0dbb786a5e555adf6fb78dee7a37767f",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/predictions.csv": "9a3bf40d933ae27e2bded93ca11dd65a35cd3d3a8adc6226c0dcd2b6c092f1e1",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/predictions.csv": "3bc11b9bbf65c641aac5c0249e42350773ba435e35755198f70c51f655945a7a",
+    "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16_knockouts/seed_42/predictions.csv": "e9d45f67d0617337e0cf6daa5437333272446a0cc0a0f58f25a12b68cbf98dda",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/predictions.csv": "315601a9c441a71be58367de276b61b1e87f62d338e6366a081c225c06ef6f3e",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/predictions.csv": "72af39049dcb8f20794a745d5814ff710d4f656e56697abd7c681c56bbf422b3",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/predictions.csv": "45d152b61e3ac8ea199150a0a1e9bd131fc9b649eb2908a6dd9bc06ccf79a60a",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16_knockouts/seed_42/predictions.csv": "06c999398cf9a4db53002df4e5835d9a3a22646fb4b921e50b8e2b56ebb00f05",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/predictions.csv": "9120bab0ceb3a16fc45426f7de5ace0af37e3d4725ace3fee91d5a9782fe145c",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/predictions.csv": "9da53866ae6e6bca8b6490ffa06c0a6777ac2f1bb612c3a9d3ab4d4473524806",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16_knockouts/seed_42/predictions.csv": "0f45fb4dafd4d8cfa6cab101aea5aa8d58453d1773836f233cedc834a473d23e",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/predictions.csv": "c897fcf5078bf19feeab9c37661c16ac03409c6e900a999b993733be71ac88f1",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/predictions.csv": "5fb849ccc43f70e473d122d4aed2ca78c521e473d89f0acfe3aa0a18660e15a9",
+    "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16_knockouts/seed_42/predictions.csv": "b602fbbd8c4dddd0ecce177c99ca77958d53d670ca61f2d9b76eeffaf640dfd5"
+  },
+  "outputs": {
+    "results/canonical_lora_v1/analysis/paired_tests/transfer_contrasts.csv": "2789696cb74de22a206a7f4c7ea0f0b574ca7342a6f02631802414342d42fa88",
+    "results/canonical_lora_v1/analysis/paired_tests/knockout_contrasts.csv": "37c0f8f13a661015e41c58355982b0dc010b185e5c4dc85968a010f59789f7f1"
+  }
+}

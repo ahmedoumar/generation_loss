@@ -1,0 +1,2 @@
+learning_rate,val_accuracy,val_mae,val_n_unparsed,final_val_token_accuracy,final_val_loss
+0.001,0.33055555555555555,1.2638888888888888,0,0.7320261001586914,1.646097183227539

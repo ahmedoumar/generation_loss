@@ -1,0 +1,126 @@
+{
+  "date_utc": "2026-08-30T15:25:18.560790+00:00",
+  "args": {
+    "protocol_file": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+    "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "lora_adapter": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+    "output_dir": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42",
+    "prompt_name": "count_answer",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "eval_batch_size": 8,
+    "seed": 42,
+    "overwrite": false
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {
+    "protocol": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+      "sha256": "8c50c6fc9fad2b42d7612edda85502c894e2dc32f176a0296d7fb0259461caa3"
+    },
+    "split": {
+      "path": "/workspace/Ahmed/generation_loss/data/splits/matched_counting_seed42.json",
+      "sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c"
+    },
+    "adapter": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+      "sha256": "1bed7f26cf443f7f6e856db8b207d1564920c45b68a7ead589ae06b151fba23c"
+    },
+    "evaluator": {
+      "path": "/workspace/Ahmed/generation_loss/scripts/finetuning/evaluate_lora_scaling_layers.py",
+      "sha256": "15f7e54315494f6234f7082cca79692edd81c4a8bc73d18cf3907bb61c52872b"
+    },
+    "d0_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/metadata.jsonl",
+      "sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    "d1_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_1distractor_1800/metadata.jsonl",
+      "sha256": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e"
+    },
+    "d2_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800/metadata.jsonl",
+      "sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    }
+  },
+  "outputs": {
+    "predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42/predictions.csv",
+      "sha256": "f9b2d4c4a58ad38bfd6d8547ca8636dcad02c3bd995055893f1fc9cbce1fa475"
+    },
+    "summary_csv": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42/summary.csv",
+      "sha256": "11374b67440fd429fcf79e905348e51c1ac96546069eff47a89aee8960a51505"
+    },
+    "summary_json": {
+      "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42/summary.json",
+      "sha256": "1548bb861be2c58917947e4bdea09b68ca68f9b9cea77aeea77c47fa8a228d66"
+    }
+  },
+  "notes": "Post-hoc within-checkpoint graded and decoder-third interventions on the existing canonical d2-trained Full-LoRA adapter; no retraining.",
+  "schema_version": "canonical-lora-graded-layer-interventions-v1",
+  "single_training_seed": true,
+  "scope_audit": {
+    "module_count": 252,
+    "module_count_by_projection": {
+      "down_proj": 36,
+      "gate_proj": 36,
+      "k_proj": 36,
+      "o_proj": 36,
+      "q_proj": 36,
+      "up_proj": 36,
+      "v_proj": 36
+    },
+    "all_modules_under_language_model": true,
+    "vision_lora_module_count": 0,
+    "lm_head_lora_module_count": 0
+  },
+  "layer_thirds": {
+    "early": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "middle": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "late": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ]
+  }
+}

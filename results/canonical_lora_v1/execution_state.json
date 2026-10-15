@@ -1,0 +1,2112 @@
+{
+  "schema_version": "counting-adaptation-run-v1",
+  "protocol": "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_counting_v1.json",
+  "protocol_validation": {
+    "schema_version": "canonical-lora-counting-v1",
+    "split_sha256": "5f4e7c76d13a8cdb1eee26e2cef7eb1a8869aac421b46276c8170f421702a80c",
+    "split_sizes": {
+      "train": 1080,
+      "val": 360,
+      "test": 360
+    },
+    "domains": {
+      "d0": {
+        "metadata_sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8",
+        "n_examples": 1800,
+        "distractor_groups": 0
+      },
+      "d1": {
+        "metadata_sha256": "b1b00f8b5825efe62b435df535a8b77459cee9c2993f8b2c0c5447f3669c656e",
+        "n_examples": 1800,
+        "distractor_groups": 1
+      },
+      "d2": {
+        "metadata_sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c",
+        "n_examples": 1800,
+        "distractor_groups": 2
+      }
+    },
+    "n_models": 2,
+    "n_training_runs": 30,
+    "n_runs_by_method": {
+      "attention_parameter_matched": 6,
+      "attention_r16": 6,
+      "full_r16": 6,
+      "mlp_r16": 6,
+      "output_head": 6
+    }
+  },
+  "model_cache_validation": {
+    "Qwen3-VL-2B-Instruct": {
+      "snapshot": "/workspace/Ahmed/generation_loss/.hf_cache/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "weight_files": [
+        "model.safetensors"
+      ]
+    },
+    "Qwen3-VL-8B-Instruct": {
+      "snapshot": "/workspace/Ahmed/generation_loss/.hf_cache/hub/models--Qwen--Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "weight_files": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ]
+    }
+  },
+  "selected_raw_models": [
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "expected_lora_parameters": {
+        "full_r16": 17432576,
+        "attention_r16": 6422528,
+        "mlp_r16": 11010048,
+        "attention_parameter_matched": 10838016
+      },
+      "parameter_matched_attention_rank": 27,
+      "parameter_match": {
+        "reference": "mlp_r16",
+        "reference_parameters": 11010048,
+        "candidate_parameters": 10838016,
+        "signed_difference": -172032,
+        "relative_absolute_mismatch": 0.015625
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "expected_lora_parameters": {
+        "full_r16": 43646976,
+        "attention_r16": 15335424,
+        "mlp_r16": 28311552,
+        "attention_parameter_matched": 28753920
+      },
+      "parameter_matched_attention_rank": 30,
+      "parameter_match": {
+        "reference": "mlp_r16",
+        "reference_parameters": 28311552,
+        "candidate_parameters": 28753920,
+        "signed_difference": 442368,
+        "relative_absolute_mismatch": 0.015625
+      }
+    }
+  ],
+  "selected_runs": [
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 6422528
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 11010048
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 27,
+      "lora_alpha": 54.0,
+      "expected_trainable_parameters": 10838016
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 6422528
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 11010048
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 27,
+      "lora_alpha": 54.0,
+      "expected_trainable_parameters": 10838016
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 6422528
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 11010048
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 27,
+      "lora_alpha": 54.0,
+      "expected_trainable_parameters": 10838016
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 15335424
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 28311552
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 30,
+      "lora_alpha": 60.0,
+      "expected_trainable_parameters": 28753920
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 15335424
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 28311552
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 30,
+      "lora_alpha": 60.0,
+      "expected_trainable_parameters": 28753920
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "output_head",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42",
+      "lora_scope": null,
+      "lora_rank": null,
+      "lora_alpha": null,
+      "expected_trainable_parameters": null
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "attention_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 15335424
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "mlp_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42",
+      "lora_scope": "mlp",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 28311552
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "attention_parameter_matched",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42",
+      "lora_scope": "attention",
+      "lora_rank": 30,
+      "lora_alpha": 60.0,
+      "expected_trainable_parameters": 28753920
+    }
+  ],
+  "selected_knockouts": [
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 17432576
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d0",
+      "source_data_dir": "data/color_count_0distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d1",
+      "source_data_dir": "data/color_count_1distractor_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    },
+    {
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source_domain": "d2",
+      "source_data_dir": "data/three_color_reference_1800",
+      "method": "full_r16",
+      "seed": 42,
+      "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42",
+      "lora_scope": "full",
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "expected_trainable_parameters": 43646976
+    }
+  ],
+  "completed_raw": [
+    {
+      "model": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "expected_lora_parameters": {
+          "full_r16": 17432576,
+          "attention_r16": 6422528,
+          "mlp_r16": 11010048,
+          "attention_parameter_matched": 10838016
+        },
+        "parameter_matched_attention_rank": 27,
+        "parameter_match": {
+          "reference": "mlp_r16",
+          "reference_parameters": 11010048,
+          "candidate_parameters": 10838016,
+          "signed_difference": -172032,
+          "relative_absolute_mismatch": 0.015625
+        }
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1,
+        "n_predictions": 1080,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/manifest.json",
+            "sha256": "73279d76826c4a66fa0479a566cb411cd82b3908244394981c81227b5572a9c0"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/metrics.jsonl",
+            "sha256": "d170a5cd6747e3f4a5c3ba0c9a5e7802fa73241e1ad9d30a000788ca1fa0ef3a"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/predictions.csv",
+            "sha256": "d8c802f1e85092b1d1e7198568ccc8341153c1a4a5ab44c080913098aa4066f5"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/raw/seed_42/summary.json",
+            "sha256": "dda279e08569a3c2e71f0b8058d012b2dd7aa8d6fa30990b4168d84b5bbffa11"
+          }
+        }
+      }
+    },
+    {
+      "model": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "expected_lora_parameters": {
+          "full_r16": 43646976,
+          "attention_r16": 15335424,
+          "mlp_r16": 28311552,
+          "attention_parameter_matched": 28753920
+        },
+        "parameter_matched_attention_rank": 30,
+        "parameter_match": {
+          "reference": "mlp_r16",
+          "reference_parameters": 28311552,
+          "candidate_parameters": 28753920,
+          "signed_difference": 442368,
+          "relative_absolute_mismatch": 0.015625
+        }
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1,
+        "n_predictions": 1080,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/manifest.json",
+            "sha256": "bb0f136d542ece7dbf5a1395191b45a2ee064479ced15bbdfd906ed7b8ffef61"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/metrics.jsonl",
+            "sha256": "7cbcbb88aacfae9c6106979a8ca03909227380261361d3f3e8e061420b01331a"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/predictions.csv",
+            "sha256": "315601a9c441a71be58367de276b61b1e87f62d338e6366a081c225c06ef6f3e"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/raw/seed_42/summary.json",
+            "sha256": "f6de7b325cf507daa81ba990d318b153f1dbbaa24618dc69118a2610a729b991"
+          }
+        }
+      }
+    }
+  ],
+  "completed": [
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/manifest.json",
+            "sha256": "ce3900840385b7cd4dbb47a07d51662e03ac17af76b2a3b73ffc71bcabb5631e"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/metrics.jsonl",
+            "sha256": "d04cb888673a319ebf8738df93bf9a40c05ed5fcbfc685648506b068339c25b4"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/predictions.csv",
+            "sha256": "b7b52b161b56d2514d96c52f3c40d3224ccd1e5de79b3b58df5427d06cfad3f3"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/summary.json",
+            "sha256": "ec08d5ac64e3a9805e2563650b6fef4fcf7b166d033086f8645a08263b01453a"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/output_head/seed_42/selected_checkpoint",
+            "sha256": "59efe00a6d102c3146575e42c8f9ae9d1642cb7b4de6f30748d3bb3f40ce4eb7"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/manifest.json",
+            "sha256": "7f995f7618341d5c5457704bc52d605ea29d687107b02dff813f577a83b03232"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/metrics.jsonl",
+            "sha256": "3ec138c3614f6caac3e380a5bfeb3708cc9afadc57c6eda35458ff602c928756"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/predictions.csv",
+            "sha256": "4dd2ad1e09b141ca9170a5382c49ce6d451c8efa189931f47e61714fa4c3aa17"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/summary.json",
+            "sha256": "68d94f7ad82f9cae4c7c2310e559917ac8e97bfca3da075ccea300496a68c326"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42/selected_checkpoint",
+            "sha256": "b62cc8aba875afb0e81e9696921037c91730043faeb883768f14e51f3ac9ce38"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 6422528
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42/manifest.json",
+            "sha256": "ee4210d41265303eef330c0a386dbe56823c3269769df76e08ae57b8bb20b833"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "d91df8940aa7697712e22a18b3a76c4ebefef7f52107b96d87eac2c9787e3b08"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42/predictions.csv",
+            "sha256": "a45a4098ee536e63dd4532616c38f241e99015e9d2b0819ae878377d908deac9"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42/summary.json",
+            "sha256": "5e628554a52a4d4e16c9aee8f25056fe4fd7698a1f86948d6e509d8ce50f8092"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "9e3e2354c0b00ebf494b709b125a8fd8eaf8e1a3ba1b3ba27727f28431dad4cc"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 11010048
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42/manifest.json",
+            "sha256": "f160b15b7dbf0c432329afdc545aa41a1f9975858530cba0dbace276423c4500"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "845431545da5e8450ebcf9bb9228b9caeaf8170ed8ddfd94904454d9f3695c78"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42/predictions.csv",
+            "sha256": "245fd93060ff938d92aec21f44c6b1814db3fda9e00d0a783713db0ef94eb11b"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42/summary.json",
+            "sha256": "c2e8d21b4ed95001916fd4746bcc2e34e0d272a6ba484db00740f4ea0cc4d332"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "e0b7fbc1df2cfc2b0d5d7b7d31df043c9420f8cb485cfd9ea20d4aa2d4b1789f"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 27,
+        "lora_alpha": 54.0,
+        "expected_trainable_parameters": 10838016
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "4c651b5986f4107c91e10733673c52bc8bc75cb25cb902dbe5c1131a14f67240"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "2b5521c17622d922fa2ce5265f47919cf5fdc1764248e67a1b3ecc5bc61e024f"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "106d83bb630796df7a8a88ec8dba36ae7c65564490e92c959f3a0a00a7de080f"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "7c2666bb6ea51b80c174dd79969bd9cac0e742daafdb884a7c333683b6f0c6f1"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "c07afbeb9ca09fb0b0f6045844b0421f5bf73933b88807b603ad5d8d26972b78"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/manifest.json",
+            "sha256": "841639d6c8a4728cb2109b7f84a63c4ff20ff9c912d0fdfbad69e2c2a11e750b"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/metrics.jsonl",
+            "sha256": "bbc2d294a76c2fe79455826e0bc78542c850f00cc5fc28d4b9dcde066956a4c9"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/predictions.csv",
+            "sha256": "62444c0f38cd0a14a0449785b04f026e0baa1ec50485f3157dc45d5b64e448d5"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/summary.json",
+            "sha256": "f93f5ce2e116cad117919a33e0bfa5b1bc938ad99c9e3f63c0a55e834357ed38"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/output_head/seed_42/selected_checkpoint",
+            "sha256": "86a33f31bb9b4eb3093387ee45fe7816c0e35b7e55b241de86a71bd2be727fb4"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/manifest.json",
+            "sha256": "79451ef4e695d4f2daa353db412c27f828baab8c7dee422ec54a3d4d4737d07b"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/metrics.jsonl",
+            "sha256": "4525bd484d5b3900a7895dcc8e651823b0d23736c8d326f0ab673c55a49f9fc0"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/predictions.csv",
+            "sha256": "eebb7db7e1682a05198a98bf00abc03c29b4a9c51cde7b26d49d56b5e2bdc9f8"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/summary.json",
+            "sha256": "cee900742d99fcacac952b5bcfc79a0c801494ac7718d1f9abfd38f95dfc52f8"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42/selected_checkpoint",
+            "sha256": "fabf4648d87f824e53729638cb84c33f63464fa6aad05775a27d739df9575f4c"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 6422528
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42/manifest.json",
+            "sha256": "21607dd6cb6a69f802f3417226cf38e49f208aadd033ec11916ee025891ed62c"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "ea1599caf080a893e8b377351835e9c0d348ad5545729b0f04da1f581233d62a"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42/predictions.csv",
+            "sha256": "c5824a2a24b1ab9f4c20988dc03a97f9d4ad68d3fc6cdb3f6e103f87a6a66ec3"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42/summary.json",
+            "sha256": "36bbb555efbb89b1ef4b681d8d205479308d98673a680bf72b65fa3f30a0ff4f"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "677e36d35be50ddc876077edb3dfcf636e553ec7e7487c6d77fb77edaecd4275"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 11010048
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42/manifest.json",
+            "sha256": "19d92e48eadfef15011428990251b1399857a732c65f38e60f80a88745874508"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "be0bd97200d5583c287069c3ca50ac95512ce3c54a2c541a5309fb988af62887"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42/predictions.csv",
+            "sha256": "034fce12bd45771d24063fbc2892eda4a33bf9ba57c539c059e7c2307be5016a"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42/summary.json",
+            "sha256": "571aaa4771469b00864b6948352f3ceaed24f4ae85b1810654cffbe7a16e72b0"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "76632f5dc359cb0ef4968ff8ecab246ce29c85daa64d4601b399a5d4f04d4eda"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 27,
+        "lora_alpha": 54.0,
+        "expected_trainable_parameters": 10838016
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "75e56316c59a120431b54e2c7358d8f79e63490040f041b6b3bf1e7991ac4c20"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "466ee8f2d274c31f5282c5cfb709041b27ca80580d7425d9c03238cc3b57a0e3"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "6420fd02a102178ca3c686ea68899217cbff646dadf4caaec1f307ac8536d32c"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "047fc69e4ca6129d8e831c4ff11f68388515b013867c09860df9e8653a1851ed"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "465afd99b73880a810378a0ad621ce65ed3750793e0c0ca173378afd5ce72493"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/manifest.json",
+            "sha256": "3f13a97774d031df86b18ceeaa94347711b0096a56911e50b3646478c90e144a"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/metrics.jsonl",
+            "sha256": "457062fca805ff26ceb183561a142e40fb832ca4416e2264c059e9ec3baad05d"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/predictions.csv",
+            "sha256": "3bc11b9bbf65c641aac5c0249e42350773ba435e35755198f70c51f655945a7a"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/summary.json",
+            "sha256": "fbba08ea4b59fc94b58ba62fd56949ac0c7776a312102e6314b243e68a0be320"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/output_head/seed_42/selected_checkpoint",
+            "sha256": "38a58203e85052f487609ac7555a47b5ce80b1bcd82119ac58541b3e1a378e7a"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/manifest.json",
+            "sha256": "b551e593b5cbd6d3381f622500d141d936d799f8a2ef8b0602f01b9f664c4daf"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/metrics.jsonl",
+            "sha256": "b9f421829acfc9de3485a30ff84a724338a2831ce665ba3f4b13b538d2c6aca2"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/predictions.csv",
+            "sha256": "9a3bf40d933ae27e2bded93ca11dd65a35cd3d3a8adc6226c0dcd2b6c092f1e1"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/summary.json",
+            "sha256": "a10ab2c5f03c334584fb3c06f7be6d4399a6751e48601b1e7cc54f5bd5e9e317"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/selected_checkpoint",
+            "sha256": "5ebe28a07645a28c17b6bf56535a2401c10f7d05bdeae3ef95b754395b1c7138"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 6422528
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42/manifest.json",
+            "sha256": "48fb55215c370966ae8bc6f9152cf435acf62d55c2e23787fbb0799ce41b36e7"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "431856a2a955dbea32cf283830a8feec48579116aef170db6853b8f4814719dc"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42/predictions.csv",
+            "sha256": "433c82a53a51f8383236688077a0ebcddde062de259fc74c24676b32f0fcef70"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42/summary.json",
+            "sha256": "ff11714ac1530abdafa3ad97ced623d66f2ed4dfdb8e1a23f1ee6872f56374dc"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "4c48cf5f390fde1120c805a884a09a12b3892de33092cc2677cca5e82f8c4328"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 11010048
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42/manifest.json",
+            "sha256": "18db1efe89bc8faaa4c0418765771f4a0efd2b30bdfc8bce9b437ccbcea3503b"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "b6cd8ef1a0d29729e489a664c15e84a6dccd18b9045ca1cbb3294b59223395f3"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42/predictions.csv",
+            "sha256": "565bc1576cc6e0d7296ac158a0170dc1bd2d69d8705be9ddcd1382a059d29e71"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42/summary.json",
+            "sha256": "572618261a6cd45c0dff355b884178a38ccb70543ca402add1eb8f8aa7cdf6b6"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "5647144dcd0fdfaf568ecf5bae7f13a90864ed2d80bcf5520d06b6a0ac0e97b8"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 27,
+        "lora_alpha": 54.0,
+        "expected_trainable_parameters": 10838016
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "fb1614af59a068b43bd4b35d997e2eb5efc16d57aeb20d11ee36d524d6d22c46"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "43b5175d0b98d75b36de159ab8fd8ffcc65a28b400ff9b9a9e6b2ad095ad8bd9"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "d1c4dc7c9fa65e75ce4f0b406ba22f5c2e566f3764fe6db62ef7b0432f7811ca"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "7919cacd9a82594eb32aece7a083a6bf3a16d63c0f7a2a47af6fcefc8b2d7e58"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "a80b11e4f083596c1a9fa2cdad203094581623b2c0ce73de309ead6eca243ca4"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/manifest.json",
+            "sha256": "c1a2d23700cf7afdb00b384894870bf5ee5847add6570ec39d1430d8f0f1d5ab"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/metrics.jsonl",
+            "sha256": "d49bb77c010e412eb7c383755f630afd39e2ebd60933b4d17054903942212da0"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/predictions.csv",
+            "sha256": "45d152b61e3ac8ea199150a0a1e9bd131fc9b649eb2908a6dd9bc06ccf79a60a"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/summary.json",
+            "sha256": "ae755bc37102d4075c779c0f9ee86c1c0c2a867499920382d6fa917cb59df4b9"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/output_head/seed_42/selected_checkpoint",
+            "sha256": "7f12f3b0c23701a978ebefcbdcc67cdfcd269c27d40e1229f9f09c018fca141e"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/manifest.json",
+            "sha256": "935913a2b42f03fb4e4996c88e76c11171e8d64420a5fa07ad99740e880781e7"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/metrics.jsonl",
+            "sha256": "dbd7788f2a4c736993a4b038ba3b27196a67ef5012d2b0d400dae613b1e01aab"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/predictions.csv",
+            "sha256": "72af39049dcb8f20794a745d5814ff710d4f656e56697abd7c681c56bbf422b3"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/summary.json",
+            "sha256": "b99d410f1bfe964b8e95a94c71f4298eab8f267a5e0ed5dd7ebe9492742eda1e"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42/selected_checkpoint",
+            "sha256": "a53d24ff02996fb4810c60d8abb0f723a832e794168ffce663f30544aced8b76"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 15335424
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42/manifest.json",
+            "sha256": "2eb690e9f93866df7aa1e31df75d549b456876aae990534455498ea95e5d3954"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "bade33f49c0b32a575783f70b377ac9e4a691bb3f2237470bf5ebbc8a4fbddcb"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42/predictions.csv",
+            "sha256": "dcfd6350e95d1e5184c3d42ed452fab714d385b69b29197f0d31905f2daa0092"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42/summary.json",
+            "sha256": "795ec4db517dda41e71f7445fc81eacf0aafae334bb2f296f04d5b9d7cbb6628"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "0a5d48d1d2c9d4f17e60a59a08b8eae3e21d4dceeb13dba1d8a4388bc847bca0"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 28311552
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42/manifest.json",
+            "sha256": "11f3484a605ddac21c9efda081161bae80bf3ab3adda36618450a7c672062c35"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "b7bd4edad3bc01089b875dbaf4dd8190b175d2aa55286fc594bb2e7a51e46e52"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42/predictions.csv",
+            "sha256": "e728e161e72f0266bae7f3cf89caf8b5aa5ded680a0a103d10488d5584d6d379"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42/summary.json",
+            "sha256": "4ada16ab6afd14fda3275c498e93aaa65644ec5d63cbec9e62ec307143286725"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "c4d4936326e1776b1dc3d9385396192bb1d06dbbc8ef17fe08e234e4d26069c0"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 30,
+        "lora_alpha": 60.0,
+        "expected_trainable_parameters": 28753920
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "7b4ff1f2195f4c5bec3e6a4d0c60a79ad7992beb93c3f2b95be5e5ce13b5549b"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "ceffe49dd58544c9bbf162d3e72d873f86e922b27c3011ca76e6034f55b1a0be"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "7210c8a8893e3d49f9ed92e7d26671adc967568bb735ed2dee6dc9b2b907d21d"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "d5bfd44ab5cb22f8d9a5491b29f85da80f602ea780914380e25027f7255dc90c"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "4e094313d423fd0bc30a5f698dd8eef3586811abb5f10d2f072f8523486776f7"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/manifest.json",
+            "sha256": "0d9a19118e793cc66d69b80d1cbe635d9b9ca4d2292e2229f3bbb1224b221a08"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/metrics.jsonl",
+            "sha256": "e4ee752df4dd3ba6647ca6bf796c2b0183ed38b3670c197dd16ed8a3ab634b4e"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/predictions.csv",
+            "sha256": "9da53866ae6e6bca8b6490ffa06c0a6777ac2f1bb612c3a9d3ab4d4473524806"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/summary.json",
+            "sha256": "4bd0ad79fa588c987e3c76f4c4d4147020577e7f57e655a1e669e914644ecce3"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/output_head/seed_42/selected_checkpoint",
+            "sha256": "aac94f2f58d0fca3f2e5314760f961faba23279b55d3b9db3d1c24dee62641b2"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/manifest.json",
+            "sha256": "469158ea91daf53a63be43dbb6fee941178debcb64f24e48fb1c00a6ab6c1f98"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/metrics.jsonl",
+            "sha256": "eca4258eceaf89ed93105e08dca0269b72774940b3d884ea5455a63919165e0a"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/predictions.csv",
+            "sha256": "9120bab0ceb3a16fc45426f7de5ace0af37e3d4725ace3fee91d5a9782fe145c"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/summary.json",
+            "sha256": "336a35a5f674b5b1e41837e7a51856c3f571c7dd1f6aad6c8105ba6f4170420e"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42/selected_checkpoint",
+            "sha256": "3ee973c72f04d1347c7f9bf0d64d8d4462ccc9ea79c2c41129db90db16f4dbab"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 15335424
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42/manifest.json",
+            "sha256": "fc817ccb7a8a77984e15b952b4457d484a2d19e36cd7ab0242406d401ab45bca"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "a336be039d643f7120fa80369ae0e930c34abd64f27571f779c9956c98c12776"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42/predictions.csv",
+            "sha256": "bbe90bfc4725a5d017111ec79447ec48b5e94e3151fcc77aeeb2f08000548b1a"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42/summary.json",
+            "sha256": "95536a24584baf1347e357f404576f2971b27906914935ed45ff6191f57494b7"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "f14dc832ad1affcfa30405551258daf80b18c3a409aa76e38d06b3d62293dcf4"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 28311552
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42/manifest.json",
+            "sha256": "2950f3ae01948d3e3a48141a3f990bbecc841ca0e0223ceea3a36c059d65884e"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "b5cbe2ab479c01cb40ba8c6af04d42cb7401e6f3452a8e814f41eea0d1c493d3"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42/predictions.csv",
+            "sha256": "9056e3d593d2ddecd26f502798060cc3edcae5ccff97562cb3a20e9b0458e45b"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42/summary.json",
+            "sha256": "b8cf87e11a0a959c5117bb26e869dc42dd094ff379b1dc6612a637f539b87ae0"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "e7731d3857bd6053280c0ae0d3fc29945dcc4df67a09e56fe32aee486ed87061"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 30,
+        "lora_alpha": 60.0,
+        "expected_trainable_parameters": 28753920
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "15dbeee091946d1f0a681b4dd9889b5cd4c363bac6f694d1abed1f5d0a2a3189"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "c529832c3665091edea63934b99acb4e2873b1a750daa9d17086ef9e1581e2b7"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "85dc669ea33eea9d2c11a780cad0b89f61666be79f246ad90f0a846f1d9adff6"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "2f4d087d411caa0721a03fd2aa13f22450036a19090368f654830fd004131dfc"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "62670efd9342bf956fc6fb429b60826b759c6ec4dc99aaf79433c07e668c7e05"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "output_head",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42",
+        "lora_scope": null,
+        "lora_rank": null,
+        "lora_alpha": null,
+        "expected_trainable_parameters": null
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 4404,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/manifest.json",
+            "sha256": "4c815945e8f0938c5ac07858c70d95dfa799f3be9592640305637cd2672d5672"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/metrics.jsonl",
+            "sha256": "fdcab19d2f9b35e1bb05e36fc18870bb89233ccc8adfe5a50c973cb0d7659224"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/predictions.csv",
+            "sha256": "5fb849ccc43f70e473d122d4aed2ca78c521e473d89f0acfe3aa0a18660e15a9"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/summary.json",
+            "sha256": "6f859506a37ee872e9cdc4612770313420323b95a0cf903ab84b1871427093e6"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/output_head/seed_42/selected_checkpoint",
+            "sha256": "0d1109a63cd3df4e596d2ebebf563fb2a3589c4e253c7f7ee4a76b8dbdca0cd8"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/manifest.json",
+            "sha256": "14e55fb943a7f6fda2130206dfe1c2c3e87a5649ec592b825990ab8970d3c418"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/metrics.jsonl",
+            "sha256": "f7a7fde32d327689dce1224ef6ea05e42c1165abd8185b48100674d318d6f6f4"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/predictions.csv",
+            "sha256": "c897fcf5078bf19feeab9c37661c16ac03409c6e900a999b993733be71ac88f1"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/summary.json",
+            "sha256": "f0c2ad5edbab1545cc0f7d3dcfee2fff04f3fec2eef3de87bce57b2efa7f3184"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/selected_checkpoint",
+            "sha256": "d20dc0bc8d5359c33cc2b7e0e1fbf89ee9bd8908e1b1964658cb0c1022949224"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "attention_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 15335424
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42/manifest.json",
+            "sha256": "88e6f61f888b29ffc955fc7c74b3bb6dbd0e9e390e8c0bb7d355e7d056101973"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42/metrics.jsonl",
+            "sha256": "d5158350d97671a56be4afa08a76f50e3060ab41a31a7e15bb49015430f64bd8"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42/predictions.csv",
+            "sha256": "c939959a5174c318a32d5184abc2c5491195974a3431adee3976ef6ca347f240"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42/summary.json",
+            "sha256": "dcb5674097876c9da873425b07e51536a7c467887af8203585b9d1f3535b81dc"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_r16/seed_42/selected_checkpoint",
+            "sha256": "b1aae1f7b91e56507ceb12b5b824b0120dcb5c5e856cb043610a408b5b5754e3"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "mlp_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42",
+        "lora_scope": "mlp",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 28311552
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42/manifest.json",
+            "sha256": "218e2e22454b461568f81c5be37c3c66c7994b6e254e351d06c3d1c029c3f19c"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42/metrics.jsonl",
+            "sha256": "55962d6a02aafcc81f489404e32dc2c04d40367dce35e03b562879254f4615b8"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42/predictions.csv",
+            "sha256": "d7af13730d3997616011738b96534fa0774c90815130f2045aae43c6fdb8f68b"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42/summary.json",
+            "sha256": "f7e3e17e8806d3d773c7506fa46a7d2764cc797853f1c713a0aa3a4c996d6a4c"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/mlp_r16/seed_42/selected_checkpoint",
+            "sha256": "338162efbfd3c0e8ced2f1a05209fcb2b453ac4508e45e2e117c92819b14fc94"
+          }
+        }
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "attention_parameter_matched",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42",
+        "lora_scope": "attention",
+        "lora_rank": 30,
+        "lora_alpha": 60.0,
+        "expected_trainable_parameters": 28753920
+      },
+      "validation": {
+        "schema_version": "counting-adaptation-run-v1",
+        "n_metric_events": 1091,
+        "n_predictions": 1440,
+        "artifacts": {
+          "manifest": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42/manifest.json",
+            "sha256": "9eb5083455fbb06f5f8a2dd6ee005f55f5959aef394a7c3984a139f65da5d192"
+          },
+          "metrics": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42/metrics.jsonl",
+            "sha256": "f14c0d13de41cb82ff754d11609ce8cf65226435c85a8f8cb102f3d8524d76b3"
+          },
+          "predictions": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42/predictions.csv",
+            "sha256": "eaf78be2dd5916947673742454df314b3156c70c57cdc6647e6b8ae10acbb888"
+          },
+          "summary": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42/summary.json",
+            "sha256": "ca9c0a40a4eaa63b45ce411087568fbc7fb6f4ffdbe71307b02ff3d0f66eb863"
+          },
+          "selected_checkpoint": {
+            "path": "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/attention_parameter_matched/seed_42/selected_checkpoint",
+            "sha256": "d2c660a52df1980ea0118525f6d1ceca35186ec34982cbe0316dda4c9bf99103"
+          }
+        }
+      }
+    }
+  ],
+  "completed_knockouts": [
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d0/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d1/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "model_tag": "Qwen3-VL-2B-Instruct",
+        "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 17432576
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d0",
+        "source_data_dir": "data/color_count_0distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d0/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d1",
+        "source_data_dir": "data/color_count_1distractor_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d1/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    },
+    {
+      "run": {
+        "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+        "model_tag": "Qwen3-VL-8B-Instruct",
+        "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "source_domain": "d2",
+        "source_data_dir": "data/three_color_reference_1800",
+        "method": "full_r16",
+        "seed": 42,
+        "output_dir": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42",
+        "lora_scope": "full",
+        "lora_rank": 16,
+        "lora_alpha": 32.0,
+        "expected_trainable_parameters": 43646976
+      },
+      "validation": {
+        "n_predictions": 3240,
+        "n_summary_cells": 9
+      }
+    }
+  ],
+  "failed": [],
+  "status": "complete"
+}

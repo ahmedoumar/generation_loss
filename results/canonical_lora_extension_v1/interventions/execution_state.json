@@ -1,0 +1,74 @@
+{
+  "schema_version": "canonical-lora-intervention-matrix-runner-v1",
+  "protocol": "configs/finetuning/canonical_lora_extension_v1.json",
+  "protocol_sha256": "8c50c6fc9fad2b42d7612edda85502c894e2dc32f176a0296d7fb0259461caa3",
+  "started_utc": "2026-08-30T14:30:18.174235+00:00",
+  "updated_utc": "2026-08-30T15:25:26.600760+00:00",
+  "single_training_seed": true,
+  "runs": [
+    {
+      "model_tag": "Qwen3-VL-2B-Instruct",
+      "output_dir": "results/canonical_lora_extension_v1/interventions/Qwen3-VL-2B-Instruct/d2_full_r16/seed_42",
+      "adapter": "results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+      "started_utc": "2026-08-30T14:30:18.174726+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/evaluate_lora_scaling_layers.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "--model_revision",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        "--lora_adapter",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-2B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-2B-Instruct/d2_full_r16/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 19440,
+        "n_cells": 54
+      },
+      "summary_sha256": "bd7308a84d7d714cb73bf61d952db5d2c29ecf3ec86436e9a7d1828c4addc596",
+      "predictions_sha256": "7dac757d486cdbfa51da290b7a72c68d24e7ca72647eda6270d91483dc6ffb18",
+      "completed_utc": "2026-08-30T14:50:08.877981+00:00"
+    },
+    {
+      "model_tag": "Qwen3-VL-8B-Instruct",
+      "output_dir": "results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42",
+      "adapter": "results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+      "started_utc": "2026-08-30T14:50:08.894196+00:00",
+      "command": [
+        "/workspace/Ahmed/generation_loss/.venv/bin/python",
+        "/workspace/Ahmed/generation_loss/scripts/finetuning/evaluate_lora_scaling_layers.py",
+        "--protocol_file",
+        "/workspace/Ahmed/generation_loss/configs/finetuning/canonical_lora_extension_v1.json",
+        "--model_id",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "--model_revision",
+        "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+        "--lora_adapter",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_v1/Qwen3-VL-8B-Instruct/d2/full_r16/seed_42/selected_checkpoint/lora_adapter.pt",
+        "--output_dir",
+        "/workspace/Ahmed/generation_loss/results/canonical_lora_extension_v1/interventions/Qwen3-VL-8B-Instruct/d2_full_r16/seed_42",
+        "--eval_batch_size",
+        "8"
+      ],
+      "status": "completed",
+      "return_code": 0,
+      "validation": {
+        "n_predictions": 19440,
+        "n_cells": 54
+      },
+      "summary_sha256": "1548bb861be2c58917947e4bdea09b68ca68f9b9cea77aeea77c47fa8a228d66",
+      "predictions_sha256": "f9b2d4c4a58ad38bfd6d8547ca8636dcad02c3bd995055893f1fc9cbce1fa475",
+      "completed_utc": "2026-08-30T15:25:26.587097+00:00"
+    }
+  ],
+  "status": "completed",
+  "completed_utc": "2026-08-30T15:25:26.600733+00:00"
+}

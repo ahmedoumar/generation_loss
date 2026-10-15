@@ -1,0 +1,598 @@
+{
+  "caches": [
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "raw",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/raw/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "f06337196f6c3ab9d2f3b94f3464941610a72df8761e52e251a7e29949156f2d",
+      "elapsed_seconds": 14.965066310018301
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "raw",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/raw/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "f611d7aedeb0dbaa2440998d855e1fe7faaae398ec45c01754d87ea9c57184a7",
+      "elapsed_seconds": 14.745806653052568
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "raw",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/raw/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "e5e7f9346254e5c94286655f3b4396662d59a730ea56041832da0ca6756cab8b",
+      "elapsed_seconds": 14.80400612205267
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "5874ae7367b78c6a6398c02067e4a70ec9f55682ba17687db8cb54d056d860c1",
+      "elapsed_seconds": 19.284243881702423
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "c57e4a9f834aaf2838757d38ef34ae9c712501e1a6019b8038437cbb82b4b75e",
+      "elapsed_seconds": 19.265026666224003
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "aba47e02a57fd35aac8e9869fceed8cf9f06382246d7e493f5771e79a3db8978",
+      "elapsed_seconds": 19.20345377549529
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_attention_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "ef743c07f90e9586ecead6a51c2b20d7e1fcb93b9d91d8ea456d85d8e3bd7522",
+      "elapsed_seconds": 19.20542560890317
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_attention_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "f9c180d30df4f470f504ec86046176360d80bfee9fbff74c9d03794bbf4ff576",
+      "elapsed_seconds": 19.294648110866547
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_attention_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "2437978ff515a73eff0983f2d196e19bf44213a92f2bf0580676241f24a18f7f",
+      "elapsed_seconds": 19.547403432428837
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_mlp_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "271b755349ae572898becb80ccfd531cf2bedc7ba4f26a809ed9c6f76dda5617",
+      "elapsed_seconds": 19.47426863759756
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_mlp_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "af76595fdef91891fb3c41944b2f8ecda158ce6530ebde2eab5405d9f320d1eb",
+      "elapsed_seconds": 19.34766674786806
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/full_r16_mlp_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "6ba48ea2c104979a63b63a20389515296cd754869bceef36e4971db685677f8d",
+      "elapsed_seconds": 19.358303517103195
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "299fe60ed6a95b72bac7832da6130ba2bcc94261a0ae80c7ab9eba4fbb1b872e",
+      "elapsed_seconds": 16.24994808807969
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "4be15d108fa5df6a74185415b82a8d8ba3e3c59df0017c1a6ce736c597f151ea",
+      "elapsed_seconds": 16.128059815615416
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "450fbb3ae789bd626c05d400c3999e237b4181b2945ad19c14ddf539979221ad",
+      "elapsed_seconds": 16.34721451252699
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/mlp_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "6c0bba72cd27070002b08a80af9e31a1e09875b196407b2a102693ec111382ae",
+      "elapsed_seconds": 17.817810099571943
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/mlp_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "34d09562dfca5992e2bcbdcfb1a7f949a9dff4f054a1f9ce5dff41b105c456ce",
+      "elapsed_seconds": 17.763815253973007
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/mlp_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "6749efc3bd2820e87cf8117f6b4a154c0dd78ce321e530ec7426bcca9ec52ea5",
+      "elapsed_seconds": 17.808136470615864
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_parameter_matched/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "17076b99bc8f2b6c697525ceac2bb59bcbdd920d927bd3368f712314307babde",
+      "elapsed_seconds": 16.292969051748514
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_parameter_matched/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "0bf8ec88cec7df4c6a5f28b520dc051109650ce2c0c0f42e70d81fdd5cc2a04e",
+      "elapsed_seconds": 16.20350082591176
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d0/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d0/attention_parameter_matched/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "4973dcaa4f0505c4cc1d7e61bb73f3070cf886f1832a457205d92f35f1d0cd10",
+      "elapsed_seconds": 16.185897137969732
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "a30d9c0c9a77157980cafcd5f3e48e0a8e30d3b2410b572590f3748cad117e14",
+      "elapsed_seconds": 19.15668324008584
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "0609c828d390f05fbf12db8f58a8f001f6b6f22d7db7b02543e10cc5dfd8892f",
+      "elapsed_seconds": 19.143931422382593
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "3ea085ea306bb4586fc5a6624f6c392d2adaf5a6f1e563f5dba6e968f3e99ea0",
+      "elapsed_seconds": 19.259350337088108
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_attention_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "73158b121cbc72cd149b37349b5d2e5936e6630f13bd88af297e7a44b4d73488",
+      "elapsed_seconds": 19.22960215806961
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_attention_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "157203090ecc680415b9c542c51c826eddfeeeb7a71b98fbbfe025970b141090",
+      "elapsed_seconds": 19.18632736057043
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_attention_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "2a5126a344014ab00ad42ac64e888a8501e2aa7669163d946edb3511e3c2a23f",
+      "elapsed_seconds": 19.149676978588104
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_mlp_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "652a49c5c3379cfd1a097623af101201e9426351708b9f271db05f1504cb1244",
+      "elapsed_seconds": 19.256542898714542
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_mlp_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "1269b77c5252804bf170bef9e00f40a1a870be16274375299cab3d09f7fdad63",
+      "elapsed_seconds": 19.233806781470776
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/full_r16_mlp_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "67a7f40b84eb5c96052353838b33b4e9e56f5feef1333b9833fcd081d03ad80c",
+      "elapsed_seconds": 19.220445089042187
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "fb378a501213d1a817b9b60da5a0489103f91dd189ba1bfb13026da4294dc7cd",
+      "elapsed_seconds": 16.16756482422352
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "3e4ddaf13debe777762addeb16620800aa7ef9f8b829279d40d3c306fc0c1d17",
+      "elapsed_seconds": 16.17575053870678
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "915fe6f4c7c9e23fa205ae36dc30c65f09a7f1e96912a159f0a32a735fea29df",
+      "elapsed_seconds": 16.173454999923706
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/mlp_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "66834924633b482584f59b6ab8944dc6f83501ac5f0fdf93bc78faca43591eb0",
+      "elapsed_seconds": 17.77713719010353
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/mlp_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "5f3d4041aa732f665d00bd4a0a873e305dc709fe81dce9c23ce64b13924302ee",
+      "elapsed_seconds": 17.68040109425783
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/mlp_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "42f88c534b5627e14297e8afd35cfab1ff514fe81f4a818ed53799490378f5a9",
+      "elapsed_seconds": 17.70841346681118
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_parameter_matched/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "8313cca19e3b2dda7f907a73976eb257f4c2d3383b2bdf88bc7bd8df47f19f1c",
+      "elapsed_seconds": 16.325463011860847
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_parameter_matched/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "0c32b0551326dc8fc839e411f852234e4892e81a1e921a1134c2a507bd96b1e1",
+      "elapsed_seconds": 16.245092544704676
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d1/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d1/attention_parameter_matched/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "2836f40e4bca98ce66146b9c8bf4971639a57b350162e146270d97818557a3a8",
+      "elapsed_seconds": 16.31872932240367
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "14353b4a40a6812cbe824336c4c37ee348d4571ebe33dbba141b161ff5bc6015",
+      "elapsed_seconds": 19.297629661858082
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "8a266534976019c64bfd919becb4b2e5d5d7226e9e389e0767f3afce5c77a886",
+      "elapsed_seconds": 19.21290096640587
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "f5329bb6765de43b80d8cc2c15c9da89beec41853a419a6310727f7ccfe5974a",
+      "elapsed_seconds": 19.205282151699066
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_attention_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "09892873a258c8cba91a534aa89b7aaca149f470732c88a671293ad29a613874",
+      "elapsed_seconds": 19.189168587327003
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_attention_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "7435d8a66bbdd6878d69770d1c55c2a00bd5933b3e114e2ac9422d1f1dd807fc",
+      "elapsed_seconds": 19.155734591186047
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_attention_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_attention_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "977ca8ce4e26a5603e405e9aa6d3bf22fa4c599a07008fa94bec1d76c18018a8",
+      "elapsed_seconds": 19.18745356798172
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_mlp_off/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "3d9a105219c48078f6608974f5d7f61ae181e797bf52d57d976a2ef831724a13",
+      "elapsed_seconds": 19.083315048366785
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_mlp_off/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "432568d1890439185ec1d9ddbe79102451364df6fec91fcea05af17b78a8e6b4",
+      "elapsed_seconds": 19.18660145998001
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/full_r16_mlp_off",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/full_r16_mlp_off/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "d2f25804d80b0a19835926db29bf97e7a5c4208ba64d5ed2530c71b46cae574a",
+      "elapsed_seconds": 19.164714828133583
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "c54fc8fc8818800c6ca5cc56c90d0a97481e89dc70369620da5e3323762d2192",
+      "elapsed_seconds": 16.122471503913403
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "67230ce37b54949f0fe31fd78f9944e573a2293942bfe5c77de6d98eeb824fb6",
+      "elapsed_seconds": 16.122746344655752
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "7540a7bd37f119e98d5ea79b1ebfe46e188984266779d649653fe3a33871cc86",
+      "elapsed_seconds": 16.097607295960188
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/mlp_r16/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "59c8445829951e542269895c74813813a74b6aa8c886d118750892d55ac4bb84",
+      "elapsed_seconds": 17.828450743108988
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/mlp_r16/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "2a8207951dc281330fa52813fd417b85472c3319f0eae20d691dfef24d641586",
+      "elapsed_seconds": 17.793958391994238
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/mlp_r16",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/mlp_r16/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "1d00759e2820dc2241b0fe9dfe3c2b870b8e400e51a1f96d7234f0b6938cbd34",
+      "elapsed_seconds": 17.7911297082901
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_parameter_matched/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "b0491d5c52c96f50952fc32f059506eaae75ab0d091fce38b9bb3acc0b0e767f",
+      "elapsed_seconds": 16.182967007160187
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_parameter_matched/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "c2552624bb2837e22ca7fb970a9a5bce3df3c1900c342333dacc4e1b1f3b85d1",
+      "elapsed_seconds": 16.474963817745447
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "canonical/d2/attention_parameter_matched",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/canonical/d2/attention_parameter_matched/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "fb91a5c57f2c795bf120826c0c602b2fb50655861384825ddd9527f1fd9b12fe",
+      "elapsed_seconds": 16.251656245440245
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/extension/balanced_mixed/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "7cbc0de4fa12dd10c92f3ea91b065ddac6d73088e87897d605858c6164ba0c12",
+      "elapsed_seconds": 19.219428185373545
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/extension/balanced_mixed/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "da03aad27d9ebd53ec2d9982e41a2792d11f4f4f6a1ad043811d7c73a01f4300",
+      "elapsed_seconds": 19.245723329484463
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/balanced_mixed",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/extension/balanced_mixed/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "fe26e53be9bf1a4b79b67de6aa73bf7105053fe5859263437bc9a740006688dd",
+      "elapsed_seconds": 19.241861790418625
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_easy_to_hard/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "4c7d43864d6dff9cbf25fefc26a72904fc3ea0f4a90201da0715eb114592a2a3",
+      "elapsed_seconds": 19.24698956683278
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_easy_to_hard/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "9589cfac135677eece75e5e50bb67ece459010a1ab4200756bf7455099403fb7",
+      "elapsed_seconds": 19.344744443893433
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_easy_to_hard",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_easy_to_hard/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "8f21d64c98a710c1d289d03d06b6acd3054e81487e8356c5c701e4e384a6e89c",
+      "elapsed_seconds": 19.200350165367126
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d0",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_hard_to_easy/d0.safetensors",
+      "bytes": 112069808,
+      "sha256": "d3175441c7eb89967ac840e56e1d1d7928be3debb145e7245d28ea148ca1b807",
+      "elapsed_seconds": 19.170921355485916
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d1",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_hard_to_easy/d1.safetensors",
+      "bytes": 112069808,
+      "sha256": "52ade145f83875cf6c8ebad2b129db8e9fdb9814166c9f7e30f830fe0308896c",
+      "elapsed_seconds": 19.233582790941
+    },
+    {
+      "model": "Qwen3-VL-8B-Instruct",
+      "condition": "extension/curriculum_hard_to_easy",
+      "domain": "d2",
+      "path": "Qwen3-VL-8B-Instruct/extension/curriculum_hard_to_easy/d2.safetensors",
+      "bytes": 112069808,
+      "sha256": "fd43854aeaf9c2d2e4b4d265c5c08ab53a558bff2afaaa4cf972a31fdec57213",
+      "elapsed_seconds": 19.236684013158083
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "models": {
+    "2B": {
+      "caches": 66,
+      "width": 2048,
+      "capture_points": 30,
+      "cache_bytes": 2919798816,
+      "hook_check": true,
+      "zero_adapter_max_abs_error": 0,
+      "sensitivity_rows": 5940
+    },
+    "8B": {
+      "caches": 66,
+      "width": 4096,
+      "capture_points": 38,
+      "cache_bytes": 7396607328,
+      "hook_check": true,
+      "zero_adapter_max_abs_error": 0,
+      "sensitivity_rows": 7524
+    }
+  },
+  "metric_rows": 4488,
+  "defined_raw_controls": 198,
+  "undefined_constant_input_rows": 132,
+  "test_count": 12,
+  "tests_failed": 0,
+  "pdf_count": 8,
+  "png_count": 0,
+  "pdf_checks": [
+    {
+      "file": "analysis/figures/2B_linear_cka_canonical.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/2B_linear_cka_extension.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/2B_svcca_mean_canonical.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/2B_svcca_mean_extension.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/8B_linear_cka_canonical.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/8B_linear_cka_extension.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/8B_svcca_mean_canonical.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    },
+    {
+      "file": "analysis/figures/8B_svcca_mean_extension.pdf",
+      "pages": 1,
+      "raster_images": 0,
+      "text_outside_page": 0,
+      "overlapping_words": 0
+    }
+  ]
+}
