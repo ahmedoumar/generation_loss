@@ -1,0 +1,42 @@
+{
+  "date_utc": "2026-07-16T22:10:33.341013+00:00",
+  "args": {
+    "source_dir": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800",
+    "output_root": "/workspace/Ahmed/generation_loss/data",
+    "overwrite": true
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {
+    "source_metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800/metadata.jsonl",
+      "sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    },
+    "source_images": {
+      "path": "/workspace/Ahmed/generation_loss/data/three_color_reference_1800/images",
+      "sha256": "baf3bd68f67d0f5dbc691dfc14868dfd19fa6cb8ec0fa5259a57ff653177eeb3"
+    }
+  },
+  "outputs": {
+    "metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/metadata.jsonl",
+      "sha256": "df65c331d98cd6061fc04fe4dfbe3c97390d7f65c04ea8895466eb7fb0fbb7b8"
+    },
+    "images": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/images",
+      "sha256": "ab97aa644f44cf5f11a5376e10ebe9430d27f67360691dd220050f30daeecc5f"
+    },
+    "dataset_audit": {
+      "path": "/workspace/Ahmed/generation_loss/data/color_count_0distractor_1800/dataset_audit.json",
+      "sha256": "058fcc65af9885fdc56771da3a5bee75e77ee1d041d408afa640302b55e2bf45"
+    }
+  },
+  "notes": "Matched distractor ablation; target objects and canonical source split IDs are preserved.",
+  "dataset_name": "color_count_0distractor_1800",
+  "distractor_group_count": 0,
+  "prompt_conditions": [
+    "answer_only"
+  ],
+  "matched_source_ids": true
+}

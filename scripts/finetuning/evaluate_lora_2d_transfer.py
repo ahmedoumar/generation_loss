@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Evaluate a two-distractor-trained LoRA on matched 0D, 1D, and 2D tests."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import torch
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SRC_DIR = REPO_ROOT / "src"
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+GENERATION_DIR = SCRIPTS_DIR / "generate_response_and_activation"
+for candidate in (
+    str(REPO_ROOT),
+    str(SRC_DIR),
+    str(SCRIPTS_DIR),
+    str(GENERATION_DIR),
+):
+    if candidate not in sys.path:
+        sys.path.insert(0, candidate)
+
+from genloss.artifacts import dataset_fingerprint, fingerprint_id, prepare_output_dir
+from genloss.finetuning import (
+    greedy_responses,
+    load_counting_examples,
+    score_responses,
+    split_examples,
+    summarize_records,
+)
+from genloss.lora import LoRAConfig, inject_lora, load_lora_state_dict
+from genloss.manifest import write_manifest
+from scripts.finetuning.evaluate_lora_1d_transfer import (
+    PREDICTION_FIELDS,
+    language_model_root,
+    seed_everything,
+    torch_load,
+    write_csv,
+)
+
+METHOD_VERSION = "two-distractor-lora-frozen-transfer-v1"
+METHOD = "lora_train_d2"
+
+
+def evaluate(args: argparse.Namespace) -> None:
+    seed_everything(args.seed)
+    output_dir = prepare_output_dir(
+        Path(args.output_dir).resolve(),
+        overwrite=args.overwrite,
+    )
+    split_path = Path(args.split_file).resolve()
+    split = json.loads(split_path.read_text(encoding="utf-8"))
+    test_ids = [str(value) for value in split["test"]]
+    if len(test_ids) != 360:
+        raise ValueError(f"Expected 360 test IDs, found {len(test_ids)}")
+
+    conditions = [
+        (0, Path(args.zero_distractor_dir).resolve()),
+        (1, Path(args.one_distractor_dir).resolve()),
+        (2, Path(args.two_distractor_dir).resolve()),
+    ]
+    examples_by_level = {}
+    fingerprints = {}
+    for level, data_dir in conditions:
+        all_examples = load_counting_examples(
+            data_dir,
+            prompt_name=args.prompt_name,
+            label_key=args.label_key,
+        )
+        examples = split_examples(all_examples, test_ids)
+        if [example.sample_id for example in examples] != test_ids:
+            raise ValueError(f"Test order mismatch for {data_dir}")
+        examples_by_level[level] = examples
+        fingerprints[level] = dataset_fingerprint(data_dir)
+
+    import get_activation_counting as gac
+    from counting_vlm_backend import normalize_model_tag
+
+    model, processor = gac.load_qwen_model_and_processor(args.model_id)
+    device = gac.get_model_device(model)
+    model.config.use_cache = True
+    model_tag = normalize_model_tag(args.model_id)
+
+    adapter_path = Path(args.lora_adapter).resolve()
+    adapter_payload = torch_load(adapter_path)
+    config_payload = adapter_payload.get("lora_config", {})
+    config = LoRAConfig(
+        rank=int(config_payload["rank"]),
+        alpha=float(config_payload["alpha"]),
+        dropout=float(config_payload["dropout"]),
+        target_modules=tuple(config_payload["target_modules"]),
+    )
+    injected = inject_lora(language_model_root(model), config)
+    load_lora_state_dict(model, adapter_payload["state_dict"])
+    model.to(device)
+    model.eval()
+
+    all_rows: list[dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+    with torch.no_grad():
+        for level, data_dir in conditions:
+            print(
+                f"{model_tag}: evaluating 2D-trained LoRA on d={level}",
+                flush=True,
+            )
+            responses = greedy_responses(
+                model,
+                processor,
+                examples_by_level[level],
+                build_messages=gac.build_qwen_messages,
+                device=device,
+                batch_size=args.eval_batch_size,
+                max_new_tokens=args.max_new_tokens,
+                prompt_name=args.prompt_name,
+            )
+            records = score_responses(
+                examples_by_level[level],
+                responses,
+                answer_min=args.answer_min,
+                answer_max=args.answer_max,
+            )
+            for record in records:
+                error = record.get("abs_error")
+                record["off_by_one"] = int(error == 1) if error is not None else 0
+            metrics = summarize_records(records)
+            decorated = [
+                {
+                    "model_id": args.model_id,
+                    "model_tag": model_tag,
+                    "train_distractor_groups": 2,
+                    "test_distractor_groups": level,
+                    "dataset": data_dir.name,
+                    "method": METHOD,
+                    **record,
+                }
+                for record in records
+            ]
+            all_rows.extend(decorated)
+            summary_rows.append(
+                {
+                    "model_id": args.model_id,
+                    "model_tag": model_tag,
+                    "train_distractor_groups": 2,
+                    "test_distractor_groups": level,
+                    "dataset": data_dir.name,
+                    "method": METHOD,
+                    **metrics,
+                }
+            )
+            write_csv(
+                output_dir / f"predictions__test_d{level}.csv",
+                decorated,
+                PREDICTION_FIELDS,
+            )
+            print(
+                f"{model_tag}: d={level}, accuracy={metrics['accuracy']:.4f}, "
+                f"mae={metrics['mae']}, unparsed={metrics['n_unparsed']}",
+                flush=True,
+            )
+
+    expected_rows = len(conditions) * len(test_ids)
+    if len(all_rows) != expected_rows:
+        raise RuntimeError(f"Expected {expected_rows} predictions, found {len(all_rows)}")
+
+    write_csv(output_dir / "predictions.csv", all_rows, PREDICTION_FIELDS)
+    summary_fields = [
+        "model_id",
+        "model_tag",
+        "train_distractor_groups",
+        "test_distractor_groups",
+        "dataset",
+        "method",
+        "n",
+        "n_correct",
+        "accuracy",
+        "n_parsed",
+        "n_unparsed",
+        "mae",
+    ]
+    write_csv(output_dir / "summary.csv", summary_rows, summary_fields)
+    summary = {
+        "method_version": METHOD_VERSION,
+        "model_id": args.model_id,
+        "model_tag": model_tag,
+        "train_distractor_groups": 2,
+        "prompt_name": args.prompt_name,
+        "split": "test",
+        "seed": args.seed,
+        "n_test_per_condition": len(test_ids),
+        "eval_batch_size": args.eval_batch_size,
+        "max_new_tokens": args.max_new_tokens,
+        "selected_epoch": adapter_payload.get("selected_epoch"),
+        "lora_config": config.to_dict(),
+        "injected_projection_count": len(injected),
+        "dataset_fingerprint_ids": {
+            str(level): fingerprint_id(fingerprints[level])
+            for level, _ in conditions
+        },
+        "results": summary_rows,
+    }
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, indent=2),
+        encoding="utf-8",
+    )
+
+    outputs = {
+        "predictions": output_dir / "predictions.csv",
+        "summary_csv": output_dir / "summary.csv",
+        "summary_json": output_dir / "summary.json",
+    }
+    for level, _ in conditions:
+        outputs[f"predictions_test_d{level}"] = (
+            output_dir / f"predictions__test_d{level}.csv"
+        )
+    write_manifest(
+        output_dir / "run_manifest.json",
+        args=args,
+        repo_root=REPO_ROOT,
+        inputs={
+            "split_file": split_path,
+            "zero_distractor_metadata": conditions[0][1] / "metadata.jsonl",
+            "one_distractor_metadata": conditions[1][1] / "metadata.jsonl",
+            "two_distractor_metadata": conditions[2][1] / "metadata.jsonl",
+            "lora_adapter": adapter_path,
+            "protocol": (
+                REPO_ROOT
+                / "docs/preregistration_amendments/"
+                "2026-07-28_two_distractor_lora_transfer.md"
+            ),
+            "evaluator": Path(__file__).resolve(),
+            "shared_evaluator_helpers": (
+                REPO_ROOT
+                / "scripts/finetuning/evaluate_lora_1d_transfer.py"
+            ),
+        },
+        outputs=outputs,
+        notes=(
+            "Two-distractor-trained LoRA evaluated on matched 0D, 1D, and 2D "
+            "test IDs without target-domain training or selection."
+        ),
+        extra={"method_version": METHOD_VERSION},
+    )
+    print(f"Wrote two-distractor LoRA transfer artifacts to {output_dir}", flush=True)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model_id", required=True)
+    parser.add_argument("--lora_adapter", required=True)
+    parser.add_argument("--output_dir", required=True)
+    parser.add_argument(
+        "--zero_distractor_dir",
+        default="data/color_count_0distractor_1800",
+    )
+    parser.add_argument(
+        "--one_distractor_dir",
+        default="data/color_count_1distractor_1800",
+    )
+    parser.add_argument(
+        "--two_distractor_dir",
+        default="data/three_color_reference_1800",
+    )
+    parser.add_argument(
+        "--split_file",
+        default="data/splits/matched_counting_seed42.json",
+    )
+    parser.add_argument("--prompt_name", default="count_answer")
+    parser.add_argument("--label_key", default="count")
+    parser.add_argument("--answer_min", type=int, default=1)
+    parser.add_argument("--answer_max", type=int, default=20)
+    parser.add_argument("--max_new_tokens", type=int, default=24)
+    parser.add_argument("--eval_batch_size", type=int, default=8)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--overwrite", action="store_true")
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    evaluate(parse_args())

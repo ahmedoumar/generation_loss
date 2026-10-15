@@ -1,0 +1,45 @@
+{
+  "date_utc": "2026-07-16T16:58:32.516754+00:00",
+  "args": {
+    "output_dir": "data/three_color_reference_1800",
+    "count_min": 1,
+    "count_max": 20,
+    "samples_per_target_color_count": 30,
+    "colors": [
+      "red",
+      "blue",
+      "black"
+    ],
+    "grid_rows": 10,
+    "grid_cols": 10,
+    "cell_px": 32,
+    "shape_padding_px": 4,
+    "jitter_px": 2,
+    "seed": 42,
+    "overwrite": true
+  },
+  "git": {
+    "available": false
+  },
+  "inputs": {},
+  "outputs": {
+    "metadata": {
+      "path": "data/three_color_reference_1800/metadata.jsonl",
+      "sha256": "9f2b4d0ca4ccd516c5631f5b7cf98e4c291ac86947c075c2774ef651ccb3e52c"
+    },
+    "images": {
+      "path": "data/three_color_reference_1800/images",
+      "sha256": "baf3bd68f67d0f5dbc691dfc14868dfd19fa6cb8ec0fa5259a57ff653177eeb3"
+    },
+    "dataset_audit": {
+      "path": "data/three_color_reference_1800/dataset_audit.json",
+      "sha256": "790b545b401ca27c77b3916b8c912605ff98a5595cf646dfdc4b0034f6106a94"
+    }
+  },
+  "notes": "Minimal paired zero-/two-reference three-color dataset. Target counts are balanced over 1--20; correct reference counts use the same range and exclude copy, sum, and absolute-difference shortcuts.",
+  "prompt_conditions": [
+    "answer_only",
+    "two_reference"
+  ],
+  "split_stratum_key": "split_stratum"
+}
