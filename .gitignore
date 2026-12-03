@@ -32,5 +32,5 @@ nohup*.out
 archive/
 .claude/
 *.orig
-paper/
 docs/
+generation_loss_submission.zip

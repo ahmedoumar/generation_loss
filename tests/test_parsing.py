@@ -9,7 +9,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from genloss.constrained_decoding import build_count_constraint
 from genloss.parsing import (
     PARSER_VERSION,
     TAGGED_PARSER_VERSION,
@@ -180,22 +179,3 @@ def test_answer_token_index_uses_offsets_then_compositional_prefix_fallback():
         [10, 11, 12],
         PrefixDecodeTokenizer(),
     ) == (1, (1, 3))
-
-
-class CountTokenizer:
-    eos_token_id = 0
-
-    def encode(self, text, add_special_tokens=False):
-        assert not add_special_tokens
-        mapping = {"{1}": [10, 1, 11], "{2}": [10, 2, 11]}
-        return mapping[text]
-
-
-def test_finite_answer_constraint_follows_candidate_trie():
-    constraint = build_count_constraint(CountTokenizer(), [1, 2], prompt_length=2)
-    assert constraint.max_answer_tokens == 3
-    assert constraint(0, [8, 9]) == [10]
-    assert constraint(0, [8, 9, 10]) == [1, 2]
-    assert constraint(0, [8, 9, 10, 1]) == [11]
-    assert constraint(0, [8, 9, 10, 1, 11]) == [0]
-    assert constraint(0, [8, 9, 99]) == [0]

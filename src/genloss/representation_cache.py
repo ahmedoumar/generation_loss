@@ -1,15 +1,27 @@
-"""Compact final-prompt-token extraction and authenticated Safetensors caches."""
+"""Residual-state capture and compact, authenticated state caches.
+
+Capture: PromptFinalCapture keeps the prompt-final token at every site (decoder input, each block output, final
+norm); ImageTokenCapture keeps the mean over image-token positions at the same sites. Only [batch, width] slices
+survive the hooks; whole token sequences are never stored.
+
+Cache format (schema STATES_SCHEMA): one ``.npz`` per cell holding the BF16 tensor [n_sites, n, width] as two
+uint8 byte planes (high bytes = sign/exponent, low bytes = mantissa), deflate-compressed. Splitting the planes is
+the standard "shuffle" filter of HDF5/Blosc: lossless, ~37% smaller than raw BF16 here. A JSON sidecar records
+the site keys, shape, file sha256, the sha256 of the decoded tensor bytes, and the caller's metadata.
+"""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import torch
-from safetensors import safe_open
-from safetensors.torch import save_file
 
 from genloss.artifacts import sha256_file
 from genloss.run_artifacts import write_json_atomic
+
+STATES_SCHEMA = "states-bf16-byteplanes-npz-v1"
 
 
 def final_positions(mask: torch.Tensor) -> torch.Tensor:
@@ -19,15 +31,10 @@ def final_positions(mask: torch.Tensor) -> torch.Tensor:
     return positions.masked_fill(~mask.bool(), -1).max(dim=1).values
 
 
-class PromptFinalCapture:
-    """Capture the input, every complete decoder block, and final RMSNorm.
+class _SiteCapture:
+    """Hooks on the decoder input, every block output and the final norm; subclasses reduce each [b, L, w] state."""
 
-    Only [batch, width] slices survive hooks; entire token sequences are never
-    cached. Qwen3-VL's additional DeepStack additions affect visual positions
-    only, so they do not change the final text-token measurement point.
-    """
     def __init__(self, decoder):
-        self.positions = None
         self.states = {}
         self.keys = ["input"] + [f"block_{i+1:02d}" for i in range(len(decoder.layers))] + ["final_norm"]
         self.handles = [decoder.layers[0].register_forward_pre_hook(self._input, with_kwargs=True)]
@@ -38,8 +45,7 @@ class PromptFinalCapture:
     def _save(self, key, tensor):
         if key in self.states:
             raise RuntimeError(f"Repeated capture for {key}")
-        pos = self.positions.to(tensor.device)
-        self.states[key] = tensor[torch.arange(len(pos), device=tensor.device), pos].detach().clone()
+        self.states[key] = self.reduce(tensor)
 
     def _input(self, module, args, kwargs):
         self._save("input", args[0] if args else kwargs["hidden_states"])
@@ -48,10 +54,6 @@ class PromptFinalCapture:
         def capture(module, inputs, output):
             self._save(key, output[0] if isinstance(output, tuple) else output)
         return capture
-
-    def begin(self, attention_mask):
-        self.states.clear()
-        self.positions = final_positions(attention_mask)
 
     def finish(self):
         if set(self.states) != set(self.keys):
@@ -67,34 +69,96 @@ class PromptFinalCapture:
             handle.remove()
 
 
-def save_cache(path: Path, tensors: dict[str, torch.Tensor], metadata: dict) -> dict:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() or path.with_suffix('.json').exists():
+class PromptFinalCapture(_SiteCapture):
+    """The last attended position of every prompt.
+
+    Qwen3-VL's DeepStack additions affect visual positions only, so they do not change this measurement point.
+    """
+
+    def begin(self, attention_mask):
+        self.states.clear()
+        self.positions = final_positions(attention_mask)
+
+    def reduce(self, tensor):
+        pos = self.positions.to(tensor.device)
+        return tensor[torch.arange(len(pos), device=tensor.device), pos].detach().clone()
+
+
+class ImageTokenCapture(_SiteCapture):
+    """Mean over image-token positions (averaged in float32, stored as BF16).
+
+    Qwen3-VL adds DeepStack features to image positions after blocks 1-3; the block_01-03 means are taken before
+    that addition, which shows up from the next site on.
+    """
+
+    def begin(self, image_mask):
+        if not image_mask.any(1).all():
+            raise ValueError("every prompt must contain image tokens")
+        self.states.clear()
+        self.mask = image_mask
+
+    def reduce(self, tensor):
+        w = self.mask.to(tensor.device, torch.float32)
+        return ((tensor.float() * w[..., None]).sum(1) / w.sum(1, keepdim=True)).to(torch.bfloat16)
+
+
+def _tensor_sha256(u16: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(u16).tobytes()).hexdigest()
+
+
+def save_states(path: Path, states: torch.Tensor, keys: list[str], metadata: dict) -> dict:
+    """Write a [n_sites, n, width] BF16 tensor; refuses to overwrite. Returns the sidecar record."""
+
+    path = Path(path)
+    if path.suffix != ".npz":
+        raise ValueError(f"state caches are .npz files: {path}")
+    if path.exists() or path.with_suffix(".json").exists():
         raise FileExistsError(path)
-    if any(t.dtype != torch.bfloat16 or not torch.isfinite(t).all() for t in tensors.values()):
-        raise ValueError("Cache must contain finite BF16 tensors")
-    temporary = path.with_suffix('.partial')
-    save_file({k: v.contiguous() for k, v in tensors.items()}, str(temporary),
-              metadata={"schema": "prompt-final-bf16-v1", "identity": metadata['identity']})
+    if states.dtype != torch.bfloat16 or states.ndim != 3 or len(keys) != states.shape[0]:
+        raise ValueError("expected a BF16 [n_sites, n, width] tensor with one key per site")
+    if not torch.isfinite(states).all():
+        raise ValueError("cache must contain finite values")
+    u16 = states.contiguous().view(torch.int16).numpy().view(np.uint16)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.stem + ".partial.npz")
+    np.savez_compressed(temporary, hi=(u16 >> 8).astype(np.uint8), lo=(u16 & 0xFF).astype(np.uint8))
     temporary.replace(path)
-    record = {**metadata, "sha256": sha256_file(path), "bytes": path.stat().st_size,
-              "keys": list(tensors), "shape_per_key": list(next(iter(tensors.values())).shape),
-              "dtype": "BF16", "status": "complete"}
-    write_json_atomic(path.with_suffix('.json'), record)
+    record = {**metadata, "schema": STATES_SCHEMA, "keys": list(keys), "shape_per_key": list(states.shape[1:]),
+              "dtype": "BF16", "sha256": sha256_file(path), "tensor_sha256": _tensor_sha256(u16),
+              "bytes": path.stat().st_size, "status": "complete"}
+    write_json_atomic(path.with_suffix(".json"), record)
     return record
 
 
-def validate_cache(path: Path, identity: str | None = None) -> dict:
-    record = json.loads(path.with_suffix('.json').read_text())
-    if record.get('status') != 'complete' or (identity is not None and record['identity'] != identity):
-        raise ValueError(f"Cache identity/status mismatch: {path}")
-    if sha256_file(path) != record['sha256']:
+def _decode(path: Path) -> np.ndarray:
+    with np.load(path) as planes:
+        return (planes["hi"].astype(np.uint16) << 8) | planes["lo"]
+
+
+def load_states(path: Path, keys: list[str] | None = None) -> dict[str, np.ndarray]:
+    """Site key -> float32 [n, width] (exact: BF16 is the top half of float32)."""
+
+    path = Path(path)
+    record = json.loads(path.with_suffix(".json").read_text())
+    u16 = _decode(path)
+    f32 = (u16.astype(np.uint32) << 16).view(np.float32)
+    return {k: f32[i] for i, k in enumerate(record["keys"]) if keys is None or k in keys}
+
+
+def validate_states(path: Path, identity: str | None = None) -> dict:
+    """Check the sidecar, the file checksum and the decoded tensor checksum and shape."""
+
+    path = Path(path)
+    record = json.loads(path.with_suffix(".json").read_text())
+    if record.get("status") != "complete" or record.get("schema") != STATES_SCHEMA:
+        raise ValueError(f"Cache status/schema mismatch: {path}")
+    if identity is not None and record["identity"] != identity:
+        raise ValueError(f"Cache identity mismatch: {path}")
+    if sha256_file(path) != record["sha256"]:
         raise ValueError(f"Cache checksum mismatch: {path}")
-    with safe_open(str(path), framework='pt', device='cpu') as handle:
-        if set(handle.keys()) != set(record['keys']) or handle.metadata()['identity'] != record['identity']:
-            raise ValueError(f"Cache header mismatch: {path}")
-        for key in handle.keys():
-            view = handle.get_slice(key)
-            if view.get_shape() != record['shape_per_key'] or view.get_dtype() != 'BF16':
-                raise ValueError(f"Cache tensor schema mismatch: {path}:{key}")
+    u16 = _decode(path)
+    if list(u16.shape) != [len(record["keys"]), *record["shape_per_key"]]:
+        raise ValueError(f"Cache shape mismatch: {path}")
+    if _tensor_sha256(u16) != record["tensor_sha256"]:
+        raise ValueError(f"Cache tensor checksum mismatch: {path}")
     return record

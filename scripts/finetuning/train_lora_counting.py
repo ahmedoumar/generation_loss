@@ -27,11 +27,8 @@ import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = REPO_ROOT / "src"
-SCRIPTS_DIR = REPO_ROOT / "scripts"
-GENERATION_DIR = SCRIPTS_DIR / "generate_response_and_activation"
-for candidate in (str(SRC_DIR), str(SCRIPTS_DIR), str(GENERATION_DIR)):
-    if candidate not in sys.path:
-        sys.path.insert(0, candidate)
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from genloss.artifacts import (
     dataset_fingerprint,
@@ -63,6 +60,7 @@ from genloss.lora import (
     target_modules_for_scope,
 )
 from genloss.manifest import write_manifest
+from genloss.models import language_model_root, load_model_and_processor, message_builder, model_device
 from genloss.run_artifacts import (
     RUN_SCHEMA_VERSION,
     validate_canonical_run,
@@ -78,18 +76,6 @@ def seed_everything(seed: int) -> None:
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
-
-
-def language_model_root(model: torch.nn.Module) -> torch.nn.Module:
-    """Return the decoder stack that adapters are injected into."""
-
-    inner = getattr(model, "model", None)
-    language_model = getattr(inner, "language_model", None)
-    if language_model is None:
-        raise ValueError(
-            "Expected a Qwen3-VL-style model exposing model.model.language_model."
-        )
-    return language_model
 
 
 def resolve_lora_targets(args: argparse.Namespace) -> tuple[str, ...]:
@@ -174,9 +160,6 @@ def train(args: argparse.Namespace) -> None:
     data_dir = Path(args.data_dir).resolve()
     output_dir = prepare_output_dir(Path(args.output_dir).resolve(), overwrite=args.overwrite)
 
-    import get_activation_counting as gac
-    from counting_vlm_backend import normalize_model_tag
-
     split_path = Path(args.split_file).resolve()
     split = load_split_file(split_path)
     examples = load_counting_examples(
@@ -203,14 +186,9 @@ def train(args: argparse.Namespace) -> None:
         f"{len(test_examples)} test examples from {data_dir}"
     )
 
-    if args.model_revision is None:
-        model, processor = gac.load_qwen_model_and_processor(args.model_id)
-    else:
-        model, processor = gac.load_qwen_model_and_processor(
-            args.model_id,
-            revision=args.model_revision,
-        )
-    device = gac.get_model_device(model)
+    model, processor = load_model_and_processor(args.model_id, args.model_revision)
+    device = model_device(model)
+    build_messages = message_builder()
     model.config.use_cache = False
 
     target_modules = resolve_lora_targets(args)
@@ -270,7 +248,7 @@ def train(args: argparse.Namespace) -> None:
     )
 
     baseline_records, baseline_summary = evaluate_split(
-        model, processor, val_examples, build_messages=gac.build_qwen_messages, device=device, args=args
+        model, processor, val_examples, build_messages=build_messages, device=device, args=args
     )
     print(f"epoch 0 (adapters at identity): val_accuracy={baseline_summary['accuracy']:.4f}")
 
@@ -327,7 +305,7 @@ def train(args: argparse.Namespace) -> None:
             batch, _, _ = build_supervised_batch(
                 processor,
                 chunk,
-                build_messages=gac.build_qwen_messages,
+                build_messages=build_messages,
                 prompt_name=args.prompt_name,
             )
             batch = move_to_device(batch, device)
@@ -382,7 +360,7 @@ def train(args: argparse.Namespace) -> None:
             model,
             processor,
             val_examples,
-            build_messages=gac.build_qwen_messages,
+            build_messages=build_messages,
             device=device,
             args=args,
         )
@@ -427,7 +405,7 @@ def train(args: argparse.Namespace) -> None:
         model,
         processor,
         val_examples,
-        build_messages=gac.build_qwen_messages,
+        build_messages=build_messages,
         device=device,
         args=args,
     )
@@ -454,7 +432,7 @@ def train(args: argparse.Namespace) -> None:
             model,
             processor,
             domain_examples,
-            build_messages=gac.build_qwen_messages,
+            build_messages=build_messages,
             device=device,
             args=args,
         )
@@ -477,7 +455,7 @@ def train(args: argparse.Namespace) -> None:
     if test_records is None or test_summary is None:
         raise RuntimeError("Source-domain test evaluation was not produced")
 
-    model_tag = normalize_model_tag(args.model_id)
+    model_tag = args.model_id.strip().split("/")[-1]
     resolved_revision = (
         getattr(model.config, "_commit_hash", None)
         or args.model_revision
@@ -637,8 +615,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model_id", required=True)
     parser.add_argument("--model_revision")
-    parser.add_argument("--data_dir", default="data/color_count_0distractor_1800")
-    parser.add_argument("--split_file", default="data/splits/matched_counting_seed42.json")
+    parser.add_argument("--data_dir", default="data/distractor_load_v1/mix_p000")
+    parser.add_argument("--split_file", default="data/splits/distractor_load_v1_seed42.json")
     parser.add_argument("--output_dir", required=True)
     parser.add_argument("--source_domain")
     parser.add_argument(

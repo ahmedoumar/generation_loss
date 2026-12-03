@@ -1,0 +1,123 @@
+{
+  "n_examples": 2580,
+  "train": {
+    "n": 1080,
+    "target_counts": {
+      "0": 108,
+      "1": 108,
+      "2": 108,
+      "3": 108,
+      "4": 108,
+      "5": 108,
+      "6": 108,
+      "7": 108,
+      "8": 108,
+      "9": 108
+    },
+    "target_colors": {
+      "blue": 360,
+      "black": 360,
+      "red": 360
+    },
+    "distractor_groups": {
+      "0": 540,
+      "2": 540
+    },
+    "distractor_range": [
+      0,
+      30
+    ],
+    "distractor_mean": 7.904629629629629,
+    "r_target_distractor": -0.0010610204932574013,
+    "r_target_total": 0.27836673734868067,
+    "max_objects": 39,
+    "k2_range": [
+      0,
+      28
+    ],
+    "r_target_k2": 0.004635339607911752,
+    "r_target_k2_fraction": 0.007401599370187091,
+    "r_k_k2": 0.8246260374583227,
+    "distractor_fraction": 0.5
+  },
+  "val": {
+    "n": 500,
+    "target_counts": {
+      "0": 50,
+      "1": 50,
+      "2": 50,
+      "3": 50,
+      "4": 50,
+      "5": 50,
+      "6": 50,
+      "7": 50,
+      "8": 50,
+      "9": 50
+    },
+    "target_colors": {
+      "red": 167,
+      "black": 166,
+      "blue": 167
+    },
+    "distractor_groups": {
+      "2": 250,
+      "0": 250
+    },
+    "distractor_range": [
+      0,
+      30
+    ],
+    "distractor_mean": 8.198,
+    "r_target_distractor": 0.00834284169896656,
+    "r_target_total": 0.28201676117048513,
+    "max_objects": 39,
+    "k2_range": [
+      0,
+      27
+    ],
+    "r_target_k2": 0.016705824894251233,
+    "r_target_k2_fraction": 0.017665787239460808,
+    "r_k_k2": 0.7911458538478848,
+    "distractor_fraction": 0.5
+  },
+  "test": {
+    "n": 1000,
+    "target_counts": {
+      "0": 100,
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100,
+      "7": 100,
+      "8": 100,
+      "9": 100
+    },
+    "target_colors": {
+      "black": 333,
+      "blue": 333,
+      "red": 334
+    },
+    "distractor_groups": {
+      "2": 500,
+      "0": 500
+    },
+    "distractor_range": [
+      0,
+      30
+    ],
+    "distractor_mean": 7.962,
+    "r_target_distractor": 0.006559937481131321,
+    "r_target_total": 0.2838053718660769,
+    "max_objects": 39,
+    "k2_range": [
+      0,
+      28
+    ],
+    "r_target_k2": 0.0025199529239439676,
+    "r_target_k2_fraction": -0.0031317878803900938,
+    "r_k_k2": 0.8476133453582256,
+    "distractor_fraction": 0.5
+  }
+}

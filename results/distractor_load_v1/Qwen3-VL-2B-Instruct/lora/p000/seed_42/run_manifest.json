@@ -1,0 +1,138 @@
+{
+  "date_utc": "2026-10-22T12:26:06.161568+00:00",
+  "args": {
+    "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+    "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "data_dir": "/workspace/Ahmed/generation_loss/data/distractor_load_v1/mix_p000",
+    "split_file": "/workspace/Ahmed/generation_loss/data/splits/distractor_load_v1_seed42.json",
+    "output_dir": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42",
+    "source_domain": "mix_p000",
+    "eval_domain": [
+      "mix_p000=/workspace/Ahmed/generation_loss/data/distractor_load_v1/mix_p000",
+      "clean=/workspace/Ahmed/generation_loss/data/distractor_load_v1/clean",
+      "load=/workspace/Ahmed/generation_loss/data/distractor_load_v1/load",
+      "fixed_total=/workspace/Ahmed/generation_loss/data/distractor_load_v1/fixed_total"
+    ],
+    "protocol_file": "/workspace/Ahmed/generation_loss/configs/finetuning/distractor_load_v1.json",
+    "canonical_method": "full_r16",
+    "prompt_name": "count_answer",
+    "label_key": "count",
+    "answer_min": 1,
+    "answer_max": 20,
+    "max_new_tokens": 24,
+    "seed": 42,
+    "epochs": 8,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "eval_batch_size": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "warmup_frac": 0.03,
+    "max_grad_norm": 1.0,
+    "lora_rank": 16,
+    "lora_alpha": 32.0,
+    "lora_dropout": 0.05,
+    "lora_scope": "full",
+    "lora_target_modules": null,
+    "expected_trainable_parameters": null,
+    "overwrite": true
+  },
+  "git": {
+    "available": true,
+    "commit": "f094b6eca314f1ef4eb3ce36308a124c6980a176",
+    "status_short": "M scripts/finetuning/train_lora_counting.py\n?? configs/finetuning/distractor_load_v1.json\n?? data/distractor_load_v1/\n?? data/splits/distractor_load_v1_seed42.json\n?? reports/\n?? research_notes/\n?? results/canonical_representation_similarity_v1/count_geometry/\n?? results/canonical_representation_similarity_v1/count_probes/\n?? results/distractor_load_v1/\n?? scripts/distractor_load/\n?? scripts/generate_distractor_load_data.py\n?? scripts/paper_analysis/analyze_count_geometry.py\n?? scripts/paper_analysis/analyze_count_probes.py\n?? scripts/paper_analysis/analyze_digit_recalibration.py\n?? scripts/paper_analysis/analyze_readout_subspace.py\n?? scripts/paper_analysis/plot_count_geometry_figures.py\n?? scripts/paper_analysis/plot_count_probe_figures.py"
+  },
+  "inputs": {
+    "metadata": {
+      "path": "/workspace/Ahmed/generation_loss/data/distractor_load_v1/mix_p000/metadata.jsonl",
+      "sha256": "d7fa30ff4bd6dbc94f87a0feb3c130ff2c7c8c72d7a3fde330d9f237bcf7bf64"
+    },
+    "split_file": {
+      "path": "/workspace/Ahmed/generation_loss/data/splits/distractor_load_v1_seed42.json",
+      "sha256": "455cacd28ad0bdd9291e344bd70d7c681d4949f5c7737d5955e166173a5470f1"
+    },
+    "lora_module": {
+      "path": "/workspace/Ahmed/generation_loss/src/genloss/lora.py",
+      "sha256": "33aef90d8f3850e215fdaa9cff63f8794a4ae4aa361408527ac07984d5945ece"
+    },
+    "finetuning_module": {
+      "path": "/workspace/Ahmed/generation_loss/src/genloss/finetuning.py",
+      "sha256": "e07d19234b267902b9e6907040fb2b3c88b53b806d40941737eee4d5d2917360"
+    },
+    "protocol_file": {
+      "path": "/workspace/Ahmed/generation_loss/configs/finetuning/distractor_load_v1.json",
+      "sha256": "6c4941d615063f80fc1fe283ea73910c58150e3310895cbf6f60099fb71e4d34"
+    }
+  },
+  "outputs": {
+    "summary": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/summary.json",
+      "sha256": "9fb71de5531c1da0b2dc8f1950f3035755db3418693056cc6c1ec3d24583fa7a"
+    },
+    "metrics": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/metrics.jsonl",
+      "sha256": "dde745bc54d00ca1ae5eff385b530957d336cb8fbdc306bca5df3a52566a71c3"
+    },
+    "predictions": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/predictions.csv",
+      "sha256": "a4dda7b1b6f58d78fd0d2bf0c2bdea760f6115d5f1d10628ec2bde17c1639785"
+    },
+    "training_log_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/training_log.csv",
+      "sha256": "138311288057272b5e742a647f8c414f3b348a23670bef176b9464b401bf136b"
+    },
+    "test_predictions_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/test_predictions.csv",
+      "sha256": "57f9bcb2e562fba2816b207b7e937a2de642d37d5a05cc06160112d6d460b428"
+    },
+    "val_predictions_legacy": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/val_predictions.csv",
+      "sha256": "e1eba5b94f3678c76f2fe6373807d132775a6bb3114acbc7523c9f42edc60529"
+    },
+    "selected_checkpoint": {
+      "path": "/workspace/Ahmed/generation_loss/results/distractor_load_v1/Qwen3-VL-2B-Instruct/lora/p000/seed_42/selected_checkpoint",
+      "sha256": "b9330d84f2b2c7a7a164cfa1ac1fecbd22418e0b051f0d0700b4b87ab7577207"
+    }
+  },
+  "notes": "LoRA fine-tuning with source-validation-only checkpoint selection and frozen cross-domain test evaluation.",
+  "schema_version": "counting-adaptation-run-v1",
+  "supervision_version": "counting-answer-teacher-forcing-v1",
+  "lora_config": {
+    "lora_version": "genloss-lora-v1",
+    "rank": 16,
+    "alpha": 32.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "scope_audit": {
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "adapted_module_count": 196,
+    "modules_per_projection": {
+      "q_proj": 28,
+      "k_proj": 28,
+      "v_proj": 28,
+      "o_proj": 28,
+      "gate_proj": 28,
+      "up_proj": 28,
+      "down_proj": 28
+    },
+    "decoder_layer_count": 28
+  },
+  "source_selection_only": true
+}

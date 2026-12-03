@@ -1,0 +1,156 @@
+% Appendix figures. \input from main.tex after \appendix. Figure files are in
+% results/distractor_load_v1/analysis/figures/ (made by scripts/distractor_load/plot_figures.py and plot_mechanism.py).
+% All panels: one trained adapter per condition (seed 42); CIs resample test images, not training runs.
+
+\section{Supporting Figures}
+\label{app:figures}
+% Number appendix figures A1, A2, ... to match the appendix_figNN file names.
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig01_behaviour.pdf}
+\caption{Behaviour by training data. \emph{Left:} accuracy of the generated answers on Clean,
+Load and Fixed-total. \emph{Middle:} mean signed error on Load. \emph{Right:} $S_{\mathrm{beh}}$ on
+Load with 95\% CIs. The 0\% adapters count clean images well and over-count under clutter. The
+100\% adapters under-count clean images. From 2\% to 50\%, Clean accuracy stays at the 0\% level
+while Load accuracy rises with dose. Violet points (2, 5, 10\%) are post-hoc doses; log dose axis
+with 0\% behind a break. Values are in Table~\ref{tab:summary}.}
+\label{fig:app-behaviour}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig02_s_decomposition.pdf}
+\caption{The two factors of $S$ by depth: $\cos(\mathbf{b}_t,\mathbf{b}_k)$ with 95\% CIs (top)
+and the gain $\lVert\mathbf{b}_k\rVert/\lVert\mathbf{b}_t\rVert$ (bottom). The 0\% adapters raise
+both late. Distractor-trained adapters mainly lower the gain. Negative cosines near block 17 are
+specific to the z-scored metric and are positive after noise whitening (F4).}
+\label{fig:app-decomposition}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{appendix_fig03_lattice_qwen_full.pdf}
+\caption{Qwen3-VL-2B lattice as in Figure~\ref{fig:lattice}, with per-panel statistics. $S$ with
+95\% CI; $\cos(\mathbf{b}_t,\mathbf{b}_k)$ with CI; gain $=\lVert\mathbf{b}_k\rVert/\lVert\mathbf{b}_t\rVert$
+($S=\cos\times$ gain, computed on the unorthogonalized weights, so it does not depend on the display
+basis). ``plane'': held-out share of between-bin signal variance captured by the plane (unbiased,
+split-quarter estimate); ``best 2-D'': the top two PCs fitted on the other half. Load test set, 500
+images; median 20 and minimum 17 images per $(t,k)$ bin.}
+\label{fig:app-lattice-qwen}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{appendix_fig04_lattice_internvl_full.pdf}
+\caption{InternVL3.5-1B lattice, same construction as Figure~\ref{fig:app-lattice-qwen}. Unlike
+Qwen, the 0\% adapter separates at block 17 as the raw model does and re-mixes distractors only in
+the last third.}
+\label{fig:app-lattice-internvl}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{appendix_fig05_raw_frame_qwen.pdf}
+\caption{Qwen3-VL-2B: every condition projected into the raw model's own plane at each depth (raw
+z-scoring and raw target units), with the raw lattice in grey underneath. Shifts relative to the
+grey lattice show how fine-tuning moves the representation in the raw model's coordinates.
+Angles compare adapter and raw weight vectors fitted on disjoint image halves; ``raw split-half'' is
+the same angle between two raw halves, a noise floor. At the final norm the adapters' $\mathbf{b}_t$
+lies 54--86$^\circ$ from the raw model's.}
+\label{fig:app-shared-qwen}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{appendix_fig06_raw_frame_internvl.pdf}
+\caption{InternVL3.5-1B in the raw model's frame, as in Figure~\ref{fig:app-shared-qwen}.}
+\label{fig:app-shared-internvl}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig07_plane_accounting.pdf}
+\caption{How much of the count structure the $t/k$ plane captures. \emph{Top:} Qwen3-VL-2B at the
+final norm. Held-out centroids in the real plane (violet) and in one plane fitted on permuted
+$(t,k)$ labels (grey; its orientation is arbitrary), both in the real plane's target units.
+\emph{Bottom:} held-out between-bin variance captured by the plane, by depth, against the best 2-D
+plane (dashed) and the 95th percentile of the shuffled-label null (shaded). The plane is at the
+ceiling up to ${\sim}0.8$ depth. At the final norm it beats the null only for both raw models and
+Qwen 0\%.}
+\label{fig:app-plane}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig08_total_count_fit.pdf}
+\caption{Fit ($R^2$) of a total-count-only model to the cross-validated, noise-whitened distance
+matrix between $(t,k)$ bins, by depth. Near 1 in every condition up to ${\sim}0.4$ depth. Late, it
+grades with dose: the 0\% adapters stay high, and higher doses fall progressively lower, the
+post-hoc 2--10\% doses (violet) between the 0\% and 25\% adapters.}
+\label{fig:app-total}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig09_prompt_order.pdf}
+\caption{Prompt-order control. \emph{Left:} raw-model $S$ (95\% CI) at the prompt-final token for
+three prompt orders. \emph{Middle:} the same over the mean of the image tokens; ``sandwich'' is
+omitted because its image tokens equal question-first's. \emph{Right:} $S_{\mathrm{beh}}$ by
+training data and test-time prompt order; point fill gives the training data. The mid-depth
+transition appears in every order, so it is not an artefact of the image preceding the question.
+Training used image-first prompts only.}
+\label{fig:app-order}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig10_fates.pdf}
+\caption{What happens to distractor information, at the prompt-final token of Load images.
+Columns 1--2: held-out ridge $R^2$ of $t$ and $k$ (axis starts at 0.6; early blocks below it are
+cut). Columns 3--4: cross-fitted share of state variance carried by the linear $t$-code and
+$k$-code (log scale for $k$). Column 5: answer slope per target and per distractor at the final
+norm, with 95\% CIs. Distractor count stays decodable ($R^2$ .90--.96) in every condition.
+Distractor-free data recruits it into the answer; distractor data removes it from the answer and,
+with dose, shrinks its variance share.}
+\label{fig:app-fates}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig11_swaps_full.pdf}
+\caption{All swap results in absolute terms: $S_{\mathrm{beh}}$ on Load and accuracy on Clean, by
+window, with the recipient's unswapped level (solid) and the donor's level (dashed). The left
+column uses the raw model as donor. Raw middle-window attention lowers the 0\% adapter's
+$S_{\mathrm{beh}}$ but destroys its clean counting, so this donor does not isolate the shortcut.}
+\label{fig:app-swaps}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{appendix_fig12_svd_truncation.pdf}
+\caption{SVD truncation of each adapted matrix's LoRA update to its top $k$ singular directions
+(solid) or to $k$ random ones (dashed), for the 0\% and 25\% adapters. No $k$ gives the 0\% adapter
+high clean accuracy with $S_{\mathrm{beh}}$ near the raw level: the shortcut is carried by the same
+dominant directions as the skill. The 25\% adapter's top direction alone already lowers
+$S_{\mathrm{beh}}$ below the raw model's.}
+\label{fig:app-truncation}
+\end{figure*}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{appendix_fig13_head_localisation.pdf}
+\caption{Attention-pattern swaps restricted inside the middle window (blocks 10--18), as shares of
+the full-window swap (100\%). Filled markers remove the shortcut (0\% adapter $\leftarrow$ 25\%
+adapter's patterns); open markers install it (25\% $\leftarrow$ 0\%). Left: query rows (image
+tokens, text positions after the image, prompt-final token) and single blocks, on the original
+test images used for exploration. Middle: each head of the three best blocks swapped alone (share of
+the $S_{\mathrm{beh}}$ gap, mean of the two directions); boxes mark the eight top-ranked heads,
+frozen before the confirmation images were generated. Right: pre-registered runs on 1{,}000 fresh
+Load images; small markers are five draws of random heads from the same three blocks. Dotted line:
+the 50\% criterion. $\dagger$: clean accuracy changes by more than 10 percentage points. Error
+bars: paired-bootstrap 95\% CI. One seed.}
+\label{fig:app-heads}
+\end{figure*}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "distractor-load-v1",
+  "status": "locked_before_training",
+  "locked_utc": "2026-10-22T12:00:00Z",
+  "title": "The Geometry of Counting Under Distractors: How Fine-Tuning Data Reshapes VLM Representations",
+  "research_scope": "single-seed fixed-protocol dose-response study; seeds and further families deferred",
+  "training_seed": 42,
+  "split": {
+    "path": "data/splits/distractor_load_v1_seed42.json",
+    "expected_sizes": {"train": 1080, "val": 500, "test": 500}
+  },
+  "models": [
+    {"key": "qwen2b", "model_id": "Qwen/Qwen3-VL-2B-Instruct", "model_tag": "Qwen3-VL-2B-Instruct",
+     "revision": "89644892e4d85e24eaac8bacfd4f463576704203"},
+    {"key": "internvl1b", "model_id": "OpenGVLab/InternVL3_5-1B-HF", "model_tag": "InternVL3_5-1B-HF",
+     "revision": "9191dbccf312b537016f041b25d61c72e7c5c9f3"}
+  ],
+  "data_root": "data/distractor_load_v1",
+  "test_domains": {"clean": "clean", "load": "load", "fixed_total": "fixed_total"},
+  "training_doses": {"p000": "mix_p000", "p025": "mix_p025", "p050": "mix_p050", "p100": "mix_p100"},
+  "lora_recipe": {
+    "scope": "full", "rank": 16, "alpha": 32.0, "dropout": 0.05,
+    "epochs": 8, "batch_size": 4, "gradient_accumulation_steps": 2, "evaluation_batch_size": 8,
+    "learning_rate": 0.0001, "weight_decay": 0.0, "warmup_fraction": 0.03, "maximum_gradient_norm": 1.0,
+    "note": "canonical recipe reused unchanged for both models; no hyperparameter search"
+  },
+  "response_contract": {
+    "prompt_name": "count_answer", "label_key": "count", "answer_min": 1, "answer_max": 20,
+    "max_new_tokens": 24, "decoding": "greedy",
+    "lora_checkpoint_selection": "maximum source-validation (same-dose mixture) generated accuracy; earliest epoch breaks ties",
+    "target_validation_selection_forbidden": true
+  },
+  "representation_cache": "prompt-final token: decoder input, every block output, final norm; BF16",
+  "outputs": "results/distractor_load_v1/<model_tag>/{lora/<dose>/seed_42, states/<condition>/<domain>}"
+}

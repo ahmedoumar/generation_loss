@@ -1,0 +1,43 @@
+{
+  "schema_version": "distractor-load-v1-mechanism",
+  "status": "locked_before_running",
+  "locked_utc": "2026-10-25T00:00:00Z",
+  "parent_contract": "configs/finetuning/distractor_load_v1.json",
+  "scope": "Follow-up to the single-seed distractor-load study: (1) information fates, (2) concept-ablation fine-tuning [removed, see caft_removed_2026_10_28], (4a) attention-pattern and LoRA-weight swaps, (4b) SVD truncation of the LoRA update. Same models, adapters (seed 42), split and test sets as the parent contract. Single training seed throughout.",
+  "fates": {
+    "question": "After fine-tuning, is each piece of count information erased, rerouted (still decodable, not used by the answer) or rescaled (variance share changed), in the sense of Li et al. 2026 (arXiv 2610.05292)?",
+    "information": {"target": "t (target count)", "distractor": "k (distractor count)"},
+    "measures": {
+      "decodable": "cross-validated ridge R^2 of t and of k from the colour-partialled, z-scored prompt-final state on the load test set, 5 folds by image (same folds as the probe ceiling), every layer",
+      "used": "answer ~ t + k + colour on load: slope_t and slope_k with 95% bootstrap CIs (the matched images make slope_k the total causal effect of adding distractors); representation-level causal use from the existing edits for p000 and p100",
+      "variance_share": "cross-fitted share of the colour-partialled state's total variance carried by the linear t-code and the k-code (raw units), every layer"
+    },
+    "descriptive_rules": "relative to the raw model at the same site: erased if decodability R^2 < 0.5 x raw; used if the slope CI excludes 0 and |slope_k| > 0.05; rescaled if the variance share changes by a factor > 2 either way. Rules are descriptive labels, not tests.",
+    "new_gpu_runs": false
+  },
+  "caft_removed_2026_10_28": "The pre-registered concept-ablation fine-tuning arm (2) was run and then removed from the study as out of scope; its original spec, results and code are in archive/caft/.",
+  "swaps": {
+    "question": "Where is the 0% shortcut implemented: in where late attention looks (attention patterns) or in what the adapted weights write (LoRA weights)?",
+    "reference": "Gupta, Zhang & Jin 2026 (arXiv 2610.22937) attention-pattern swap",
+    "windows": {"early": "blocks 1-9", "middle": "blocks 10-18", "late": "blocks 19-28", "all": "blocks 1-28"},
+    "pairs": "recipient <- donor: p000 <- raw, p000 <- p025, p025 <- p000",
+    "attention_swap": "donor's post-softmax attention probabilities (all heads, all query positions) replace the recipient's in the window, prefill pass only; decode steps use the recipient's own attention. Every run, including unswapped baselines, uses the same eager attention implementation",
+    "weight_swap": "the recipient's LoRA tensors in the window are replaced by the donor's (raw donor = zero update)",
+    "runs": "attention and weight swaps for every pair x {early, middle, late}; plus all-window swaps for p000 <- p025 and p025 <- p000",
+    "measures": "load test: S_beh and signed error with paired bootstrap CIs (1,000) against the recipient's own eager baseline; clean test accuracy",
+    "predictions": {
+      "H_late_attention": "late-window attention swap moves S_beh most of the way between p000 and p025 in both directions",
+      "H_weights_not_patterns": "late-window weight swap moves S_beh but attention swap does not: the shortcut is in what is written (OV/MLP), not in where attention looks"
+    }
+  },
+  "svd_truncation": {
+    "question": "Is the shortcut a separable low-energy part of the LoRA update (Sun & Troitskii 2026, arXiv 2606.07596) or inseparable from the counting skill?",
+    "procedure": "per adapted matrix, Delta W = (alpha / r) B A; keep the top-k singular directions (k = 1, 2, 4, 8; 16 = full adapter) or, as a control, k random ones (seeded, per matrix)",
+    "conditions": ["p000", "p025"],
+    "measures": "clean and load test: accuracy, signed error, S_beh with bootstrap CI",
+    "predictions": {
+      "separable": "for some k, p000 keeps clean accuracy near its full value while S_beh falls toward raw",
+      "inseparable": "clean accuracy and S_beh fall together toward the raw model as k shrinks (the boundary case in which fine-tuning had only a shortcut to learn)"
+    }
+  }
+}

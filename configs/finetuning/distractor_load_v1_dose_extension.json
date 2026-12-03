@@ -1,0 +1,41 @@
+{
+  "schema_version": "distractor-load-v1-dose-extension",
+  "status": "post_hoc_extension",
+  "created_utc": "2026-10-28T00:00:00Z",
+  "extends": "configs/finetuning/distractor_load_v1.json",
+  "reason": "The locked grid (0/25/50/100%) cannot distinguish a step from a steep slope between 0 and 25%. Added after the main results were known; reported as a post-hoc extension, not as part of the locked study.",
+  "training_doses": {
+    "p002": "mix_p002",
+    "p005": "mix_p005",
+    "p010": "mix_p010"
+  },
+  "subset_seed": 20261028,
+  "construction": "Load ids of each new mixture are a nested, target-stratified subset of mix_p025's Load ids (shuffled once per (split, t) cell with subset_seed; first quota(p, t) taken with the generator's quota rule). Images, splits, test sets, LoRA recipe, training seed, decoding and checkpoint selection are unchanged from the locked contract.",
+  "predictions_before_training": {
+    "note": "Written before any low-dose run, to be checked against the results.",
+    "step": "S_beh at 2% is already near the 25% level (<= .05)",
+    "graded": "S_beh at 2/5/10% lies between the 0% and 25% values and decreases with dose"
+  },
+  "outcome_2026_10_28": {
+    "note": "Recorded after the runs; one seed.",
+    "S_beh_load": {
+      "qwen2b": {
+        "p000": 0.572,
+        "p002": 0.086,
+        "p005": 0.039,
+        "p010": 0.019,
+        "p025": 0.013
+      },
+      "internvl1b": {
+        "p000": 0.264,
+        "p002": 0.016,
+        "p005": 0.008,
+        "p010": 0.006,
+        "p025": 0.008
+      }
+    },
+    "step_prediction": "holds for InternVL (.016 <= .05); fails for Qwen (.086 > .05)",
+    "graded_prediction": "holds for Qwen (.086 > .039 > .019 > .013); InternVL is flat from 2% within CIs",
+    "summary": "2% removes 87% (Qwen) / 97% (InternVL) of the 0->25% S_beh drop; load accuracy and target SNR keep rising with dose"
+  }
+}

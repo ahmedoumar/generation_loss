@@ -1,0 +1,149 @@
+{
+ "stage": "A",
+ "model": "internvl1b",
+ "config_sha256": "5c206f743e9e18444132261190149d375c07ea112e9af1349ffc121fac85aeae",
+ "batch_size": 32,
+ "limit": null,
+ "runs": [
+  {
+   "name": "window",
+   "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "rows_image",
+   "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "heads": null,
+   "rows": "image"
+  },
+  {
+   "name": "rows_text",
+   "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "heads": null,
+   "rows": "text"
+  },
+  {
+   "name": "rows_final",
+   "layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "heads": null,
+   "rows": "final"
+  },
+  {
+   "name": "block_10",
+   "layers": [
+    9
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_11",
+   "layers": [
+    10
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_12",
+   "layers": [
+    11
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_13",
+   "layers": [
+    12
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_14",
+   "layers": [
+    13
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_15",
+   "layers": [
+    14
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_16",
+   "layers": [
+    15
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_17",
+   "layers": [
+    16
+   ],
+   "heads": null,
+   "rows": null
+  },
+  {
+   "name": "block_18",
+   "layers": [
+    17
+   ],
+   "heads": null,
+   "rows": null
+  }
+ ],
+ "n_images": {
+  "load": 500,
+  "clean": 500
+ }
+}

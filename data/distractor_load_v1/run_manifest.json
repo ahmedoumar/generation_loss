@@ -1,0 +1,55 @@
+{
+  "date_utc": "2026-10-22T11:36:34.033723+00:00",
+  "args": {
+    "output_root": "data/distractor_load_v1",
+    "split_file": "data/splits/distractor_load_v1_seed42.json",
+    "seed": 42,
+    "overwrite": false
+  },
+  "git": {
+    "available": true,
+    "commit": "f094b6eca314f1ef4eb3ce36308a124c6980a176",
+    "status_short": "?? data/distractor_load_v1/\n?? data/splits/distractor_load_v1_seed42.json\n?? reports/\n?? research_notes/\n?? results/canonical_representation_similarity_v1/count_geometry/\n?? results/canonical_representation_similarity_v1/count_probes/\n?? scripts/generate_distractor_load_data.py\n?? scripts/paper_analysis/analyze_count_geometry.py\n?? scripts/paper_analysis/analyze_count_probes.py\n?? scripts/paper_analysis/analyze_digit_recalibration.py\n?? scripts/paper_analysis/analyze_readout_subspace.py\n?? scripts/paper_analysis/plot_count_geometry_figures.py\n?? scripts/paper_analysis/plot_count_probe_figures.py"
+  },
+  "inputs": {},
+  "outputs": {
+    "split_file": {
+      "path": "data/splits/distractor_load_v1_seed42.json",
+      "sha256": "455cacd28ad0bdd9291e344bd70d7c681d4949f5c7737d5955e166173a5470f1"
+    },
+    "clean": {
+      "path": "data/distractor_load_v1/clean/metadata.jsonl",
+      "sha256": "dbcf3163f01716c41e2f072c672227270a0856191f88ead0cfa111e36c72ae84"
+    },
+    "load": {
+      "path": "data/distractor_load_v1/load/metadata.jsonl",
+      "sha256": "4927b201e2b48741bd430ca7e480f0a5b2411bc1eca24000065952d785c337e0"
+    },
+    "fixed_total": {
+      "path": "data/distractor_load_v1/fixed_total/metadata.jsonl",
+      "sha256": "250112aadcaae701febbbc7ca79673b4fadbf44a8ef0a836c2eeec4e448e6d84"
+    },
+    "mix_p000": {
+      "path": "data/distractor_load_v1/mix_p000/metadata.jsonl",
+      "sha256": "d7fa30ff4bd6dbc94f87a0feb3c130ff2c7c8c72d7a3fde330d9f237bcf7bf64"
+    },
+    "mix_p025": {
+      "path": "data/distractor_load_v1/mix_p025/metadata.jsonl",
+      "sha256": "90c7973e2f8aa2c893cf8a581337be9054378d924d65462e97702319b64051d2"
+    },
+    "mix_p050": {
+      "path": "data/distractor_load_v1/mix_p050/metadata.jsonl",
+      "sha256": "cec7b4728b7fb5a6fad9c1181481f6882bd94d2b4c751960f464779d8911b624"
+    },
+    "mix_p100": {
+      "path": "data/distractor_load_v1/mix_p100/metadata.jsonl",
+      "sha256": "0c2078c20b738a0fa6b3b985a11a02ddf558d509d77fda0693b14a20b323abf4"
+    }
+  },
+  "notes": "Matched Clean/Load/Fixed-total distractor-load datasets with nested training-dose mixtures.",
+  "images_sha256": {
+    "clean": "a72aa87292cfb5f440efcb9529e16c4518b9353e0e165db018081d59682837ee",
+    "load": "df5aeece71b1521357aa3c55aadffcd87651201d76c5653081dadedd33518fc1",
+    "fixed_total": "94c326712780c2c8dd63e9a135fd074b515ab8e868c93871d5c5a14d76d776ab"
+  }
+}

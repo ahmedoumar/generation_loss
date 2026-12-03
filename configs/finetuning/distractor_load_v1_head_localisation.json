@@ -1,0 +1,45 @@
+{
+  "schema_version": "distractor-load-v1-head-localisation",
+  "status": "locked_before_running",
+  "locked_utc": "2026-10-28T15:55:00Z",
+  "parent_contracts": ["configs/finetuning/distractor_load_v1.json", "configs/finetuning/distractor_load_v1_mechanism.json"],
+  "question": "Within the middle window (blocks 10-18) whose attention patterns carry the 0% shortcut (F6), which query rows, which blocks and which heads carry it?",
+  "what_is_already_known": "On the original 500 Load test images, swapping all middle-window attention patterns moves 84% (Qwen) and 89% (InternVL) of the p000-p025 S_beh gap toward the donor, in both directions. The window itself was chosen after looking at these images, so they are an exploration set, not a test set.",
+  "fixed": {
+    "models": ["qwen2b", "internvl1b"],
+    "adapters": "existing seed-42 p000 and p025 adapters; nothing is retrained",
+    "directions": {"remove": "recipient p000 <- donor p025 (expected to lower S_beh)", "install": "recipient p025 <- donor p000 (expected to raise S_beh)"},
+    "swap": "donor's post-softmax prefill attention probabilities replace the recipient's for the selected (block, query head, query row) entries; decode steps use the recipient's own attention; same eager implementation for every run and baseline; batch size 32; greedy decoding",
+    "window": "blocks 10-18 (1-based; 0-based 9-17)",
+    "heads": "query heads, 16 per block in both models (GQA with 8 key-value heads; patterns are per query head)",
+    "gap_share": "(S_beh(swapped) - S_beh(recipient)) / (S_beh(donor) - S_beh(recipient)), all three from baselines recomputed in the same script; 95% CI from 1,000 paired image bootstraps that resample all three answer vectors together",
+    "relative_share": "gap share of a restricted swap divided by the gap share of the full middle-window swap in the same model and direction, on the same images",
+    "clean_check": "Clean accuracy is reported for every Stage A and Stage C run; a run that changes Clean accuracy by more than 10 percentage points is flagged and not read as a localisation of the shortcut"
+  },
+  "stage_A_rows_and_blocks": {
+    "data": "exploration set: the original 500 Load and 500 Clean test images",
+    "runs": "per model and direction: (1) full middle window, as a reproducibility check against the 2026-10-25 run; (2) query rows restricted to image tokens, to text positions after the last image token, and to the prompt-final position only, all heads, blocks 10-18; (3) each single block 10..18, all heads and rows",
+    "reproducibility_check": "the full-window run must give S_beh within .02 of the 2026-10-25 value (the known batch/kernel tolerance); otherwise stop and investigate before Stage B",
+    "descriptive_labels": "blocks are 'concentrated' if the two best single blocks' summed mean relative share is >= .5, otherwise 'distributed'. Single-block shares need not add up to the window's, because patterns interact across blocks",
+    "row_prediction": "weak prior, not a test: text rows carry more of the effect than image rows (the prompt-final separation at blocks 15-17 is where the raw model selects)"
+  },
+  "stage_B_head_screen": {
+    "data": "exploration set, Load only",
+    "block_selection_rule": "per model, the 3 blocks with the highest single-block relative share averaged over the two directions",
+    "runs": "every query head of the 3 selected blocks swapped alone (48 heads), both directions",
+    "ranking": "heads ranked by gap share averaged over the two directions; ties broken by block then head index",
+    "status": "exploratory: 96 screening runs per model carry a multiple-comparison problem, which Stage C resolves",
+    "freeze": "the ranking, the selected blocks, the best row set and the best single block (by mean relative share) are written to analysis/head_localisation/selection.json, with its sha256, before the confirmation images are generated"
+  },
+  "stage_C_confirmation": {
+    "data": "fresh images: scripts/generate_distractor_load_data.py with seed 7331 into data/distractor_load_v1_confirm (split file data/splits/distractor_load_v1_confirm_seed7331.json), generated only after selection.json is frozen. Confirmation Load set = Load images of its val and test ids (1,000); Clean set = Clean images of its test ids (500). Any image whose raster equals an image of data/distractor_load_v1 is dropped and the number reported",
+    "runs": "per model and direction: baselines p000 and p025; full middle window; the frozen best row set; the frozen best single block; top-K heads jointly for K in {1, 4, 8, 16}; K random heads drawn from the same 3 blocks for K in {8, 16}, 5 draws each (numpy seed 7331); the full window minus the top-K heads for K in {8, 16}",
+    "criteria": {
+      "C1_window_replicates": "full middle-window swap moves >= 50% of the gap, CI excluding 0, in both directions and both models",
+      "C2_sufficiency": "top-8 heads jointly reach a relative share >= .5 in both directions, and exceed all 5 random-8 draws in both directions. If not, the same test at K = 16. If neither holds, the shortcut is reported as distributed across heads",
+      "C3_necessity": "the window minus the top-8 heads keeps a relative share <= .5 in both directions",
+      "reporting": "every criterion is reported per model, pass or fail; nothing else is computed on the confirmation images except what is listed here, and any later analysis of them is labelled exploratory"
+    }
+  },
+  "limits_known_in_advance": "one training seed, so heads found here are heads of these adapters; patterns are swapped for whole rows, so this localises where attention looks, not what heads write; single-block and single-head effects can be non-additive"
+}

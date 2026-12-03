@@ -1,0 +1,58 @@
+{
+ "selected_blocks": {
+  "qwen2b": [
+   12,
+   18,
+   15
+  ],
+  "internvl1b": [
+   18,
+   13,
+   17
+  ]
+ },
+ "stage_A": {
+  "qwen2b": {
+   "block_ranking": [
+    12,
+    18,
+    15,
+    14,
+    13,
+    10,
+    16,
+    11,
+    17
+   ],
+   "top2_summed_mean_rel_share": 0.5386442713557724,
+   "label": "concentrated",
+   "rows_mean_rel_share": {
+    "image": 0.08068754613295107,
+    "text": 0.9094229307818928,
+    "final": 0.3288426005746334
+   }
+  },
+  "internvl1b": {
+   "block_ranking": [
+    18,
+    13,
+    17,
+    12,
+    16,
+    11,
+    15,
+    14,
+    10
+   ],
+   "top2_summed_mean_rel_share": 0.802433787755122,
+   "label": "concentrated",
+   "rows_mean_rel_share": {
+    "image": 0.20109711420257137,
+    "text": 0.9327426912851866,
+    "final": 0.6857531329386729
+   }
+  }
+ },
+ "config_sha256": "5c206f743e9e18444132261190149d375c07ea112e9af1349ffc121fac85aeae",
+ "created_utc": "2026-10-28T17:11:23.737836+00:00"
+}

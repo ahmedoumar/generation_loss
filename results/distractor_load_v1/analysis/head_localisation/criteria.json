@@ -1,0 +1,144 @@
+{
+ "criteria": {
+  "qwen2b": {
+   "C1_window_replicates": {
+    "remove": {
+     "gap_share": 0.8424174049315775,
+     "lo": 0.8313364347171261,
+     "hi": 0.8542784844741581
+    },
+    "install": {
+     "gap_share": 0.7561197850977535,
+     "lo": 0.7354977096994281,
+     "hi": 0.7768264347803084
+    }
+   },
+   "C1_pass": true,
+   "C2_top8": {
+    "remove": {
+     "rel_share": 0.6111416221365958,
+     "lo": 0.5907438979978287,
+     "hi": 0.6310780964131649,
+     "random_max": 0.45602334649921283,
+     "random_mean": 0.23829854619837518
+    },
+    "install": {
+     "rel_share": 0.3363580386654427,
+     "lo": 0.31644440539335716,
+     "hi": 0.35964182327156624,
+     "random_max": 0.14066261511664266,
+     "random_mean": 0.07543533061503604
+    }
+   },
+   "C2_top8_pass": false,
+   "C2_top16": {
+    "remove": {
+     "rel_share": 0.7135985006514216,
+     "lo": 0.6937170213601197,
+     "hi": 0.733141107123433,
+     "random_max": 0.5113717142962162,
+     "random_mean": 0.2956277705180142
+    },
+    "install": {
+     "rel_share": 0.48661860370908766,
+     "lo": 0.4663497720908493,
+     "hi": 0.5093516471137762,
+     "random_max": 0.2029507063384536,
+     "random_mean": 0.10030154978722974
+    }
+   },
+   "C2_top16_pass": false,
+   "C2_outcome": "distributed across heads",
+   "C3_minus_top8": {
+    "remove": {
+     "rel_share": 0.757686664327205,
+     "lo": 0.7379954809896084,
+     "hi": 0.7757732182012423
+    },
+    "install": {
+     "rel_share": 0.6260602389744194,
+     "lo": 0.5995962102666652,
+     "hi": 0.6501678264265734
+    }
+   },
+   "C3_pass": false,
+   "clean_flags": [
+    "window/remove",
+    "rows_text/remove",
+    "rows_text/install",
+    "minus_top8/remove",
+    "minus_top8/install",
+    "minus_top16/remove",
+    "minus_top16/install"
+   ]
+  },
+  "internvl1b": {
+   "C1_window_replicates": {
+    "remove": {
+     "gap_share": 0.8900644487877605,
+     "lo": 0.8748965201059506,
+     "hi": 0.9058990716176885
+    },
+    "install": {
+     "gap_share": 0.6979031051259755,
+     "lo": 0.6632305197511706,
+     "hi": 0.7352602715004671
+    }
+   },
+   "C1_pass": true,
+   "C2_top8": {
+    "remove": {
+     "rel_share": 0.783877573754741,
+     "lo": 0.7579016061219965,
+     "hi": 0.8130319863030738,
+     "random_max": 0.3800652808555086,
+     "random_mean": 0.2358249285264265
+    },
+    "install": {
+     "rel_share": 0.5983756348580846,
+     "lo": 0.5599798006393778,
+     "hi": 0.6356351906771844,
+     "random_max": 0.23343546688743466,
+     "random_mean": 0.11314029115512796
+    }
+   },
+   "C2_top8_pass": true,
+   "C2_top16": {
+    "remove": {
+     "rel_share": 0.8511443538142976,
+     "lo": 0.8260037723461063,
+     "hi": 0.8780952151496291,
+     "random_max": 0.6678788683729144,
+     "random_mean": 0.5951879686173894
+    },
+    "install": {
+     "rel_share": 0.6636423362933922,
+     "lo": 0.6226702342864848,
+     "hi": 0.7073026538275314,
+     "random_max": 0.5523697038781378,
+     "random_mean": 0.4152157218976386
+    }
+   },
+   "C2_top16_pass": true,
+   "C2_outcome": "sparse: top-8 heads",
+   "C3_minus_top8": {
+    "remove": {
+     "rel_share": 0.7099951845664038,
+     "lo": 0.6819628805163203,
+     "hi": 0.7363336943763801
+    },
+    "install": {
+     "rel_share": 0.5034992118788966,
+     "lo": 0.46736595700479355,
+     "hi": 0.5420639733746823
+    }
+   },
+   "C3_pass": false,
+   "clean_flags": [
+    "rand16_d2/install"
+   ]
+  }
+ },
+ "config_sha256": "5c206f743e9e18444132261190149d375c07ea112e9af1349ffc121fac85aeae",
+ "selection_sha256": "cd993a46e97542b3e6b9611c8778fd9047c961277e9f6c3ad0e9219acfd30957"
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "distractor-load-v2",
+  "status": "locked_before_training",
+  "locked_utc": "2026-12-01T12:00:00Z",
+  "title": "The Geometry of Counting Under Distractors: How Fine-Tuning Data Reshapes VLM Representations (v2)",
+  "relation_to_v1": "v1 (configs/finetuning/distractor_load_v1.json, results/distractor_load_v1) is treated as a single-seed pilot. v2 regenerates all data with a new generator and seed, adds a two-colour variant (d2), adds a third model and a second training seed, and reruns the core, low-dose and mechanism experiments. Nothing from v1 is pooled with v2.",
+  "research_questions": {
+    "RQ1": "Where along depth does each raw model separate target from distractors (total-then-select)?",
+    "RQ2": "How does the amount and kind (one vs two distractor colours) of distractor data in full-LoRA fine-tuning reshape that geometry?",
+    "RQ3": "Does the representational shortcut index order the conditions like the behavioural one?",
+    "RQ4": "Is the distractor component along the target axis causally used by the answer?",
+    "RQ5_new": "At the same number of distractors, does splitting them across two colours (d2 vs d1) change how much they interfere with counting, behaviourally and representationally, and does training on one kind transfer to the other?",
+    "mechanism": "Is distractor information erased, rerouted or rescaled; where is the 0% shortcut implemented (attention patterns vs LoRA weights, which window, which heads); is it a separable part of the update?"
+  },
+  "data": {
+    "generator": "scripts/generate_distractor_load_v2_data.py",
+    "audit": "scripts/audit_distractor_load_v2.py (pixel-level; must pass before training)",
+    "data_root": "data/distractor_load_v2",
+    "data_seed": 2026,
+    "generated_once": "the datasets are generated once with the data seed and reused unchanged by every model and training seed",
+    "split": {"path": "data/splits/distractor_load_v2_seed2026.json", "expected_sizes": {"train": 1080, "val": 500, "test": 1000}},
+    "target_counts": "t = 0..9 in every variant (every answer is a single token in all three tokenizers); 108 / 50 / 100 images per t in train / val / test; target colour balanced over red / blue / black",
+    "variants": {
+      "d0": "targets only; t = 0 is a blank image",
+      "d1": "targets plus k distractors of one colour, k uniform on 2..30, independent of t (|r| < .01 per split)",
+      "d2": "the d1 image with k2 of its k distractors recoloured to the third colour, k2 uniform on 1..k-1 (|r(t, k2)|, |r(t, k2/k)| < .01); same cells, same total k",
+      "fixed_total": "test ids only; targets plus T - t distractors of the d1 colour at freshly sampled cells, T in {20, 30}; r(t, T) = 0"
+    },
+    "shared_targets": "every variant of an id has pixel-identical target squares",
+    "confirmation_set": {"data_root": "data/distractor_load_v2_confirm", "split": "data/splits/distractor_load_v2_confirm_seed7331.json", "data_seed": 7331, "use": "head-localisation Stage C only"},
+    "known_limits": "fixed-size squares (target area tracks count); 32-px cells; three colours; synthetic only. Not addressed in v2."
+  },
+  "models": [
+    {"key": "qwen2b", "model_id": "Qwen/Qwen3-VL-2B-Instruct", "model_tag": "Qwen3-VL-2B-Instruct", "revision": "89644892e4d85e24eaac8bacfd4f463576704203", "n_layers": 28, "n_heads": 16},
+    {"key": "internvl1b", "model_id": "OpenGVLab/InternVL3_5-1B-HF", "model_tag": "InternVL3_5-1B-HF", "revision": "9191dbccf312b537016f041b25d61c72e7c5c9f3", "n_layers": 28, "n_heads": 16},
+    {"key": "qwen8b", "model_id": "Qwen/Qwen3-VL-8B-Instruct", "model_tag": "Qwen3-VL-8B-Instruct", "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b", "n_layers": 36, "n_heads": 32}
+  ],
+  "training_seeds": [42, 43],
+  "seed_semantics": "the training seed sets LoRA initialisation, dropout and data order; data, split and test sets are fixed",
+  "training_doses": {
+    "p000": "mix_p000",
+    "d1_p005": "mix_d1_p005", "d1_p010": "mix_d1_p010", "d1_p025": "mix_d1_p025", "d1_p050": "mix_d1_p050", "d1_p100": "mix_d1_p100",
+    "d2_p005": "mix_d2_p005", "d2_p010": "mix_d2_p010", "d2_p025": "mix_d2_p025", "d2_p050": "mix_d2_p050", "d2_p100": "mix_d2_p100"
+  },
+  "dose_construction": "1,080 training images per mixture; a nested, target-stratified fraction p uses the d1 (or d2) image, the rest the d0 image; the d1 and d2 mixtures of a dose use the same ids; validation is the mixture's own 500 val images",
+  "test_domains": {"d0": "d0", "d1": "d1", "d2": "d2", "fixed_total": "fixed_total"},
+  "lora_recipe": {
+    "scope": "full", "rank": 16, "alpha": 32.0, "dropout": 0.05,
+    "epochs": 8, "batch_size": 4, "gradient_accumulation_steps": 2, "evaluation_batch_size": 8,
+    "learning_rate": 0.0001, "weight_decay": 0.0, "warmup_fraction": 0.03, "maximum_gradient_norm": 1.0,
+    "note": "the v1 recipe, unchanged, for all three models; no hyperparameter search; vision tower, embeddings, final norm and lm_head frozen"
+  },
+  "response_contract": {
+    "prompt_name": "count_answer", "prompt": "zero-shot: system 'Respond with only the final integer count...' + image + 'How many <colour> squares are in this image? Answer: '; no demonstrations or reference counts anywhere",
+    "label_key": "count", "answer_min": 0, "answer_max": 39,
+    "answer_bounds_note": "bounds = every count physically possible in an image (max t + k = 39); the parser keeps out-of-range values, so over-counts are recorded either way",
+    "max_new_tokens": 24, "decoding": "greedy",
+    "lora_checkpoint_selection": "maximum source-validation (same mixture) generated accuracy; earliest epoch breaks ties",
+    "target_validation_selection_forbidden": true,
+    "canonical_test_predictions": "written by the state-collection pass (scripts/distractor_load_v2/collect_states.py), not by the trainer"
+  },
+  "representation_cache": "prompt-final token: decoder input, every block output, final norm; BF16 byte-planes (genloss.representation_cache); validated by the frozen lm_head reproducing the first generated token for >= 99% of images",
+  "measures": {
+    "behaviour": "accuracy, MAE, signed error per domain; S_beh = b_k / b_t from answer ~ t + k + colour on d1 (and on d2 with total k); S_beh_fixed from fixed_total; on d2 also answer ~ t + k1 + k2 + colour",
+    "zero_target": "t = 0 subset: mean answer and P(answer > 0) per domain; d0 at t = 0 is the presupposition baseline, d1 / d2 / fixed_total at t = 0 measure pure distractor leakage",
+    "geometry": "per layer, colour partialled: S (cross-fitted encoding index, bootstrap CI, permuted-k null), S_rsa (crossnobis, 5 x 5 (t, k) bins: t {0-1, 2-3, 4-5, 6-7, 8-9}, k {2-7, 8-13, 14-19, 20-25, 26-30}), target SNR, S_fixed, S_local (t 0-3 / 4-6 / 7-9), lattice/plane accounting; on d2, the same S plus a per-colour decomposition h = b_t t + b_1 k1 + b_2 k2",
+    "seed_aggregation": "every estimate is computed per training seed; tables and figures report both seeds and their mean. With two seeds a between-seed variance is not estimated; a result is called 'replicated' only if its direction and its CI criterion hold in both seeds"
+  },
+  "primary_contrasts": {
+    "dose": "S_beh and accuracy across doses within each source (d1, d2), per model and seed",
+    "d2_vs_d1_test": "paired difference S_beh(d2) - S_beh(d1) on the same 1,000 test ids, paired bootstrap 95% CI, per model x condition x seed",
+    "d2_vs_d1_training": "d2-trained vs d1-trained adapters at the same dose, evaluated on d1 and on d2 (transfer both ways)"
+  },
+  "experiments": {
+    "core": ["behaviour x dose (all conditions, all four test domains)", "RQ1-RQ3 geometry on d1 and d2", "RQ4 causal edits"],
+    "low_dose": "5% and 10% are part of the dose grid (the v1 2% dose is not run)",
+    "rq4_edits": "remove in p000; add in d1_p100 and d2_p100 (s_ref = p000's raw-unit S at the layer); random-direction and shuffled-k controls; relative depths 0.25 0.4 0.5 0.6 0.75 0.9 (block = round(depth x n_layers)); on the d1 test set; both seeds",
+    "mechanism": {
+      "fates": "conditions raw, p000, d1_p025, d2_p025, d1_p100, d2_p100; d1 test set; both seeds; no new GPU runs",
+      "swaps": "attention-pattern and LoRA-weight swaps; pairs p000 <- raw, p000 <- d1_p025, d1_p025 <- p000, p000 <- d2_p025, d2_p025 <- p000; windows = early / middle / late thirds of the decoder (28 layers: 1-9 / 10-18 / 19-28; 36 layers: 1-12 / 13-24 / 25-36) plus all blocks for the non-raw pairs; d1 and d0 test sets; both seeds",
+      "svd_truncation": "conditions p000, d1_p025, d2_p025, d1_p100, d2_p100; top-k and random-k, k = 1, 2, 4, 8 (16 = full); d1 and d0 test sets; both seeds",
+      "head_localisation": "the v1 three-stage design inside each model's middle-third window, with pairs p000 <-> d1_p025. Stage A (rows, single blocks) and Stage B (single heads of the 3 best blocks) on the main test images with seed 42 adapters (exploration); selection frozen with sha256; Stage C on the confirmation images with the frozen selection, for seed 42 and for seed 43 adapters (the second seed is an out-of-sample check of the selection). Criteria C1-C3 as in configs/finetuning/distractor_load_v1_head_localisation.json"
+    },
+    "not_run": ["2% dose", "prompt-order control", "probe ceiling", "weight-editing side study", "component (attention-only / MLP-only / head) adapters"]
+  },
+  "predictions_before_training": {
+    "P1_shortcut": "p000 adapters have S_beh on d1 above the raw model's, with CIs excluding the raw value, in every model and both seeds (v1: Qwen .57, InternVL .26)",
+    "P2_dose": "every distractor-trained adapter (5-100%, d1 or d2) has S_beh on d1 below p000's; by 25% S_beh is at or below the raw model's",
+    "P3_raw_transition": "each raw model codes total numerosity in early layers (S > .5) and S falls below .2 between relative depth .4 and .65, including the 8B model",
+    "P4_edit": "removing the distractor component in p000 at relative depth .75 lowers S_beh with a CI excluding 0 and more than the random-direction control, in every model and both seeds",
+    "P5_zero_target": "at t = 0, p000 answers > 0 on d1 more often than on d0, and more often than the raw model does on d1",
+    "P6_swaps": "the middle-third attention swap moves at least half of the p000-d1_p025 S_beh gap in both directions (v1 F6) in both seeds of the two v1 models; no prediction for the 8B model",
+    "RQ5_no_directional_prediction": "d2 vs d1 is two-sided: we report the paired difference and its CI and make no directional prediction"
+  },
+  "outputs": "results/distractor_load_v2/<model_tag>/{lora/<condition>/seed_<s>, states/seed_<s>/<condition>/<domain>, interventions/seed_<s>, swaps/seed_<s>, svd_truncation/seed_<s>, head_localisation/...}; analysis/ and analysis/figures/"
+}

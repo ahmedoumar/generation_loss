@@ -1,0 +1,37 @@
+% Minimal ACL wrapper for the findings-vs-literature section and the appendix figures.
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% acl.sty loads natbib and sets \bibliographystyle{acl_natbib} itself (acl.sty, line 195),
+% so no \bibliographystyle command is given here.
+\documentclass[11pt]{article}
+
+% Remove "review" for the camera-ready version; use "preprint" for a non-anonymous arXiv build.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+% booktabs is required: the section's tables use \toprule, \midrule, \cmidrule and \bottomrule.
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../results/distractor_load_v1/analysis/figures/}}
+
+\title{The Geometry of Counting Under Distractors:\\
+How Fine-Tuning Data Reshapes VLM Representations}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\input{sections/findings_vs_literature}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix_figures}
+
+\end{document}

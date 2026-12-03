@@ -1,0 +1,698 @@
+% Findings in the context of prior work.
+% Self-contained section; \input from main.tex. Requires booktabs (\toprule etc.) and amsmath/amssymb.
+% All numbers are from results/distractor_load_v1/README.md and its analysis CSVs
+% (geometry_layers.csv, lattice_stats.csv, behaviour.csv).
+
+\section{Findings in the Context of Prior Work}
+\label{sec:findings-lit}
+
+We summarize the findings and place each against prior work on counting and numerosity,
+query-conditioned selection in vision-language models (VLMs), shortcut learning, representation
+change under fine-tuning, the geometry of relevant and irrelevant variables, and causal
+interventions. When we call a result new, we mean only that our searches did not find it
+(roughly 50--70 counting papers plus targeted searches in five adjacent fields, through October
+2026, and a second round on 29 October 2026 aimed at the mechanism results: cross-model patching,
+attention transfer, shortcut heads, information fates and probe--output gaps). Those searches were
+not exhaustive, and related preprints appear monthly. Every condition
+was trained with a single seed. Confidence intervals (CIs) resample test images, not training runs.
+
+\subsection{Summary of Findings}
+\label{sec:findings-summary}
+
+\paragraph{Setup.}
+We fine-tune Qwen3-VL-2B-Instruct and InternVL3.5-1B with rank-16 LoRA \citep{hu2022lora} on
+1{,}080 synthetic images of coloured squares. In each mixture 0, 25, 50 or 100\% of the images
+contain distractors (squares of one non-target colour). After seeing the results we added 2, 5 and
+10\% mixtures, with the same recipe, whose distractor images are nested subsets of the 25\% mixture's;
+we report them as a post-hoc extension. The prompt asks how many squares of a
+target colour there are, and the image precedes the question. Three 500-image test sets share
+each image's target squares pixel for pixel and differ only in their distractors: \emph{Clean}
+($k=0$), \emph{Load} ($k=1$--$40$, drawn independently of the target count $t\in\{1,\dots,20\}$)
+and \emph{Fixed-total} ($t+k\in\{25,35\}$). At every decoder block and at the final norm we fit
+$\mathbf{h}=\mathbf{b}_t t+\mathbf{b}_k k$ to the prompt-final residual state, with target colour
+partialled out. The shortcut index
+$S=(\mathbf{b}_k\cdot\mathbf{b}_t)/\lVert\mathbf{b}_t\rVert^2
+=\cos(\mathbf{b}_t,\mathbf{b}_k)\cdot\lVert\mathbf{b}_k\rVert/\lVert\mathbf{b}_t\rVert$
+is how far one distractor moves the state along the target axis, in target units ($0$: ignored;
+$1$: counted as a target). It is the product of a cosine and a \emph{gain}, it is cross-fitted
+on disjoint image halves, and its permuted-$k$ null is near zero. $S_{\mathrm{rsa}}=c/a$ is an
+axis-free variant computed from cross-validated, noise-whitened squared distances between
+$(t,k)$ bins, $d^2=a\,\Delta t^2+b\,\Delta k^2+2c\,\Delta t\,\Delta k$. $S_{\mathrm{beh}}$ is the
+same ratio computed on the generated answers. Figure~\ref{fig:stimuli} shows the stimuli,
+Table~\ref{tab:summary} lists the main numbers and Figure~\ref{fig:headline} summarizes them.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_headline.pdf}
+\caption{Answers and the readout state at the final norm, by training data. \emph{Left:}
+$S_{\mathrm{beh}}$ on Load, the share of distractors counted as targets in the generated answers.
+\emph{Middle:} the representational shortcut index $S$. \emph{Right:} target SNR, the length of
+$\mathbf{b}_t$ per count after whitening by the residual noise covariance (top 64 PCs, Ledoit--Wolf
+shrinkage), i.e.\ a $d'$ between adjacent target counts. Distractor-free data (0\%) installs the
+shortcut in both answers and representation. Training data with 2\% distractor images (22 of 1{,}080)
+already removes most of it, and by 10\% it is at the 25--100\% level; target SNR, by contrast, rises
+across the whole range up to 100\%. Doses are on a log axis; 0\% sits behind an axis break.
+Violet points (2, 5, 10\%) are a post-hoc extension. The left and middle panels share one $y$-axis because both are the same
+index; target SNR is in different units and is plotted separately. Circles and solid lines: Qwen3-VL-2B; squares and dashed lines:
+InternVL3.5-1B; point fill: training data. Error bars: 95\% image-bootstrap CIs for one trained
+adapter per cell. Target SNR is a point estimate, and its whitening is estimated on all test images
+rather than within cross-fit splits.}
+\label{fig:headline}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig2_stimuli.pdf}
+\caption{Stimuli. Each column is one test item in its three versions. The rows share every target
+square pixel for pixel and differ only in their distractors: Clean ($k=0$), Load ($k=1$--$40$,
+independent of $t$) and Fixed-total ($t+k\in\{25,35\}$). The correct answer is always $t$.}
+\label{fig:stimuli}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Accuracy (\%)} & & & \multicolumn{5}{c}{Final-norm geometry (Load)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){8-12}
+Model & Train data & Clean & Load & Fixed & Err.\ (Load) & $S_{\mathrm{beh}}$ & $S$ & gain & SNR$_t$ & $r^2_{\mathrm{total}}$ & plane \% (null$_{95}$) \\
+\midrule
+Qwen3-VL-2B & raw  & 26.8 & 19.2 & 17.4 & $-1.23$  & .17 & .06    & .25 & .51  & .82    & 76 (58) \\
+            & 0\%  & 88.8 & 3.2 & 1.2 & $+13.70$ & .57 & .36    & .54 & .60  & .98    & 63 (54) \\
+            & 2\%$^*$ & 89.2 & 26.2 & 22.6 & $+0.05$ & .09 & .02 & -- & .61 & .74 & -- \\
+            & 5\%$^*$ & 89.4 & 30.6 & 30.0 & $+0.14$ & .04 & $-.03$ & -- & .69 & .68 & -- \\
+            & 10\%$^*$ & 89.6 & 32.2 & 30.8 & $+0.16$ & .02 & $-.04$ & -- & .72 & .53 & -- \\
+            & 25\% & 87.8 & 42.0 & 40.2 & $-0.11$  & .01 & $-.04$ & .17 & .90  & .25    & 53 (57) \\
+            & 50\% & 84.4 & 46.8 & 46.4 & $-0.02$  & .01 & $-.02$ & .13 & 1.10 & $-.08$ & 51 (58) \\
+            & 100\%& 29.8 & 63.2 & 63.8 & $-0.08$  & .01 & $-.00$ & .08 & 1.57 & $-.29$ & 50 (58) \\
+\midrule
+InternVL3.5-1B & raw  & 24.8 & 23.8 & 26.2 & $-0.92$ & .13    & .05    & .29 & .76  & .25    & 73 (56) \\
+               & 0\%  & 83.6 & 6.4 & 4.4 & $+7.84$ & .26    & .24    & .37 & .86  & .59    & 61 (63) \\
+               & 2\%$^*$ & 82.4 & 44.8 & 39.0 & $+0.42$ & .02 & $-.00$ & -- & .96 & $-.19$ & -- \\
+               & 5\%$^*$ & 84.2 & 50.0 & 46.0 & $+0.32$ & .01 & $-.01$ & -- & 1.08 & $-.30$ & -- \\
+               & 10\%$^*$ & 82.6 & 55.8 & 54.6 & $+0.08$ & .01 & $-.01$ & -- & 1.23 & $-.33$ & -- \\
+               & 25\% & 81.4 & 57.0 & 54.6 & $+0.00$ & .01    & $-.01$ & .11 & 1.32 & $-.37$ & 51 (58) \\
+               & 50\% & 81.8 & 59.4 & 57.4 & $-0.06$ & .00    & $-.00$ & .07 & 1.43 & $-.40$ & 51 (63) \\
+               & 100\%& 34.4 & 61.2 & 63.0 & $-0.11$ & $-.00$ & $-.00$ & .04 & 1.61 & $-.38$ & 52 (63) \\
+\bottomrule
+\end{tabular}
+\caption{Behaviour and final-norm geometry by model and training mixture. The training-data
+column gives the share of distractor images among the 1{,}080 training images; ``raw'' is the
+untrained model. Err.: mean signed error on Load. $S_{\mathrm{beh}}$: answer shortcut on Load
+($95\%$ CIs for the 0\% adapters are given in the text). $S$: shortcut index in the z-scored
+metric. gain: $\lVert\mathbf{b}_k\rVert/\lVert\mathbf{b}_t\rVert$. SNR$_t$: noise-whitened
+length of $\mathbf{b}_t$ per count. $r^2_{\mathrm{total}}$: fit of a total-count-only model to
+the cross-validated distance matrix. plane: held-out between-bin variance captured by the
+cross-fitted $t/k$ plane, with the 95th percentile of a shuffled-label null in parentheses
+(top-2-PC ceiling ${\approx}80\%$). $^*$Post-hoc low doses (2, 5, 10\%; 22, 54 and 108 distractor images),
+added after the main results; gain and plane were computed only for the locked grid (--). Single training seed.}
+\label{tab:summary}
+\end{table*}
+
+\paragraph{F1: raw models code the total first and select at mid-depth.}
+Figure~\ref{fig:depth} shows $S$ and $S_{\mathrm{rsa}}$ at every depth. Up to ${\sim}40\%$ depth, both untrained models code \emph{total} numerosity at the prompt-final
+position: $S\approx0.8$--$1.0$, and a total-count-only distance model fits with
+$r^2\approx0.98$. Both then separate target count from distractor count abruptly. $S$ first falls
+below 0.2 at block 16 of 28 in both families, reaches ${\approx}0$ at block 17, and stays at
+0.05--0.09 to the final norm (final norm: Qwen $0.06$ [$0.03$, $0.08$], InternVL $0.05$
+[$0.03$, $0.08$]). The axis-free $S_{\mathrm{rsa}}$ agrees for InternVL (0.08) but is higher for
+Qwen's late layers (0.32). How much residual mixing raw Qwen retains therefore depends on the
+inner product; the depth of the transition does not.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_shortcut_depth.pdf}
+\caption{Shortcut index by depth at the prompt-final token (1: a distractor moves the state as a
+target does; 0: distractors are ignored). \emph{Top:} $S$ from the encoding axes, with 95\%
+image-bootstrap CIs (shaded). \emph{Bottom:} the axis-free $S_{\mathrm{rsa}}$ from cross-validated,
+noise-whitened bin distances (no CIs computed). Both raw models (grey, dotted) code total count up
+to ${\sim}0.4$ depth and separate target from distractor at blocks 15--17 of 28. No adapter changes
+the early layers. The 0\% adapters (blue) re-mix distractors in late layers. With 25--100\%
+distractor data, late $S$ lies between $-0.05$ and $0.00$; the brief negative values near block 17
+are metric-dependent (F4) and are not interpreted. Qwen's late $S_{\mathrm{rsa}}$ stays above zero
+at 25\% (0.12 at the final norm). The post-hoc 2, 5 and 10\% adapters (violet, light to dark) lie
+between the 0\% and 25\% curves late in the network, closer to 25\%, and grade with dose in
+$S_{\mathrm{rsa}}$. One seed per condition.}
+\label{fig:depth}
+\end{figure*}
+
+\paragraph{F2: distractor-free fine-tuning undoes the selection.}
+The 0\% adapters reach 89\%/84\% accuracy on Clean but over-count Load images by $+13.7$/$+7.8$,
+with $S_{\mathrm{beh}}=.57$ [.53, .62] and $.26$ [.24, .29]. Both models count worse under clutter
+than before fine-tuning. Early layers are unchanged in every condition. Late, the families
+diverge. Qwen's adapter never completes the separation (minimum $S=0.26$; final norm $0.36$
+[$0.28$, $0.43$]; $S_{\mathrm{rsa}}=0.77$). InternVL's separates at block 17 as the raw model does,
+then re-mixes distractors in the last third (final norm $0.24$ [$0.20$, $0.27$];
+$S_{\mathrm{rsa}}=0.20$). Both adapters re-aim and strengthen the distractor code. From raw to 0\%,
+the final-norm $\cos(\mathbf{b}_t,\mathbf{b}_k)$ rises from .23/.19 to .66/.65 and the gain from
+.25/.29 to .54/.37. Figure~\ref{fig:lattice} shows this in the target/distractor plane for Qwen. The
+re-mixing is visible late, but F6 shows that its cause lies earlier.
+
+The failure is one of readout, not of lost information. Held-out ridge probes decode the distractor
+count with $R^2$ .90--.96 in every condition (Figure~\ref{fig:app-fates}): distractor-free data
+recruits $k$ into the answer, and distractor data removes it from the answer while keeping it
+decodable. The target count is not lost either. In blocks 14--21, the best probe of $t$ on Load
+reaches 24\%/42\% for the 0\% adapters, as high as for the raw models (23\%/38\%), while the
+adapters' own answers are correct on 3\%/6\% of Load images. For the 25--100\% adapters, generated
+accuracy lies within the probe's CI (the low doses were not probed). The probes train on 400 images per
+fold, so these are lower bounds on what is linearly available.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_lattice_qwen.pdf}
+\caption{Qwen3-VL-2B in the cross-fitted target/distractor plane, for the raw model, the 0\% adapter
+and the 100\% adapter (rows) at three depths fixed a priori (columns). Axes are refitted per panel
+on one half of the Load images (axis 1: $\mathbf{b}_t$; axis 2: $\mathbf{b}_k$ orthogonalized to
+it); the other half's $(t,k)$-bin centroids are plotted, averaged over the 20 splits used for $S$.
+Both axes are in units of one target with equal scaling, and limits are shared within a column.
+Frames are tight per column, so arrow lengths compare within a column, not across columns. Each line is one target-count
+bin; its arrow adds ${\sim}32$ distractors, so its horizontal shift is ${\approx}32\,S$ targets.
+At block 8 every model shifts right, coding the total. At block 17 the raw model's arrows are
+vertical. At the final norm the 0\% adapter shifts right again; the 100\% adapter compresses the
+distractor axis. The plane captures only 50--76\% of held-out between-bin variance at the final
+norm and fails the shuffled-label null for most adapters (F4), so late panels are partial pictures.
+Per-panel cosines, gains and variance shares, and InternVL3.5-1B, are in
+Figures~\ref{fig:app-lattice-qwen} and~\ref{fig:app-lattice-internvl}. One seed; linear
+availability only.}
+\label{fig:lattice}
+\end{figure*}
+
+\paragraph{F3: a few distractor images remove the behavioural shortcut; representations keep grading.}
+At every dose from 25 to 100\%, $S_{\mathrm{beh}}\approx0.01$ and final-norm $S$ lies in
+$[-0.04, 0.00]$, below the raw models' level. The post-hoc low doses locate the drop. With 22
+distractor images (2\%), $S_{\mathrm{beh}}$ falls from .57 to .09 [.07, .10] in Qwen and from .26
+to .02 [.01, .03] in InternVL: 87\% and 97\% of the drop from 0 to 25\%, and below each raw
+model's level. InternVL is flat from there on, a near-step. Qwen declines further, to .04 at 5\%
+and .02 at 10\%, a steep but graded curve. Load accuracy recovers more gradually (Qwen 3.2, 26.2,
+30.6, 32.2 and 42.0\% at 0, 2, 5, 10 and 25\%; InternVL 6.4, 44.8, 50.0, 55.8 and 57.0\%), and
+Clean accuracy stays within 1.2 percentage points of the 0\% adapter's at every low dose. Removing the shortcut is thus cheap, while counting
+accurately under clutter keeps improving with data. Target SNR, the axis-free $S_{\mathrm{rsa}}$ and the loss of fit of the
+total-count model change monotonically with dose across the whole range from 2 to 100\%
+(Table~\ref{tab:summary}). In z-scored units, Qwen's final-norm $S$ is slightly negative at 5 and
+10\% ($-.03$, $-.04$, CIs excluding 0); its noise-whitened cosine is positive, so, as in F4, we do not
+interpret the sign. These doses were added after the main results, and one seed cannot tell whether
+the difference between the two models at 2\% is real. The 100\%
+adapters never saw a clean image, and they under-count clean images more as $t$ grows ($-3.0$/$-2.7$ at
+$t=20$; a third of answers are exactly $t-1$). Only the mixed recipes (25--50\%) do well on both
+Clean and Load (Figure~\ref{fig:app-behaviour}), and the best Load accuracy is 63.2\%.
+
+\paragraph{F4: the plane accounting depends on metric and depth.}
+At block 17, the distractor-trained adapters have a negative z-scored cosine ($-.21$ to $-.44$)
+and therefore a brief negative $S$ ($-0.06$ to $-0.10$ at blocks 17--18). \emph{This sign does
+not survive a change of inner product.} At the same block the noise-whitened cosine is positive
+(Qwen .41/.29/.15, InternVL .09/.01/.03 at 25/50/100\%) and $S_{\mathrm{rsa}}\ge0$. Only the
+dose ordering survives: in whitened Qwen, 0\% (.80) $>$ raw (.56) $>$ 25\% $>$ 50\% $>$ 100\%.
+Up to ${\sim}0.8$ depth the $t/k$ plane captures 82--90\% of held-out between-bin variance, at
+the best-2-D ceiling and clearly above the shuffled-label null. At the final norm it captures
+less, while the ceiling stays near 80\%. There it beats the null's 95th percentile only for both
+raw models (76\% vs.\ 58\%; 73\% vs.\ 56\%) and for Qwen 0\% (63\% vs.\ 54\%). It does not for
+InternVL 0\% (61\% vs.\ 63\%) or for any of the six 25--100\% adapters (50--53\% vs.\ 57--63\%).
+At the final norm the adapter $\mathbf{b}_t$ lies 54--86$^\circ$ from the raw model's, far
+outside a raw split-half baseline below 10$^\circ$.
+Figures~\ref{fig:app-decomposition}--\ref{fig:app-total} show these quantities by depth.
+
+\paragraph{F5: one direction moves the shortcut both ways.}
+Figure~\ref{fig:edits} shows the edits by depth. At block 20 of 28 (0.72 depth), at the prompt-final position of the prefill pass, we edit each
+image's own distractor component along the target axis. Removing it cuts the 0\% adapters'
+$S_{\mathrm{beh}}$ by 77\% (Qwen) and 57\% (InternVL). Adding it to the 100\% adapters induces
+over-counting that grows with $k$ (Table~\ref{tab:interventions}). Norm-matched random directions
+do little by comparison. Edits with $k$ shuffled across images shift the mean answer almost as
+much as true edits (Qwen removal: $-8.0$ vs.\ $-9.7$) but change $S_{\mathrm{beh}}$ far less. The
+direction therefore carries per-image distractor information that the model reads. There is no
+effect at $\le0.38$ depth, and the effect peaks at 0.72. Accuracy barely recovers (Qwen
+3.2\%$\rightarrow$8.4\%, InternVL 6.4\%$\rightarrow$10.4\%), because the 0\% adapters also inflate
+the answer gain on $t$ itself (1.40/1.44 per target under clutter).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Edit & $\Delta S_{\mathrm{beh}}$ [95\% CI] & shuf.\ $k$ & rand. & $\Delta$err. \\
+\midrule
+Qwen  & remove (0\%)   & $-.44$ [$-.48$, $-.41$] & $-.08$ & $+.04$ & $-9.7$ \\
+IVL   & remove (0\%)   & $-.15$ [$-.17$, $-.13$] & $-.03$ & $-.00$ & $-3.9$ \\
+Qwen  & add (100\%)    & $+.24$ [$+.22$, $+.26$] & $+.02$ & $+.01$ & $+4.5$ \\
+IVL   & add (100\%)    & $+.09$ [$+.08$, $+.09$] & $+.01$ & $-.01$ & $+1.8$ \\
+\bottomrule
+\end{tabular}
+\caption{Peak intervention effects at block 20 of 28 (0.72 depth): edited minus unedited answers
+on the same 500 Load images, with paired-bootstrap CIs. Unedited $S_{\mathrm{beh}}$ is .57/.26
+for the 0\% adapters and .01/.00 for the 100\% adapters. shuf.\ $k$: the same edit with $k$
+permuted across images. rand.: a norm-matched random direction orthogonal to the target axis.
+$\Delta$err.: change in mean signed error. IVL: InternVL3.5-1B.}
+\label{tab:interventions}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_edits.pdf}
+\caption{Single-direction edits at the prompt-final position, by the depth of the edited block.
+\emph{Left:} removing each image's own distractor component along the target axis from the 0\%
+adapter. \emph{Right:} adding it to the 100\% adapter. Grey triangles: a norm-matched random
+direction; dotted: the same edit with $k$ shuffled across images. Change in $S_{\mathrm{beh}}$
+against unedited answers on the same 500 Load images, with paired-bootstrap 95\% CIs. All four
+panels share one $y$-axis, so effect sizes compare directly across models and edit types. Effects peak at
+0.72 depth (Table~\ref{tab:interventions}). One seed.}
+\label{fig:edits}
+\end{figure*}
+
+\paragraph{F6: the shortcut is installed in middle-window attention.}
+We swap either attention probabilities (prefill only) or LoRA weights between the 0\% and 25\%
+adapters, within one window of blocks: early (1--9), middle (10--18) or late (19--28)
+(Figure~\ref{fig:swaps}). Giving the 0\% adapter the 25\% adapter's middle-window attention
+patterns removes 84\% (Qwen) and 89\% (InternVL) of the $S_{\mathrm{beh}}$ gap between the two
+adapters. The 0\% adapter keeps its own values, MLPs and readout, and loses at most 6 percentage points of clean
+accuracy. The reverse swap installs 75\% and 73\% of the gap. Late swaps move at most 9\% in
+either direction. Weight swaps place the cause in early and middle LoRA updates: when removing the
+shortcut, early weights move 58/55\%, middle weights 78/77\% and late weights 3/4\%. Early attention
+patterns alone move only 18--22\%, so early updates most likely act by changing the middle-window
+patterns; we have not tested this. The middle window contains the raw models' own separation at
+blocks 15--17. The late re-mixing in F2 and the late edit peak in F5 therefore express a shortcut
+that is created earlier. A pre-registered follow-up narrows this inside the window
+(Figure~\ref{fig:app-heads}). On the original test images, used here for exploration, almost all
+of the effect runs through the query rows of the text positions after the image (question, chat
+template and prompt-final token): swapping only those rows moves 93/89\% (Qwen) and 97/90\%
+(InternVL) of what the full window moves, in the remove/install directions. Rows of image tokens
+move at most 27\%. We then froze a ranking of single heads and tested it on 1{,}000 freshly
+generated Load images. The window result replicates (84/76\% and 89/70\% of the gap). In
+InternVL the 8 top-ranked heads, led by block 18 head 11, are sufficient: they move 78/60\% of the
+window's effect, against at most 38/23\% for 8 random heads from the same blocks. In Qwen the
+top 8 heads move 61/34\% (random at most 46/14\%), and the top 16 move 49\% when installing, just
+short of our 50\% criterion; we therefore report Qwen's shortcut as distributed across heads. In
+neither model are the top 8 heads necessary: the window without them still moves 76/63\% (Qwen)
+and 71/50\% (InternVL), so head effects overlap rather than add. Removing the shortcut needs fewer
+heads than installing it. A further test points the same way (Appendix~\ref{app:figures}). Truncating the 0\% update to its top
+singular directions keeps the shortcut with the skill, so it is not a low-energy tail
+(Figure~\ref{fig:app-truncation}). The swap baselines are
+recomputed at the swap batch size, so absolute $S_{\mathrm{beh}}$ can differ from
+Table~\ref{tab:summary} by up to .02.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_swaps.pdf}
+\caption{Attention-pattern and LoRA-weight swaps between the 0\% and 25\% adapters, by window of
+blocks. Each bar is the swap's change in $S_{\mathrm{beh}}$ on Load as a share of the gap from
+recipient (0) to donor (1); the gap is .56 for Qwen and .25 for InternVL. Filled bars: the donor's
+attention probabilities replace the recipient's in the window, during prefill only; the recipient
+keeps its own values, MLPs and readout. Open bars: the donor's LoRA weights replace the recipient's.
+Middle-window attention (blocks 10--18) carries most of the shortcut in both directions; late
+windows carry at most 9\%. Clean accuracy changes by at most 10 percentage points in any swap
+(Figure~\ref{fig:app-swaps}). Swapping all LoRA weights moves 100\% by construction. Error bars:
+paired-bootstrap 95\% CI of the change divided by the point-estimate gap; uncertainty in the gap
+is not included. One seed.}
+\label{fig:swaps}
+\end{figure*}
+
+Across the ten model$\times$condition cells, final-norm $S$ ranks the conditions in the same order
+as $S_{\mathrm{beh}}$. With one seed and ten cells this is a consistency check, not the held-out
+predictive test we planned.
+
+\subsection{Counting and Numerosity}
+\label{sec:lit-counting}
+
+\paragraph{Mid-depth routing.}
+Mechanistic work places question-specific cross-modal routing in the middle layers of VLMs
+\citep{zhang2025crossmodal,kaduri2025whatsinimage}. In the closest counting study, on 28-layer
+Qwen2.5-VL-7B, count information sits mainly in image tokens below layer 15, and layers 15--22
+form a cross-modal routing bottleneck \citep{che2026countingcircuits}. The authors report similar
+patterns in InternVL-3.5-8B and Qwen3-VL-8B. Our transition at block 16--17 of 28 coincides with
+the onset of that window in 1--2B models of the same two families. Che et al.\ patch image and
+last-token positions, while we read the prompt-final residual, so this is a correspondence in
+depth, not a replication. Counts also become decodable progressively over layers, with a running
+counter in final-token positions \citep{hasani2026countingmech}.
+
+\paragraph{The early total code, and the area confound.}
+Several results predict that a cheap, question-agnostic total comes first.
+\citet{pang2026bottleneck} add distractors precisely to block global pixel-statistic shortcuts
+such as total foreground area. Numerosity is linearly separable early in VLM vision encoders
+\citep{fu2026numerosityvlm}. Number-selective units emerge in a CNN trained only for object
+recognition \citep{nasr2019number}. In macaque parietal cortex, numerosity is coded regardless of
+behavioural relevance \citep{viswanathan2015differential}. Our contribution is to measure this
+regime at the language model's prompt-final state, layer by layer. Our squares have a fixed size,
+however, so per-colour pixel area equals count. The ``total numerosity'' code is therefore
+indistinguishable from total coloured area. The trivial-probe critique of
+\citet{che2026countingcircuits}, that high probe accuracy can be reached before the model has
+processed anything, applies directly.
+
+\paragraph{Human analogues, and where they break.}
+The image precedes the question, so in a decoder-only model the image-token states cannot depend
+on the question. Colour-conditioned selection can occur only when text positions read from the
+image tokens. This resembles the ``probe-after'' condition of \citet{halberda2006multiple}, in
+which observers learn which colour subset to report only after the display. They always enumerate
+the superset, and subset error rises abruptly once the display contains three or more colour
+subsets. The analogy predicts that putting the question first, the ``probe-before'' condition,
+should shorten the early total regime. It does not. In a test-time control the early regime
+is unchanged in every order (early $S$ .86--.99), and the pooled image-token code stays total-like
+($S\approx0.8$) even when those tokens can attend to the question. With the question only before the
+image, separation at the readout comes later (depth .55/.57 vs .46/.49) and remains incomplete
+(final $S$ .21/.12 vs .06/.05). Repeating the question after the image restores the canonical
+profile. Selection therefore happens at text positions after the image and depends on question text
+near the readout; it is not an artefact of the colour-blind image tokens. The analogy also has limits.
+Humans enumerate superset and subsets in
+parallel \citep{halberda2006multiple}. Subitizing is reported to survive distractors that differ
+from targets in a single feature \citep{trick1994why}; we rely on secondary descriptions of that
+result. The sequential total-then-select pipeline is a property of how these models read the image
+out to text, not a human-like stage. A closer analogue for the raw models' late state is
+numerosity adaptation, which is mostly category-selective but leaks across categories
+\citep{grasso2022numerosity,caponi2025feature}.
+
+\paragraph{Untrained models are not total-biased, and counts are decodable but misread.}
+PairTally finds that untuned VLM errors are erratic rather than inflated toward the combined
+count \citep{nguyen2025pairtally}. Our raw models agree: they slightly under-count on Load
+($S_{\mathrm{beh}}$ .17/.13). The total-count bias appears only after distractor-free fine-tuning.
+Per-visual-token target probes are near-perfect from the vision output onward
+\citep{pang2026bottleneck}. This does not conflict with early mixing, because per-token probes
+measure what each token is, while $S$ measures what the prompt-final state has aggregated. Others
+find counts decodable but misread at the output \citep{alghisi2025dere,pang2026bottleneck}. In our
+prior work, ground-truth and output count probes read a shared subspace along misaligned
+directions \citep{elshangiti2026count}. The present study extends that line of work and is not
+independently corroborated by it. What is new here is that fine-tuning data installs a misreading
+of one specific wrong variable, the distractor count.
+
+\paragraph{Distractor-free counting data as a training recipe.}
+\citet{che2026countingcircuits} fine-tune on 8{,}000 synthetic images in which every object is
+counted (black dots, or polygons of mixed shape and colour), with LoRA on the attention projections,
+and report better counting out of distribution. They do not test images with an explicit
+non-target class. Our F2 is a direct caution for that recipe: in our models, data without
+distractors makes clean counting much better and counting under clutter worse than before
+fine-tuning. The two results need not conflict. Their models are 7--8B, their evaluation sets
+are natural or synthetic scenes without controlled distractor load, and they add an attention
+regulariser. However, accuracy gains on such benchmarks would not reveal a total-count shortcut.
+Inference-time work on raw VLMs finds that uniformly suppressing attention to visual tokens lowers
+counting error more than amplifying it does, at some cost in exact matches, and reads this as a
+distractor-filtering bottleneck \citep{sengupta2025count}. Our F6 places the trained-in version of that bottleneck in middle-window
+attention.
+
+\subsection{Binding and Selection in VLMs}
+\label{sec:lit-binding}
+
+The binding-problem account attributes VLM counting failures to parallel processing of scenes
+that require serial attention \citep{campbell2024binding,izadi2025viser}. Our distractors differ
+from targets only in hue. In feature-integration terms this is single-feature selection, the easy
+case \citep{treisman1980fit}, and \citet{campbell2024binding} report that such search is
+near-perfect regardless of distractor count. We therefore call our task \emph{query-conditioned
+selection}, not binding. In this framing, F1 shows that both raw models already perform the
+selection at a well-defined depth. The F2 failures are induced by the training data, not
+inherited from a missing mechanism. Whether conjunctive or near-hue distractors delay or prevent
+the transition is open. Attention-level localization would also have to account for visual
+attention sinks \citep{kang2025visualsink}.
+
+\subsection{Shortcut Learning and Data Composition}
+\label{sec:lit-shortcut}
+
+In the 0\% mixture target count and total count are perfectly confounded. When two features
+redundantly predict the label, networks prefer the one that is more linearly decodable before
+training \citep{hermann2020shapes,hermann2024foundations}. Which feature fine-tuning adopts
+follows its extractability after pretraining and the rate of disambiguating examples
+\citep{lovering2021predicting}. In the raw models the total count dominates the first
+${\sim}40\%$ of depth, so the 0\% shortcut is the predicted outcome. This account also predicts,
+untested, that the relative extractability of total versus target count should be higher in Qwen
+than in InternVL, matching their $S_{\mathrm{beh}}$ (.57 vs.\ .26).
+
+The literature shows both step-like and graded dose-responses. When the target is easy to
+extract, 0.1\% disambiguating data suffices \citep{lovering2021predicting}. On Colored MNIST,
+accuracy rises gradually across 0.5--5\% bias-conflicting data \citep{nam2020lff}. In our
+data the behavioural shortcut is mostly gone at 2\% (22 images): a near-step for InternVL and a
+steep graded decline for Qwen. Both fit the easy-target regime, plausibly because the raw models
+already separate $t$ from $k$. Load accuracy, in contrast, keeps rising through 25\%, closer to
+the graded pattern. Our lowest dose is 2\%, so the 0.1--1\% range where prior work finds its
+thresholds is untested. That behaviour saturates while target SNR keeps rising agrees with reports
+that models relying on spurious features still learn the core features
+\citep{kirichenko2023dfr,izmailov2022feature}. The clean-image under-count of the 100\% adapters
+is most simply a coverage effect, which we describe but do not analyse. It supports the familiar
+advice to control group proportions \citep{sagawa2020overparam}. Debiasing methods for multimodal
+fine-tuning are explicitly designed to avoid such costs on the original distribution
+\citep{yang2023mitigating}.
+
+\subsection{Fine-Tuning and Representation Change}
+\label{sec:lit-finetuning}
+
+Mechanistic studies of fine-tuning mostly report reuse. Fine-tuning enhances rather than replaces
+the circuit for entity tracking \citep{prakash2024finetuning}. It adds a localized ``wrapper'',
+usually in later layers, over largely unchanged capabilities \citep{jain2024mechanistically}.
+Alignment training can lower the activations of unwanted features without removing them
+\citep{lee2024mechanistic}, or map unsafe inputs into a null space \citep{jain2024safety}. Toxic
+fine-tuning corrupts specific components of an existing circuit, and retraining on clean data
+restores them \citep{chhabra2025neuroplasticity}. Our results agree on locality: early-layer
+states are unchanged. They differ for the 0\% adapters, which reverse a separation the base model
+already computes, and the reversal is visible late by two family-specific routes. F6 rules out the
+simplest reconciliation, a late wrapper: the cause sits in middle-window attention, inside the
+window where the raw models select, and late windows carry at most 9\%. The shortcut is thus an
+override written where the base mechanism operates, not a wrapper placed after it. We did not find another study showing
+fine-tuning regressing a base-model selection mechanism as a function of data composition. The
+nearest design is the synthetic sweep over the fraction of spuriously correlated fine-tuning
+samples in \citet{jain2024mechanistically}.
+
+\paragraph{Where the shortcut lives.}
+Our swaps are a form of cross-model patching. \citet{prakash2024finetuning} patch activations
+between a base model and its fine-tuned variants. \citet{chhabra2025neuroplasticity} patch
+per-head attention patterns from a fine-tuned model into the original, which is the closest
+precedent for our pattern swaps. Both compare a base model with a fine-tune. We instead compare
+two fine-tunes from one base that differ only in data composition, which isolates the effect of
+the data from the effect of fine-tuning itself. A raw-model donor would not do this: raw
+middle-window patterns lower $S_{\mathrm{beh}}$ but also destroy clean counting
+(Figure~\ref{fig:app-swaps}). That attention patterns alone can carry so much fits
+\citet{li2024attentiontransfer}: a ViT trained from scratch while copying or distilling a
+pretrained teacher's attention maps recovers most of the gain from pretraining. A follow-up argues
+that the robustness deficit left by attention transfer lies in features rather than in attention
+structure \citep{ponnock2026attentiontransfer}. Our shortcut is also a robustness failure, yet
+swapping attention patterns alone moves most of it, while the recipient keeps its own values and
+MLPs. The settings differ (pretraining vs.\ fine-tuning; ViT vs.\ VLM decoder), so this is a
+contrast, not a contradiction. Head-level localisation of spurious cues has precedents
+in CLIP, where removing heads tied to a spurious property raises worst-group accuracy on
+Waterbirds \citep{gandelsman2024clip}. Our InternVL result is of that kind; in Qwen the effect is
+spread across heads, and in neither model are the top heads necessary. Probing studies of raw
+VLMs find that answer-relevant information is decodable mid-decoder but affects the output only
+in the final layers \citep{zhou2026visualignorance}. Our edits also work best late (0.72 depth),
+but the swaps show that the fine-tuned \emph{difference} originates earlier, in where the text
+positions attend.
+
+\paragraph{Fates of the unused variable, and the probe--output gap.}
+\citet{li2026erased} distinguish three fates for information that post-training does not reward:
+erased, rerouted (still decodable but no longer used) or rescaled (less variance). In their
+controlled worlds post-training mostly reroutes or rescales, and erasure is rare. Our
+distractor-trained adapters fit this: $k$ stays decodable, leaves the answer, and its variance
+share shrinks with dose. The 0\% adapters go the other way, \emph{recruiting} a variable the base
+model kept out of its answers. Li et al.\ do not name this direction. A gap between what
+probes decode and what models answer is well documented in LLMs and VLMs
+\citep{li2023iti,alghisi2025dere,zhou2026visualignorance}, and fine-tuning can create one: LoRA
+trained to answer wrongly in one context leaves probes able to recover most of the truth
+\citep{mallen2024quirky}. The 0\% adapters are a data-induced instance of the same pattern. A
+supervised probe is a new learner, so this shows that the information is linearly available, not
+that the model ``knows'' the count.
+
+The late rotation of 54--86$^\circ$ fits the view that fine-tuning distorts pretrained features
+\citep{kumar2022finetuning}. Rank-16 LoRA is also the regime in which weight-space ``intruder
+dimensions'' have been reported to carry most of the forgetting \citep{shuttleworth2025lora}.
+Whether our activation-space rotation is their footprint remains a hypothesis. Without a
+full-fine-tuning arm we can neither confirm nor contradict the finding that LoRA forgets less
+than full fine-tuning \citep{biderman2024lora}. Fine-tuning outcomes also vary across seeds
+\citep{mosbach2021stability}, which bounds every adapter-level claim made here.
+
+\subsection{Relevant Versus Irrelevant Geometry}
+\label{sec:lit-geometry}
+
+\paragraph{Retention and compression.}
+At block 17 the raw models retain the distractor count on a near-orthogonal axis with substantial
+gain (cos .03/$-$.00, gain .33/.36). This resembles prefrontal cortex, where irrelevant inputs are
+not filtered out but occupy axes with little overlap with the choice
+\citep{mante2013context,aoi2020prefrontal}. It also resembles the ventral stream, where
+category-orthogonal properties become more explicit at higher stages \citep{hong2016explicit}.
+The distractor-trained adapters instead reduce the final-norm distractor gain to .04--.17. This
+resembles attenuation of irrelevant features in rich-regime networks and fronto-parietal cortex
+\citep{flesch2022orthogonal}, selective encoding in rat mPFC \citep{barbosa2023early}, inhibition
+of irrelevant responses inferred by latent-circuit models \citep{langdon2025latent}, and partial
+suppression during training \citep{hermann2020shapes}. Which pattern a brain shows depends on
+area, species and analysis method, so neither regime is \emph{the} biological solution.
+
+Two qualifications limit the compression reading. First, gain is a ratio, and target SNR grows
+two- to threefold with dose. In whitened units, the per-count distractor signal at the final norm
+is roughly unchanged in Qwen (.29--.36 in the 25--100\% adapters vs.\ .32 raw) and lower in
+InternVL (.22--.31 vs.\ .38). In Qwen, then, the distractor code shrinks mainly \emph{relative
+to} a growing target code. Second, the rich regime is defined at the level of the whole network,
+and prompted fine-tuning tends to behave like a kernel method \citep{malladi2023kernel}. We can
+therefore say that the adapters show output-stage compression \emph{resembling} the rich-regime
+signature, but not that LoRA entered that regime. Loss-level debiasing makes bias \emph{more}
+decodable \citep{mendelson2021debiasing}, whereas our data-level manipulation lowers the
+distractor's relative gain. We measure gain rather than probe decodability, and whitened
+distractor SNR does not fall in Qwen. We therefore list this as a tension to test, not as a
+contradiction.
+
+\paragraph{The block-17 sign.}
+Taken at face value, the negative z-scored cosine and $S$ at block 17 would suggest that the
+adapters over-correct. The noise-whitened cosine and $S_{\mathrm{rsa}}$, however, are
+non-negative. This is a practical instance of the point that orthogonality is meaningful only
+under a chosen inner product \citep{park2024linear}. We do not claim anti-alignment. The robust
+statement is that the distractor-trained adapters separate one block earlier and are ordered by
+dose under both metrics. Whether the computation is subtractive (target $=$ total $-$ distractors)
+or suppresses a shared component is open.
+
+\paragraph{Curvature and degenerate solutions.}
+Number codes in language models are often curved \citep{gurnee2025manifolds,engels2025notlinear,
+kantamneni2025trig}, and they remain linearly decodable and monotonically steerable
+\citep{heinzerling2024monotonic,zhu2025linear}. The plane deficit at the final norm is consistent
+with curvature but does not yet show it, because the plane fails the shuffled-label null in seven
+of ten cells and the missing variance has not been decomposed. Identical behaviour can coexist
+with different geometry \citep{fascianelli2024neural,pagan2025individual}. Two of our results fit
+this: the 0\% adapters reach one failure by two routes, and the 25--100\% adapters share
+$S_{\mathrm{beh}}\approx0$ while their geometry keeps changing. Split-half noise floors for axis
+angles are common in neuroscience \citep{okazawa2021representational} but uncommon in the
+fine-tuning work we reviewed.
+
+\subsection{Causal Interventions}
+\label{sec:lit-causal}
+
+Our edits are the counting analogue of single-direction mediation: ablating or adding a refusal
+direction \citep{arditi2024refusal}, contrastive activation addition \citep{rimsky2024steering},
+inference-time intervention \citep{li2023iti}, and probe-direction steering of counts in our prior
+work \citep{elshangiti2026count}. The shuffled-$k$ control separates a mean shift, which both true
+and shuffled edits produce, from a change in per-image distractor dependence, which only true
+edits produce. That speaks to the concern that decodable information need not be used
+\citep{huang2025causalitydecodability}. The specificity is not complete: Qwen's shuffled removal
+also lowers $S_{\mathrm{beh}}$ ($-.08$ [$-.13$, $-.03$]). Subspace edits can also act through
+dormant pathways \citep{makelov2024subspace}, and steerability varies across inputs
+\citep{tan2024steering}. Edit-scale dose-responses, per-image effect distributions and checks of
+downstream geometry would close these gaps. That our prompt-final edits work at all is in tension
+with \citet{nooralahzadeh2026arbitration}, who find that last-token interventions barely affect
+VLMs in visual-linguistic conflicts. A possible reconciliation, which we have not tested, is that
+the fine-tuned shortcut is written into the final-token stream late. The partial repair fits
+evidence that steering tests representational claims better than it controls models
+\citep{wu2025axbench}. Joint erasure of several directions \citep{belrose2023leace} would show
+whether InternVL's weaker effect reflects a less one-dimensional shortcut, a real possibility
+because probe-defined directions can carry other features \citep{kumar2022probing}.
+
+\subsection{Consistent, Novel, In Tension, Not Yet Claimable}
+\label{sec:ledger}
+
+Table~\ref{tab:ledger} sorts each result against prior work. A result listed as not found is
+bounded by our searches; it is not a priority claim.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{5.6cm}p{3.3cm}p{5.9cm}}
+\toprule
+Finding & Status & Closest prior work \\
+\midrule
+\multicolumn{3}{l}{\emph{Consistent with prior work}} \\
+Mid-depth (block 16--17 of 28) target/distractor separation in raw models
+  & Consistent in depth; token position differs
+  & \citet{che2026countingcircuits}; \citet{zhang2025crossmodal}; \citet{kaduri2025whatsinimage} \\
+Raw late code retains $k$ on a near-orthogonal axis
+  & Consistent
+  & \citet{mante2013context}; \citet{aoi2020prefrontal}; \citet{hong2016explicit} \\
+0\% adapter adopts total count
+  & Consistent (availability)
+  & \citet{hermann2020shapes}; \citet{hermann2024foundations}; \citet{lovering2021predicting} \\
+Answer shortcut mostly removed at 2\% while target SNR keeps rising to 100\%
+  & Dissociation consistent
+  & \citet{kirichenko2023dfr}; \citet{izmailov2022feature} \\
+Distractor-trained adapters reduce relative distractor gain
+  & Consistent with suppression
+  & \citet{flesch2022orthogonal}; \citet{barbosa2023early}; \citet{langdon2025latent} \\
+Bidirectional single-direction edits
+  & Consistent method; shuffled-$k$ control less common
+  & \citet{arditi2024refusal}; \citet{rimsky2024steering}; \citet{elshangiti2026count} (our prior work) \\
+Distractor count stays decodable ($R^2\ge.90$); distractor data removes it from the answer and shrinks its variance share
+  & Consistent (rerouted, rescaled)
+  & \citet{li2026erased} \\
+0\% adapters decode $t$ as well as raw models but answer wrongly (readout failure)
+  & Consistent pattern; here induced by data
+  & \citet{mallen2024quirky}; \citet{alghisi2025dere}; \citet{zhou2026visualignorance} \\
+Cross-model attention-pattern swaps localize a fine-tuned behaviour
+  & Consistent method; donor is a second fine-tune, not the base
+  & \citet{chhabra2025neuroplasticity}; \citet{prakash2024finetuning} \\
+\midrule
+\multicolumn{3}{l}{\emph{Not found in our searches}} \\
+Early prompt-final total code ($S\approx0.8$--$1.0$) with an abrupt mid-depth transition, measured by layer
+  & New as a measured regime; confounded with area
+  & \citet{pang2026bottleneck}; \citet{halberda2006multiple}; \citet{viswanathan2015differential} \\
+0\% fine-tuning reverses a separation the base model computes, by two family-specific routes
+  & Not found; cautions distractor-free counting recipes
+  & \citet{prakash2024finetuning}; \citet{jain2024mechanistically}; \citet{che2026countingcircuits} \\
+0\% adapters \emph{recruit} a variable the base model kept out of its answers
+  & Fate not named in the taxonomy
+  & \citet{li2026erased} \\
+The shortcut is installed by middle-window attention patterns at text query rows, inside the raw models' selection window
+  & Not found
+  & \citet{chhabra2025neuroplasticity}; \citet{sengupta2025count}; \citet{gandelsman2024clip} \\
+Training-data dose selects different late geometries in one pretrained VLM
+  & Not found
+  & \citet{jain2024mechanistically} (synthetic fraction sweep) \\
+\midrule
+\multicolumn{3}{l}{\emph{In tension with prior work}} \\
+Prompt-final edits change answers
+  & In tension
+  & \citet{nooralahzadeh2026arbitration} \\
+Data-level debiasing reduces relative nuisance gain
+  & Opposite direction to loss-level debiasing; indirect comparison
+  & \citet{mendelson2021debiasing} \\
+The fine-tuned difference originates mid-depth, not in a late wrapper or only in the final layers
+  & In tension (late loci)
+  & \citet{jain2024mechanistically}; \citet{zhou2026visualignorance} \\
+Attention patterns carry most of a robustness failure
+  & Contrast; different setting (ViT pretraining)
+  & \citet{ponnock2026attentiontransfer}; \citet{li2024attentiontransfer} \\
+\midrule
+\multicolumn{3}{l}{\emph{Cannot yet claim}} \\
+Negative cosine / $S$ at block 17 (``anti-alignment'')
+  & Metric-dependent; not claimed
+  & \citet{park2024linear} \\
+Shape of the dose-response below 2\%; step vs.\ graded at 2--10\%
+  & Post hoc, one seed; models differ (near-step vs.\ graded)
+  & \citet{lovering2021predicting}; \citet{nam2020lff} \\
+Late count structure is curved
+  & Plane fails null in 7/10 cells; not decomposed
+  & \citet{gurnee2025manifolds}; \citet{engels2025notlinear} \\
+Early code is numerosity, not area
+  & Untested (area = count in our stimuli)
+  & \citet{che2026countingcircuits} \\
+A small set of heads carries the shortcut
+  & Sufficient in InternVL only; necessary in neither
+  & \citet{gandelsman2024clip}; \citet{che2026countingcircuits} \\
+Adapter geometry reproducible; geometry predicts behaviour
+  & Single seed; ten cells
+  & \citet{mosbach2021stability}; \citet{fascianelli2024neural} \\
+\bottomrule
+\end{tabular}
+\caption{Findings sorted against prior work. ``Not found'' means not found in our searches.}
+\label{tab:ledger}
+\end{table*}
+
+\subsection{Limitations}
+\label{sec:limitations-lit}
+
+\paragraph{Single seed.} Each condition was trained once (seed 42). The CIs resample test images
+for a fixed adapter, so they do not capture run-to-run variation, which is substantial in
+fine-tuning \citep{mosbach2021stability}. The family-specific routes in F2 and the dose grading
+in F3 most need replication.
+
+\paragraph{Area confound.} Squares have a fixed size, so per-colour pixel area equals count. The
+total-numerosity regime of F1 is equally a total-area regime. We also cannot tell whether that
+code is computed in the language model or inherited from the vision encoder.
+
+\paragraph{Dose grid.} The 2, 5 and 10\% doses were added after the main results, at one seed,
+and their distractor images are nested subsets of the 25\% mixture's rather than cut from the
+generator's own ranking. The range below 2\% is untested, and gain and plane variance were not
+computed for these doses.
+
+\paragraph{Metric dependence.} The transition depth and the ordering of conditions hold under both
+z-scored and noise-whitened metrics. Three quantities do not: the size of raw Qwen's residual late
+mixing, the block-17 sign, and whether the distractor code shrinks in absolute rather than
+relative terms in Qwen. The $t/k$ plane also misses much of the final-norm signal, so 2-D
+pictures of late layers are partial.
+
+\paragraph{Scope.} We study two 1--2B models from two families, with one LoRA recipe (not tuned
+for InternVL) and no full-fine-tuning arm. The stimuli are synthetic squares with one far-hue
+distractor colour, and the image precedes the question in training; the order control is test-time only
+and pools image tokens by their mean. States are otherwise read and edited only at
+the prompt-final position, and each edit acts at a single layer. We have not tested whether
+the distractor-trained adapters can still count the distractor colour on request, which would show
+whether suppression costs compositional generality \citep{campbell2024binding}. We have localized
+the 0\% shortcut to the text-position query rows of a nine-block window and, in InternVL, to a set of
+sufficient but not necessary heads (F6). Swaps say where attention looks, not what the heads write,
+and the heads belong to one training seed.
